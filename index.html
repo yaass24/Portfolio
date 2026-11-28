@@ -145,7 +145,7 @@ mark{background:none;color:var(--acc)}
 /* vision */
 .vps{display:flex;flex-direction:column;gap:12px}
 .vp{background:linear-gradient(160deg,rgba(0,108,53,.25),var(--tile) 70%);border:1px solid rgba(127,216,166,.2);border-radius:14px;padding:20px}
-.vp{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px!important}.vn{position:absolute;inset-inline-end:50%;top:-2px;font-family:"JetBrains Mono",monospace;font-size:46px;font-weight:700;color:rgba(127,216,166,.12)}
+.vp{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;row-gap:4px;padding:18px 22px!important}.vn{grid-row:span 2;font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;line-height:1;color:rgba(127,216,166,.32)}
 .vp b{display:block;color:var(--grn);font-size:22px;position:relative}.vk{font-size:14px;color:var(--soft);position:relative;line-height:1.6}
 .vp.soon>span{color:var(--acc)}
 .note{color:var(--cm);font-size:14px;margin-top:14px}
@@ -379,7 +379,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
   .lead{font-size:15.5px;line-height:1.85}.motto{font-size:16.5px;line-height:1.75;margin:16px 0;padding:16px 18px}
   .chips{gap:6px}.chips>span{font-size:12.5px;padding:6px 10px}
   .vsub{font-size:14.5px;margin:0 0 12px}
-  .vps{gap:8px}.vp{flex-direction:column;align-items:flex-start;gap:4px;padding:13px 16px!important}.vp b{font-size:17px}.vk{font-size:13px}.vn{font-size:28px;inset-inline-end:12px}
+  .vps{gap:8px}.vp{grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;padding:13px 16px!important}.vn{grid-row:span 2;font-size:24px}.vp b{font-size:17px}.vk{font-size:13px}
   .lrn{padding:16px;gap:14px}.lrn-ic{width:40px;height:40px;font-size:18px}.lrn-top h3{font-size:19px}.lrn-cat{font-size:11.5px}.lrn-pv{font-size:13px}.lrn-ds{font-size:14.5px}
   .f-contact h2{font-size:clamp(24px,7vw,30px);margin-top:0}
   .btn{padding:10px 16px;font-size:14.5px;border-radius:11px}
@@ -571,7 +571,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/khalaf</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card "><img src="assets/khalaf-logo-dark.png" data-dark="assets/khalaf-logo-dark.png" data-light="assets/khalaf-logo-light.png" alt="KHALAF" style="width:241px!important;height:97px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج بحثي</span><span class="en">Research Prototype</span></span></div>
+        <div class="pj-media"><div class="logo-card "><img src="assets/khalaf-logo-dark.png" data-dark="assets/khalaf-logo-dark.png" data-light="assets/khalaf-logo-light.png" alt="KHALAF" style="width:300px!important;height:153px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج بحثي</span><span class="en">Research Prototype</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">خَلَف <bdi>· KHALAF</bdi></span><span class="en">KHALAF <bdi class="bd-ar"><span class="dt">·</span> خَلَف</bdi></span></h3>
           <p class="hook"><span class="ar">حفظ اللهجات العربية بالذكاء الاصطناعي</span><span class="en">Preserving Arabic dialects through AI</span></p>
