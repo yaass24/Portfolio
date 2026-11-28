@@ -261,6 +261,62 @@ html.light .lc-ic{background:#f2fbd8;color:#4d7c0f}
 .hk-now i{width:7px;height:7px;border-radius:50%;background:#ffb547;box-shadow:0 0 8px #ffb547}
 html.light .hk-n{color:#4d7c0f}html.light .hk-now{color:#b45309}
 @media (max-width:760px){.hk-list{grid-template-columns:1fr;gap:8px}.hk-list li{padding:10px 12px}.hk-n{font-size:40px}}
+
+/* ===== intro ===== */
+#intro{position:fixed;inset:0;z-index:200;background:#090c12;overflow:hidden;transition:opacity .6s ease}
+#intro.gone{opacity:0;pointer-events:none}
+#iz-wrap{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#iz-wrap.zoom{transition:transform 1.9s cubic-bezier(.72,0,.18,1)}
+#iz-svg{width:100%;height:100%;display:block}
+.st{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.iz-glow{animation:glow 3.2s ease-in-out infinite}@keyframes glow{50%{opacity:.6}}
+.iz-cur{animation:bl 1s steps(1) infinite}
+.iz-t2,.iz-t3{opacity:0}
+#intro.typing .iz-t2{animation:fin .3s .35s forwards}#intro.typing .iz-t3{animation:fin .3s .8s forwards}
+@keyframes fin{to{opacity:1}}
+.iz-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px calc(34px + env(safe-area-inset-bottom));transition:opacity .4s}
+#intro.run .iz-ui{opacity:0;pointer-events:none}
+.iz-top{display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.iz-logo{font-family:"JetBrains Mono",monospace;font-size:.95rem}.iz-logo .u{color:#d4ff3f}.iz-logo .m{color:#8b98a7}.iz-logo .h{color:#82aaff}
+.iz-skip{color:#9aa6b4;border:1px solid #26323f;background:rgba(16,22,29,.7);border-radius:10px;padding:9px 16px;min-height:40px;font-size:.88rem}
+.iz-skip:hover{color:#e6edf3}
+.iz-bottom{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.iz-hi{font-size:clamp(20px,3vw,30px);font-weight:600;color:#e6edf3}
+.iz-go{display:inline-flex;align-items:center;gap:10px;background:#d4ff3f;color:#0a0e13;font-weight:700;font-size:17px;border-radius:14px;padding:14px 26px;min-height:48px;box-shadow:0 0 0 6px rgba(212,255,63,.12),0 10px 40px rgba(212,255,63,.18)}
+.iz-go:hover{box-shadow:0 0 0 8px rgba(212,255,63,.16),0 10px 40px rgba(212,255,63,.25)}
+.iz-arr{display:inline-block;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}
+.iz-hint{font-size:.8rem;color:#8b98a7}
+#iz-flash{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .5s ease}
+#intro.flash #iz-flash{opacity:1}
+@media (prefers-reduced-motion:reduce){#iz-wrap.zoom{transition:none}}
+.board-only{display:none!important}
+@media (min-width:761px){html:not(.flow) .board-only{display:inline-flex!important;align-items:center}}
+
+/* ===== desktop: normal scrolling page ===== */
+@media (min-width:761px){
+ html.flow,html.flow body{height:auto;overflow-x:hidden;overflow-y:auto}
+ html.flow body{background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:32px 32px}
+ html.flow #vp{position:static;overflow:visible;cursor:auto;touch-action:auto}
+ html.flow #board{position:static;width:auto!important;height:auto!important;transform:none!important;background:none;
+   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;max-width:1240px;margin:0 auto;padding:96px 28px 150px;align-items:start}
+ html.flow .note-lbl,html.flow .links,html.flow .fr-zoom,html.flow .hint{display:none!important}
+ html.flow .fr{position:relative;left:auto!important;top:auto!important;width:auto!important;min-height:0!important;grid-column:1/-1;scroll-margin-top:84px;cursor:auto}
+ html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3;grid-column:span 3}html.flow .f-vision{order:4;grid-column:span 3}
+ html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #next{order:9}
+ html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah{grid-column:span 3;align-self:stretch}
+ html.flow .f-more{order:10}html.flow .f-learning{order:11;grid-column:span 3}html.flow .f-volunteer{order:12;grid-column:span 3}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
+ html.flow .f-learning,html.flow .f-volunteer,html.flow .f-about,html.flow .f-vision{align-self:stretch}
+ html.flow .vol{grid-template-columns:1fr}
+ html.flow .f-next .pj{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ html.flow .f-next .pj-media{min-height:260px;border-bottom:0;border-inline-end:1px solid var(--line)}
+ html.flow .f-hero .fr-body{padding:48px 56px}
+ html.flow .f-hero h1{font-size:clamp(54px,6.4vw,84px)}
+ html.flow .f-quote blockquote{font-size:26px}
+ html.flow .dock [data-act=in],html.flow .dock [data-act=out],html.flow .dock .sep{display:none}
+ html.flow.reveal .fr{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
+ html.flow.reveal .fr.seen{opacity:1;transform:none}
+}
+@media (min-width:761px) and (max-width:1020px){html.flow .f-about,html.flow .f-vision,html.flow .f-learning,html.flow .f-volunteer,html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah{grid-column:1/-1}html.flow .f-next .pj{grid-template-columns:1fr}}
 /* a11y */
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
@@ -339,6 +395,58 @@ html.light .hk-n{color:#4d7c0f}html.light .hk-now{color:#b45309}
 </style>
 </head>
 <body>
+
+<div id="intro" role="dialog" aria-label="Intro">
+  <div id="iz-wrap"><svg id="iz-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" direction="ltr" style="direction:ltr">
+<defs>
+ <radialGradient id="izsky" cx="50%" cy="85%" r="85%"><stop offset="0" stop-color="#1a2440"/><stop offset=".55" stop-color="#0f1626"/><stop offset="1" stop-color="#090c12"/></radialGradient>
+ <radialGradient id="izmoon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#eef1f5" stop-opacity=".22"/><stop offset="1" stop-color="#eef1f5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="izground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2538"/><stop offset=".4" stop-color="#111827"/><stop offset="1" stop-color="#0a0e13"/></linearGradient>
+ <radialGradient id="izglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4ff3f" stop-opacity=".32"/><stop offset="1" stop-color="#d4ff3f" stop-opacity="0"/></radialGradient>
+ <radialGradient id="izfloor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4ff3f" stop-opacity=".13"/><stop offset="1" stop-color="#d4ff3f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#izsky)"/>
+<g class="iz-stars" fill="#dfe6f2"><circle class="st" cx="518" cy="84" r="0.7" style="animation-delay:0.3s"/><circle class="st" cx="857" cy="205" r="0.7" style="animation-delay:3.6s"/><circle class="st" cx="344" cy="48" r="1.4" style="animation-delay:0.3s"/><circle class="st" cx="145" cy="238" r="1.8" style="animation-delay:0.5s"/><circle class="st" cx="357" cy="351" r="0.7" style="animation-delay:2.3s"/><circle class="st" cx="635" cy="547" r="0.7" style="animation-delay:2.2s"/><circle class="st" cx="213" cy="235" r="1.8" style="animation-delay:0.5s"/><circle class="st" cx="494" cy="457" r="0.9" style="animation-delay:0.4s"/><circle class="st" cx="914" cy="105" r="0.7" style="animation-delay:2.2s"/><circle class="st" cx="100" cy="33" r="0.9" style="animation-delay:2.0s"/><circle class="st" cx="851" cy="435" r="1.4" style="animation-delay:2.3s"/><circle class="st" cx="725" cy="168" r="0.9" style="animation-delay:2.8s"/><circle class="st" cx="391" cy="322" r="1.8" style="animation-delay:2.0s"/><circle class="st" cx="550" cy="251" r="1.8" style="animation-delay:3.9s"/><circle class="st" cx="189" cy="234" r="1.1" style="animation-delay:0.6s"/><circle class="st" cx="782" cy="22" r="0.7" style="animation-delay:3.1s"/><circle class="st" cx="917" cy="490" r="1.1" style="animation-delay:1.4s"/><circle class="st" cx="560" cy="278" r="1.4" style="animation-delay:0.3s"/><circle class="st" cx="150" cy="151" r="0.7" style="animation-delay:0.2s"/><circle class="st" cx="1122" cy="362" r="1.4" style="animation-delay:1.1s"/><circle class="st" cx="617" cy="374" r="0.7" style="animation-delay:3.8s"/><circle class="st" cx="569" cy="342" r="1.4" style="animation-delay:0.2s"/><circle class="st" cx="1229" cy="72" r="0.9" style="animation-delay:1.6s"/><circle class="st" cx="1467" cy="278" r="0.9" style="animation-delay:1.8s"/><circle class="st" cx="879" cy="495" r="1.4" style="animation-delay:3.5s"/><circle class="st" cx="445" cy="233" r="1.1" style="animation-delay:2.7s"/><circle class="st" cx="609" cy="129" r="0.7" style="animation-delay:0.7s"/><circle class="st" cx="371" cy="131" r="1.4" style="animation-delay:3.3s"/><circle class="st" cx="292" cy="158" r="0.9" style="animation-delay:1.7s"/><circle class="st" cx="591" cy="317" r="0.9" style="animation-delay:2.8s"/><circle class="st" cx="825" cy="346" r="0.7" style="animation-delay:1.8s"/><circle class="st" cx="1394" cy="533" r="1.8" style="animation-delay:1.6s"/><circle class="st" cx="638" cy="58" r="1.4" style="animation-delay:0.2s"/><circle class="st" cx="108" cy="117" r="0.9" style="animation-delay:0.4s"/><circle class="st" cx="961" cy="57" r="1.8" style="animation-delay:0.6s"/><circle class="st" cx="162" cy="204" r="0.7" style="animation-delay:0.3s"/><circle class="st" cx="333" cy="211" r="1.1" style="animation-delay:3.8s"/><circle class="st" cx="964" cy="266" r="0.7" style="animation-delay:3.4s"/><circle class="st" cx="1589" cy="261" r="1.4" style="animation-delay:1.2s"/><circle class="st" cx="231" cy="420" r="1.1" style="animation-delay:1.9s"/><circle class="st" cx="1107" cy="289" r="0.9" style="animation-delay:3.8s"/><circle class="st" cx="845" cy="82" r="1.8" style="animation-delay:3.7s"/><circle class="st" cx="1213" cy="167" r="0.7" style="animation-delay:2.8s"/><circle class="st" cx="418" cy="205" r="0.9" style="animation-delay:1.4s"/><circle class="st" cx="356" cy="303" r="1.8" style="animation-delay:1.3s"/><circle class="st" cx="357" cy="454" r="0.9" style="animation-delay:3.2s"/><circle class="st" cx="1309" cy="414" r="0.9" style="animation-delay:0.8s"/><circle class="st" cx="788" cy="409" r="0.7" style="animation-delay:3.2s"/><circle class="st" cx="756" cy="108" r="1.8" style="animation-delay:3.8s"/><circle class="st" cx="716" cy="525" r="1.1" style="animation-delay:3.8s"/><circle class="st" cx="583" cy="123" r="0.9" style="animation-delay:1.9s"/><circle class="st" cx="540" cy="270" r="1.8" style="animation-delay:3.4s"/><circle class="st" cx="767" cy="366" r="0.7" style="animation-delay:3.3s"/><circle class="st" cx="192" cy="218" r="0.9" style="animation-delay:1.9s"/><circle class="st" cx="286" cy="442" r="1.1" style="animation-delay:0.3s"/><circle class="st" cx="1514" cy="404" r="1.4" style="animation-delay:1.6s"/><circle class="st" cx="1515" cy="406" r="0.9" style="animation-delay:4.0s"/><circle class="st" cx="44" cy="331" r="1.4" style="animation-delay:3.2s"/><circle class="st" cx="234" cy="463" r="1.4" style="animation-delay:2.6s"/><circle class="st" cx="561" cy="307" r="0.9" style="animation-delay:0.1s"/><circle class="st" cx="1279" cy="407" r="0.7" style="animation-delay:2.1s"/><circle class="st" cx="1494" cy="243" r="0.9" style="animation-delay:3.3s"/><circle class="st" cx="338" cy="141" r="1.1" style="animation-delay:2.0s"/><circle class="st" cx="1222" cy="183" r="1.8" style="animation-delay:1.7s"/><circle class="st" cx="210" cy="510" r="1.1" style="animation-delay:3.6s"/><circle class="st" cx="1060" cy="456" r="1.8" style="animation-delay:1.7s"/><circle class="st" cx="1468" cy="281" r="1.8" style="animation-delay:0.6s"/><circle class="st" cx="817" cy="489" r="0.9" style="animation-delay:2.4s"/><circle class="st" cx="1242" cy="84" r="0.9" style="animation-delay:1.9s"/><circle class="st" cx="1160" cy="312" r="1.1" style="animation-delay:2.7s"/><circle class="st" cx="849" cy="270" r="0.7" style="animation-delay:3.5s"/><circle class="st" cx="91" cy="107" r="0.7" style="animation-delay:3.1s"/><circle class="st" cx="812" cy="315" r="0.7" style="animation-delay:1.8s"/><circle class="st" cx="980" cy="283" r="1.8" style="animation-delay:0.8s"/><circle class="st" cx="443" cy="285" r="1.4" style="animation-delay:2.0s"/><circle class="st" cx="396" cy="293" r="1.1" style="animation-delay:3.7s"/><circle class="st" cx="1428" cy="113" r="1.4" style="animation-delay:0.5s"/><circle class="st" cx="195" cy="248" r="0.7" style="animation-delay:2.7s"/><circle class="st" cx="685" cy="119" r="1.1" style="animation-delay:3.1s"/><circle class="st" cx="1435" cy="86" r="1.1" style="animation-delay:0.6s"/><circle class="st" cx="1413" cy="542" r="0.9" style="animation-delay:3.0s"/><circle class="st" cx="151" cy="496" r="0.9" style="animation-delay:4.0s"/><circle class="st" cx="1332" cy="90" r="1.4" style="animation-delay:4.0s"/><circle class="st" cx="646" cy="236" r="1.1" style="animation-delay:1.3s"/><circle class="st" cx="1155" cy="11" r="1.8" style="animation-delay:1.8s"/><circle class="st" cx="1125" cy="215" r="1.8" style="animation-delay:2.5s"/><circle class="st" cx="820" cy="36" r="0.9" style="animation-delay:3.9s"/><circle class="st" cx="168" cy="149" r="0.7" style="animation-delay:3.6s"/><circle class="st" cx="290" cy="423" r="1.4" style="animation-delay:3.4s"/><circle class="st" cx="1082" cy="530" r="1.4" style="animation-delay:0.6s"/><circle class="st" cx="1471" cy="320" r="1.1" style="animation-delay:0.4s"/><circle class="st" cx="92" cy="385" r="1.4" style="animation-delay:3.6s"/><circle class="st" cx="430" cy="9" r="0.7" style="animation-delay:3.2s"/><circle class="st" cx="134" cy="479" r="0.7" style="animation-delay:1.1s"/><circle class="st" cx="195" cy="6" r="1.8" style="animation-delay:1.7s"/><circle class="st" cx="1465" cy="348" r="0.7" style="animation-delay:2.1s"/><circle class="st" cx="381" cy="61" r="0.9" style="animation-delay:1.0s"/><circle class="st" cx="290" cy="522" r="1.1" style="animation-delay:2.1s"/><circle class="st" cx="329" cy="250" r="0.9" style="animation-delay:1.1s"/><circle class="st" cx="1286" cy="557" r="0.7" style="animation-delay:0.1s"/><circle class="st" cx="1173" cy="309" r="0.9" style="animation-delay:2.1s"/><circle class="st" cx="393" cy="250" r="1.4" style="animation-delay:2.6s"/><circle class="st" cx="873" cy="498" r="1.8" style="animation-delay:1.2s"/><circle class="st" cx="344" cy="129" r="0.9" style="animation-delay:3.3s"/><circle class="st" cx="1131" cy="356" r="1.4" style="animation-delay:4.0s"/><circle class="st" cx="1571" cy="469" r="0.7" style="animation-delay:0.3s"/><circle class="st" cx="1185" cy="143" r="0.9" style="animation-delay:0.2s"/><circle class="st" cx="1064" cy="213" r="1.8" style="animation-delay:2.7s"/><circle class="st" cx="451" cy="136" r="1.1" style="animation-delay:0.2s"/><circle class="st" cx="297" cy="151" r="0.7" style="animation-delay:1.1s"/><circle class="st" cx="1539" cy="545" r="1.8" style="animation-delay:1.3s"/><circle class="st" cx="55" cy="494" r="0.9" style="animation-delay:1.4s"/><circle class="st" cx="2" cy="214" r="1.4" style="animation-delay:1.1s"/><circle class="st" cx="1050" cy="139" r="0.7" style="animation-delay:0.4s"/><circle class="st" cx="1307" cy="81" r="1.8" style="animation-delay:0.2s"/><circle class="st" cx="36" cy="170" r="0.9" style="animation-delay:0.3s"/><circle class="st" cx="1532" cy="478" r="0.9" style="animation-delay:2.6s"/><circle class="st" cx="1146" cy="492" r="1.4" style="animation-delay:3.1s"/><circle class="st" cx="1153" cy="277" r="1.1" style="animation-delay:2.9s"/><circle class="st" cx="1029" cy="25" r="1.8" style="animation-delay:2.5s"/><circle class="st" cx="1174" cy="455" r="0.9" style="animation-delay:3.6s"/><circle class="st" cx="1205" cy="318" r="0.7" style="animation-delay:3.3s"/><circle class="st" cx="934" cy="500" r="0.9" style="animation-delay:0.3s"/><circle class="st" cx="67" cy="357" r="0.7" style="animation-delay:1.5s"/><circle class="st" cx="722" cy="28" r="0.7" style="animation-delay:2.5s"/><circle class="st" cx="1089" cy="274" r="0.7" style="animation-delay:1.8s"/><circle class="st" cx="112" cy="522" r="1.8" style="animation-delay:0.4s"/><circle class="st" cx="842" cy="418" r="1.4" style="animation-delay:1.0s"/><circle class="st" cx="119" cy="149" r="0.9" style="animation-delay:0.9s"/><circle class="st" cx="1040" cy="258" r="1.4" style="animation-delay:0.3s"/><circle class="st" cx="1457" cy="161" r="0.7" style="animation-delay:2.5s"/><circle class="st" cx="1028" cy="43" r="0.9" style="animation-delay:1.3s"/><circle class="st" cx="1042" cy="388" r="1.8" style="animation-delay:2.3s"/><circle class="st" cx="20" cy="34" r="1.1" style="animation-delay:3.9s"/><circle class="st" cx="159" cy="122" r="1.4" style="animation-delay:1.2s"/><circle class="st" cx="826" cy="260" r="1.4" style="animation-delay:3.1s"/><circle class="st" cx="1589" cy="307" r="1.1" style="animation-delay:3.9s"/><circle class="st" cx="1498" cy="10" r="1.4" style="animation-delay:0.3s"/><circle class="st" cx="811" cy="557" r="1.1" style="animation-delay:1.5s"/><circle class="st" cx="1466" cy="521" r="0.7" style="animation-delay:2.3s"/><circle class="st" cx="227" cy="293" r="1.1" style="animation-delay:0.5s"/><circle class="st" cx="1312" cy="285" r="0.7" style="animation-delay:2.8s"/><circle class="st" cx="370" cy="503" r="1.4" style="animation-delay:1.6s"/><circle class="st" cx="255" cy="532" r="1.4" style="animation-delay:1.6s"/><circle class="st" cx="1163" cy="233" r="1.4" style="animation-delay:1.3s"/><circle class="st" cx="1344" cy="1" r="1.1" style="animation-delay:3.4s"/><circle class="st" cx="192" cy="519" r="0.7" style="animation-delay:3.6s"/><circle class="st" cx="464" cy="208" r="1.4" style="animation-delay:1.6s"/><circle class="st" cx="1392" cy="43" r="1.4" style="animation-delay:3.0s"/><circle class="st" cx="1367" cy="157" r="0.7" style="animation-delay:3.3s"/></g>
+<circle cx="1250" cy="170" r="190" fill="url(#izmoon)"/>
+<circle cx="1250" cy="170" r="74" fill="#e8ecf2"/><circle cx="1226" cy="150" r="13" fill="#d3d9e2"/><circle cx="1272" cy="196" r="9" fill="#d3d9e2"/><circle cx="1280" cy="140" r="6" fill="#d3d9e2"/>
+<circle cx="330" cy="250" r="18" fill="#2f3d5c"/>
+<ellipse cx="800" cy="1420" rx="1300" ry="780" fill="url(#izground)" stroke="rgba(212,255,63,.28)" stroke-width="2"/>
+<g fill="none" stroke="rgba(130,170,255,.07)" stroke-width="1.5"><ellipse cx="800" cy="1420" rx="1150" ry="690" /><ellipse cx="800" cy="1420" rx="1000" ry="600" /><ellipse cx="800" cy="1420" rx="850" ry="510" /><ellipse cx="800" cy="1420" rx="700" ry="420" /><ellipse cx="800" cy="1420" rx="550" ry="330" /><ellipse cx="800" cy="1420" rx="400" ry="240" /></g>
+<ellipse cx="840" cy="735" rx="300" ry="38" fill="#05070b" opacity=".55"/>
+<ellipse cx="865" cy="650" rx="260" ry="80" fill="url(#izfloor)"/>
+<circle class="iz-glow" cx="865" cy="566" r="190" fill="url(#izglow)"/>
+<rect x="730" y="612" width="280" height="11" rx="3" fill="#2b3649"/>
+<rect x="748" y="623" width="9" height="105" fill="#222c3c"/><rect x="984" y="623" width="9" height="105" fill="#222c3c"/>
+<rect x="966" y="590" width="18" height="22" rx="3" fill="#3a4a62"/><path d="M984 595 q9 0 9 8 q0 8 -9 8" fill="none" stroke="#3a4a62" stroke-width="3"/>
+<polygon points="782,612 948,612 962,621 768,621" fill="#3b4b63"/>
+<rect x="788" y="514" width="154" height="98" rx="7" fill="#1c2534"/>
+<rect id="iz-scr" x="794" y="520" width="142" height="86" rx="3" fill="#0a0e13"/>
+<g class="iz-term" font-family="JetBrains Mono, monospace" font-size="7">
+ <circle cx="800" cy="526" r="1.6" fill="#ff5f57"/><circle cx="805.5" cy="526" r="1.6" fill="#febc2e"/><circle cx="811" cy="526" r="1.6" fill="#28c840"/>
+ <text x="800" y="542" fill="#d4ff3f">&gt; <tspan fill="#82aaff">whoami</tspan></text>
+ <text class="iz-t2" x="800" y="556" fill="#e6edf3" font-size="9" font-family="Inter, sans-serif">Yasmin Almomen</text>
+ <text class="iz-t3" x="800" y="570" fill="#8b98a7">&gt; open portfolio</text>
+ <rect class="iz-cur" x="800" y="576" width="5" height="8" fill="#d4ff3f"/>
+</g>
+<rect x="652" y="640" width="12" height="90" fill="#1d2636"/><ellipse cx="700" cy="732" rx="52" ry="7" fill="#1d2636"/>
+<rect x="650" y="628" width="104" height="18" rx="6" fill="#2a3448"/>
+<path d="M668 640 L676 470 Q705 452 734 470 L742 640 Z" fill="#33405a"/>
+<path d="M662 560 Q705 520 752 560 L748 640 L666 640 Z" fill="#3c4b6a"/>
+<path d="M742 566 Q770 592 798 610" stroke="#3c4b6a" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M678 505 Q680 470 705 468 Q732 470 733 505 Q733 540 705 548 Q678 540 678 505 Z" fill="#1f2738"/>
+<path d="M733 498 Q736 520 728 538" stroke="#d4ff3f" stroke-opacity=".55" stroke-width="2" fill="none"/>
+<path d="M752 562 Q756 580 748 600" stroke="#d4ff3f" stroke-opacity=".4" stroke-width="2" fill="none"/>
+</svg></div>
+  <div class="iz-ui">
+    <div class="iz-top"><span class="iz-logo"><span class="u">yasmin</span><span class="m">@</span><span class="h">portfolio</span><span class="m">:~$</span></span><button class="iz-skip" id="iz-skip"><span class="ar">تخطي</span><span class="en">skip</span></button></div>
+    <div class="iz-bottom">
+      <p class="iz-hi"><span class="ar">أهلًا، أنا ياسمين</span><span class="en">Hi, I’m Yasmin</span></p>
+      <button class="iz-go" id="iz-go"><span class="ar">ابدأ الرحلة</span><span class="en">start the journey</span><span class="iz-arr" aria-hidden="true">↓</span></button>
+      <p class="iz-hint"><span class="ar">مرّر أو اضغط للدخول</span><span class="en">scroll or tap to enter</span></p>
+    </div>
+  </div>
+  <div id="iz-flash"></div>
+</div>
 <header class="top">
   <a href="#" class="logo" data-go="hero"><span class="u">yasmin</span><span class="m">@</span><span class="h">portfolio</span><span class="m">:~$</span></a>
   <nav class="nav">
@@ -351,7 +459,7 @@ html.light .hk-n{color:#4d7c0f}html.light .hk-now{color:#b45309}
     <button data-go="hackathons"><span class="ar">الهاكاثونات</span><span class="en">hackathons</span></button>
     <button data-go="contact"><span class="ar">تواصل</span><span class="en">contact</span></button>
   </nav>
-  <div class="tr"><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة"><span class="ar">EN</span><span class="en">عربي</span></button></div>
+  <div class="tr"><a class="chipbtn board-only" href="./"><span class="ar">عرض عادي</span><span class="en">normal view</span></a><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة"><span class="ar">EN</span><span class="en">عربي</span></button></div>
 </header>
 
 <div id="vp"><div id="board">
@@ -535,6 +643,9 @@ const STOPS=['overview','hero','quote','about','vision','projects','hajar','muee
 const NAMES={ar:{overview:'البورد كامل',hero:'البداية',quote:'جملة ملهمة',projects:'المشاريع',hajar:'هَجَر',mueen:'مُعين',wadeh:'واضح',next:'مشاريع قادمة',rawiyyah:'رَويَّة',more:'تجارب أخرى',learning:'التعلّم والشهادات',volunteer:'التطوع والأنشطة',hackathons:'الهاكاثونات',about:'عنّي',vision:'رؤية 2030',contact:'تواصل'},
  en:{overview:'whole board',hero:'start',quote:'inspiration',projects:'projects',hajar:'HAJAR',mueen:"MU'EEN",wadeh:'WADEH',next:'upcoming projects',rawiyyah:'RAWIYYAH',more:'more',learning:'certificates',volunteer:'volunteering',hackathons:'hackathons',about:'about',vision:'vision 2030',contact:'contact'}};
 const mobile=()=>matchMedia('(max-width:760px)').matches;
+const BOARD=new URLSearchParams(location.search).has('board');
+if(!BOARD) root.classList.add('flow');
+const flow=()=>!BOARD&&!mobile();
 let s=1,tx=0,ty=0,cur=1;
 const apply=(anim)=>{board.classList.toggle('anim',!!anim);board.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;};
 const rectOf=id=>{
@@ -558,7 +669,7 @@ function label(id){
   document.getElementById('w-count').textContent=k>=0?String(k+1).padStart(2,'0')+' / '+String(vis.length).padStart(2,'0'):'';
   document.querySelectorAll('#idx-list button').forEach(b=>{b.classList.toggle('on',b.dataset.to===id); b.setAttribute('aria-current',b.dataset.to===id?'true':'false');});
 }
-let mcur=null;
+let mcur=null, spyLock=0;
 function deck(t,dir){
   const next=document.getElementById(t); if(!next||next===mcur) return;
   const prev=mcur; mcur=next;
@@ -569,6 +680,7 @@ function deck(t,dir){
 function go(id,dir){
   if(!STOPS.includes(id)) return; const ni=STOPS.indexOf(id); if(dir===undefined) dir=ni>=cur?1:-1; cur=ni; label(id);
   if(mobile()){ const t=(id==='overview'?'hero':id==='projects'?'hajar':id); deck(t,dir); return; }
+  if(flow()){ if(id==='overview'){ location.search='?board'; return; } const t=id==='projects'?'hajar':id; spyLock=Date.now(); document.getElementById(t).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); return; }
   fit(rectOf(id));
 }
 window.__go=go;
@@ -585,19 +697,19 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&!idx.hidden) closeIdx(); })
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(b.dataset.go);}));
 document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
-  const step=k=>{ let i=cur+k; if(mobile()) while(STOPS[i]==='overview'||STOPS[i]==='projects') i+=k; i=Math.min(Math.max(i,mobile()?1:0),STOPS.length-1); go(STOPS[i],k); };
+  const step=k=>{ let i=cur+k; if(mobile()||flow()) while(STOPS[i]==='overview'||STOPS[i]==='projects') i+=k; i=Math.min(Math.max(i,(mobile()||flow())?1:0),STOPS.length-1); go(STOPS[i],k); };
   if(a==='next') step(1);
   if(a==='prev') step(-1);
-  if(a==='overview'){ if(mobile()) openIdx(); else go('overview'); }
+  if(a==='overview'){ if(mobile()||flow()) openIdx(); else go('overview'); }
   if(a==='in'||a==='out') zoomAt(innerWidth/2,innerHeight/2,a==='in'?1.3:1/1.3,true);
 }));
 document.querySelectorAll('.fr').forEach(f=>{
-  f.addEventListener('click',e=>{ if(moved||mobile()) return; if(e.target.closest('a,button:not(.fr-zoom)')) return; go(f.id); });
+  f.addEventListener('click',e=>{ if(moved||mobile()||flow()) return; if(e.target.closest('a,button:not(.fr-zoom)')) return; go(f.id); });
 });
 function zoomAt(cx,cy,k,anim){ const ns=Math.min(Math.max(s*k,.12),2.5); tx=cx-(cx-tx)*(ns/s); ty=cy-(cy-ty)*(ns/s); s=ns; apply(anim); }
-vp.addEventListener('wheel',e=>{ if(mobile()) return; e.preventDefault(); if(e.ctrlKey||Math.abs(e.deltaY)>Math.abs(e.deltaX)) zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*0.0015),false); else {tx-=e.deltaX;ty-=e.deltaY;apply(false);} hideHint(); },{passive:false});
+vp.addEventListener('wheel',e=>{ if(mobile()||flow()) return; e.preventDefault(); if(e.ctrlKey||Math.abs(e.deltaY)>Math.abs(e.deltaX)) zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*0.0015),false); else {tx-=e.deltaX;ty-=e.deltaY;apply(false);} hideHint(); },{passive:false});
 let ptrs=new Map(), start=null, moved=false, pinch=null;
-vp.addEventListener('pointerdown',e=>{ if(mobile()) return; if(e.target.closest('a,button')) return; ptrs.set(e.pointerId,e); moved=false; start={x:e.clientX,y:e.clientY,tx,ty}; vp.classList.add('drag');
+vp.addEventListener('pointerdown',e=>{ if(mobile()||flow()) return; if(e.target.closest('a,button')) return; ptrs.set(e.pointerId,e); moved=false; start={x:e.clientX,y:e.clientY,tx,ty}; vp.classList.add('drag');
   if(ptrs.size===2){const [a,b]=[...ptrs.values()]; pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),s};} });
 addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,e);
   if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); zoomAt((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2,(pinch.s*d/pinch.d)/s,false); moved=true; return;}
@@ -607,11 +719,11 @@ let tsx=null,tsy=null;
 vp.addEventListener('touchstart',e=>{ if(!mobile()) return; tsx=e.touches[0].clientX; tsy=e.touches[0].clientY; },{passive:true});
 vp.addEventListener('touchend',e=>{ if(!mobile()||tsx===null) return; const dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy; tsx=null;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){ const rtl=root.dir==='rtl'; const fwd=rtl?dx>0:dx<0; document.querySelector('.dock [data-act='+(fwd?'next':'prev')+']').click(); hideHint(); } });
-addEventListener('keydown',e=>{ if(mobile()) return; const rtl=root.dir==='rtl';
+addEventListener('keydown',e=>{ if(mobile()||flow()||document.getElementById('intro').style.display!=='none') return; const rtl=root.dir==='rtl';
   if(e.key==='ArrowRight') go(STOPS[rtl?Math.max(cur-1,0):Math.min(cur+1,STOPS.length-1)]);
   if(e.key==='ArrowLeft') go(STOPS[rtl?Math.min(cur+1,STOPS.length-1):Math.max(cur-1,0)]);
   if(e.key==='Escape'||e.key==='0') go('overview'); });
-addEventListener('resize',()=>{ if(!mobile()) fit(rectOf(STOPS[cur]),false); else if(!mcur) deck('hero',1); });
+addEventListener('resize',()=>{ if(mobile()){ if(!mcur) deck('hero',1); } else if(!flow()) fit(rectOf(STOPS[cur]),false); });
 let hinted=false; function hideHint(){ if(hinted) return; hinted=true; const h=document.getElementById('hint'); if(h) h.style.opacity=0; }
 setTimeout(hideHint,7000);
 document.getElementById('lang').onclick=()=>{ const en=!root.classList.contains('lang-en'); root.classList.toggle('lang-en',en); root.lang=en?'en':'ar'; root.dir=en?'ltr':'rtl'; try{localStorage.setItem('lang',en?'en':'ar')}catch(e){} label(STOPS[cur]); if(!idx.hidden) buildIdx(); };
@@ -633,9 +745,52 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&!lb.hidden) lbClose(); });
 const thBtn=document.getElementById('theme'), thIc=document.getElementById('theme-ic');
 const thSet=()=>{ const L=root.classList.contains('light'); document.querySelectorAll('img[data-light]').forEach(i=>i.src=L?i.dataset.light:i.dataset.dark); }; thSet();
 thBtn.onclick=()=>{ const l=!root.classList.contains('light'); root.classList.toggle('light',l); try{localStorage.setItem('theme',l?'light':'dark')}catch(e){} thSet(); };
-// intro: show whole board, then fly to hero
-if(mobile()){ deck('hero',1); }
-else { fit(rectOf('overview'),false); label('overview'); cur=0; setTimeout(()=>go('hero'),1100); }
+// scroll spy + reveal on the normal desktop page
+if(!BOARD){
+  root.classList.add('reveal');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting||!flow()||Date.now()-spyLock<900) return; const i=STOPS.indexOf(e.target.id); if(i>=0){ cur=i; label(e.target.id); } }),{rootMargin:'-42% 0px -52% 0px'});
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); rv.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  document.querySelectorAll('.fr').forEach(f=>{ spy.observe(f); rv.observe(f); });
+  addEventListener('scroll',()=>{ if(flow()&&scrollY<40){ cur=1; label('hero'); } },{passive:true});
+}
+function startSite(){
+  if(mobile()){ if(!mcur) deck('hero',1); }
+  else if(flow()){ scrollTo(0,0); cur=1; label('hero'); }
+  else { fit(rectOf('overview'),false); label('overview'); cur=0; setTimeout(()=>go('hero'),900); }
+}
+if(mobile()) deck('hero',1); else if(flow()){ cur=1; label('hero'); } else { fit(rectOf('overview'),false); label('overview'); cur=0; }
+
+// ===== intro: fly into the laptop screen =====
+(function(){
+  const intro=document.getElementById('intro'), wrap=document.getElementById('iz-wrap'), scr=document.getElementById('iz-scr');
+  let done=false, running=false;
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const prevOv=root.style.overflow; root.style.overflow='hidden';
+  const finish=()=>{ if(done) return; done=true; intro.classList.add('gone'); root.style.overflow=prevOv; setTimeout(()=>{ intro.style.display='none'; },650); startSite(); };
+  const skip=()=>{ if(done) return; intro.classList.add('run','flash'); setTimeout(finish,260); };
+  const run=()=>{
+    if(running||done) return; running=true; intro.classList.add('run','typing');
+    if(RM){ skip(); return; }
+    setTimeout(()=>{
+      const r=scr.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const k=Math.max(innerWidth/r.width,innerHeight/r.height)*1.08;
+      wrap.style.transformOrigin=cx+'px '+cy+'px';
+      wrap.classList.add('zoom');
+      wrap.style.transform=`translate(${innerWidth/2-cx}px,${innerHeight/2-cy}px) scale(${k})`;
+      setTimeout(()=>intro.classList.add('flash'),1450);
+      setTimeout(finish,1950);
+    },1150);
+  };
+  window.__intro={run,skip};
+  document.getElementById('iz-go').addEventListener('click',e=>{ e.stopPropagation(); run(); });
+  document.getElementById('iz-skip').addEventListener('click',e=>{ e.stopPropagation(); skip(); });
+  intro.addEventListener('click',()=>run());
+  intro.addEventListener('wheel',e=>{ e.preventDefault(); if(e.deltaY>8) run(); },{passive:false});
+  let ty0=null; intro.addEventListener('touchstart',e=>{ ty0=e.touches[0].clientY; },{passive:true});
+  intro.addEventListener('touchend',e=>{ if(ty0!==null&&ty0-e.changedTouches[0].clientY>40) run(); ty0=null; });
+  addEventListener('keydown',e=>{ if(done) return; if(['Enter',' ','ArrowDown','PageDown'].includes(e.key)){ e.preventDefault(); run(); } if(e.key==='Escape') skip(); });
+  setTimeout(()=>{ try{ document.getElementById('iz-go').focus({preventScroll:true}); }catch(_){} },300);
+})();
 })();
 </script>
 </body>
