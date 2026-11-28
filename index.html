@@ -297,6 +297,21 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
 #iz-flash{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .5s ease}
 #intro.flash #iz-flash{opacity:1}
 @media (prefers-reduced-motion:reduce){#iz-wrap.zoom{transition:none}}
+.iz-day{display:none}
+html.light #intro{background:#b5ddf7}
+html.light .iz-day{display:inline}
+html.light .iz-stars{display:none}
+html.light .iz-ground{fill:url(#izgroundday);stroke:rgba(110,140,40,.45)}
+html.light .iz-grid{stroke:rgba(120,90,40,.10)}
+html.light .iz-shadow{opacity:.14}
+html.light .iz-glow{opacity:.35;animation:none}
+html.light .iz-desk{fill:#9a7650}html.light .iz-leg{fill:#7a5c3e}
+html.light .iz-t2{fill:#111827}
+html.light .iz-logo .u{color:#3f6212}html.light .iz-logo .h{color:#1d4ed8}html.light .iz-logo .m{color:#334155}
+html.light .iz-skip{color:#1f2937;background:rgba(255,255,255,.75);border-color:rgba(15,23,42,.12)}
+html.light .iz-hi{color:#0f172a}html.light .iz-hint{color:#334155}
+html.light .iz-go{box-shadow:0 0 0 6px rgba(77,124,15,.15),0 10px 30px rgba(77,124,15,.2)}
+.iz-cloud{animation:drift linear infinite alternate}@keyframes drift{to{transform:translateX(-120px)}}
 .board-only{display:none!important}
 @media (min-width:761px){html:not(.flow) .board-only{display:inline-flex!important;align-items:center}}
 
@@ -420,6 +435,9 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
  <radialGradient id="izmoon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#eef1f5" stop-opacity=".22"/><stop offset="1" stop-color="#eef1f5" stop-opacity="0"/></radialGradient>
  <linearGradient id="izground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2538"/><stop offset=".4" stop-color="#111827"/><stop offset="1" stop-color="#0a0e13"/></linearGradient>
  <radialGradient id="izglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4ff3f" stop-opacity=".32"/><stop offset="1" stop-color="#d4ff3f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="izskyday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbcf0"/><stop offset=".55" stop-color="#b5ddf7"/><stop offset="1" stop-color="#eef7fc"/></linearGradient>
+ <radialGradient id="izsun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1b8" stop-opacity=".9"/><stop offset=".4" stop-color="#ffe9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="izgroundday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e2bf"/><stop offset=".35" stop-color="#e2cc9b"/><stop offset="1" stop-color="#c9ad74"/></linearGradient>
  <radialGradient id="izfloor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4ff3f" stop-opacity=".13"/><stop offset="1" stop-color="#d4ff3f" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="1600" height="900" fill="url(#izsky)"/>
@@ -427,13 +445,19 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
 <circle cx="1250" cy="170" r="190" fill="url(#izmoon)"/>
 <circle cx="1250" cy="170" r="74" fill="#e8ecf2"/><circle cx="1226" cy="150" r="13" fill="#d3d9e2"/><circle cx="1272" cy="196" r="9" fill="#d3d9e2"/><circle cx="1280" cy="140" r="6" fill="#d3d9e2"/>
 <circle cx="330" cy="250" r="18" fill="#2f3d5c"/>
-<ellipse cx="800" cy="1420" rx="1300" ry="780" fill="url(#izground)" stroke="rgba(212,255,63,.28)" stroke-width="2"/>
-<g fill="none" stroke="rgba(130,170,255,.07)" stroke-width="1.5"><ellipse cx="800" cy="1420" rx="1150" ry="690" /><ellipse cx="800" cy="1420" rx="1000" ry="600" /><ellipse cx="800" cy="1420" rx="850" ry="510" /><ellipse cx="800" cy="1420" rx="700" ry="420" /><ellipse cx="800" cy="1420" rx="550" ry="330" /><ellipse cx="800" cy="1420" rx="400" ry="240" /></g>
-<ellipse cx="840" cy="735" rx="300" ry="38" fill="#05070b" opacity=".55"/>
+<g class="iz-day">
+ <rect x="-200" y="-200" width="2000" height="1300" fill="url(#izskyday)"/>
+ <circle cx="1250" cy="170" r="230" fill="url(#izsun)"/>
+ <circle cx="1250" cy="170" r="70" fill="#ffd45c"/><circle cx="1250" cy="170" r="70" fill="none" stroke="#fff3c4" stroke-width="6" opacity=".7"/>
+ <g class="iz-cloud" style="animation-duration:70s"><g transform="translate(240 170) scale(1.3)" fill="#ffffff"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-28" cy="-10" rx="30" ry="22"/><ellipse cx="18" cy="-18" rx="34" ry="28"/><ellipse cx="46" cy="-4" rx="26" ry="18"/></g></g><g class="iz-cloud" style="animation-duration:90s"><g transform="translate(620 110) scale(0.9)" fill="#ffffff"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-28" cy="-10" rx="30" ry="22"/><ellipse cx="18" cy="-18" rx="34" ry="28"/><ellipse cx="46" cy="-4" rx="26" ry="18"/></g></g><g class="iz-cloud" style="animation-duration:80s"><g transform="translate(980 250) scale(1.1)" fill="#ffffff"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-28" cy="-10" rx="30" ry="22"/><ellipse cx="18" cy="-18" rx="34" ry="28"/><ellipse cx="46" cy="-4" rx="26" ry="18"/></g></g><g class="iz-cloud" style="animation-duration:100s"><g transform="translate(1480 330) scale(0.8)" fill="#ffffff"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-28" cy="-10" rx="30" ry="22"/><ellipse cx="18" cy="-18" rx="34" ry="28"/><ellipse cx="46" cy="-4" rx="26" ry="18"/></g></g><g class="iz-cloud" style="animation-duration:95s"><g transform="translate(420 380) scale(0.7)" fill="#ffffff"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-28" cy="-10" rx="30" ry="22"/><ellipse cx="18" cy="-18" rx="34" ry="28"/><ellipse cx="46" cy="-4" rx="26" ry="18"/></g></g><g class="iz-cloud" style="animation-duration:85s"><g transform="translate(1700 140) scale(1.0)" fill="#ffffff"><ellipse cx="0" cy="0" rx="60" ry="22"/><ellipse cx="-28" cy="-10" rx="30" ry="22"/><ellipse cx="18" cy="-18" rx="34" ry="28"/><ellipse cx="46" cy="-4" rx="26" ry="18"/></g></g><path d="M560 230 q7 -7 14 0 q7 -7 14 0" fill="none" stroke="#3b4a5e" stroke-width="2.2" stroke-linecap="round"/><path d="M600 250 q7 -7 14 0 q7 -7 14 0" fill="none" stroke="#3b4a5e" stroke-width="2.2" stroke-linecap="round"/><path d="M585 205 q7 -7 14 0 q7 -7 14 0" fill="none" stroke="#3b4a5e" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<ellipse class="iz-ground" cx="800" cy="1420" rx="1300" ry="780" fill="url(#izground)" stroke="rgba(212,255,63,.28)" stroke-width="2"/>
+<g class="iz-grid" fill="none" stroke="rgba(130,170,255,.07)" stroke-width="1.5"><ellipse cx="800" cy="1420" rx="1150" ry="690" /><ellipse cx="800" cy="1420" rx="1000" ry="600" /><ellipse cx="800" cy="1420" rx="850" ry="510" /><ellipse cx="800" cy="1420" rx="700" ry="420" /><ellipse cx="800" cy="1420" rx="550" ry="330" /><ellipse cx="800" cy="1420" rx="400" ry="240" /></g>
+<ellipse class="iz-shadow" cx="840" cy="735" rx="300" ry="38" fill="#05070b" opacity=".55"/>
 <ellipse cx="865" cy="650" rx="260" ry="80" fill="url(#izfloor)"/>
 <circle class="iz-glow" cx="865" cy="566" r="190" fill="url(#izglow)"/>
-<rect x="730" y="612" width="280" height="11" rx="3" fill="#2b3649"/>
-<rect x="748" y="623" width="9" height="105" fill="#222c3c"/><rect x="984" y="623" width="9" height="105" fill="#222c3c"/>
+<rect class="iz-desk" x="730" y="612" width="280" height="11" rx="3" fill="#2b3649"/>
+<rect class="iz-leg" x="748" y="623" width="9" height="105" fill="#222c3c"/><rect class="iz-leg" x="984" y="623" width="9" height="105" fill="#222c3c"/>
 <rect x="966" y="590" width="18" height="22" rx="3" fill="#3a4a62"/><path d="M984 595 q9 0 9 8 q0 8 -9 8" fill="none" stroke="#3a4a62" stroke-width="3"/>
 <polygon points="782,612 948,612 962,621 768,621" fill="#3b4b63"/>
 <rect x="788" y="514" width="154" height="98" rx="7" fill="#1c2534"/>
