@@ -321,17 +321,15 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
  html.flow .f-hero h1{font-size:clamp(54px,6.4vw,84px)}
  html.flow .f-quote blockquote{font-size:26px}
  html.flow .dock [data-act=in],html.flow .dock [data-act=out],html.flow .dock .sep{display:none}
- /* one section per screen: snap, focus zoom */
- html.flow{scroll-snap-type:y mandatory;scroll-padding-top:64px}
- html.flow #board{display:flex!important;flex-direction:column;align-items:center;gap:0!important;max-width:none!important;padding:0 28px!important}
- html.flow .fr{width:min(1080px,100%)!important;margin-block:max(6vh,calc((100vh - 64px - var(--h,600px)) / 2))!important;scroll-snap-align:center;scroll-snap-stop:always}
- html.flow #hero{margin-top:calc(max(6vh,calc((100vh - 64px - var(--h,600px)) / 2)) + 64px)!important}
- html.flow .f-proj .pj{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto}
- html.flow .f-proj .pj-media{min-height:420px;border-bottom:0;border-inline-end:1px solid var(--line)}
- html.flow .f-proj .pj-info{display:flex;flex-direction:column;justify-content:center}
- html.flow .vol{grid-template-columns:1fr 1fr}
- html.flow.reveal .fr{opacity:.16;transform:scale(.84);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
- html.flow.reveal .fr.on{opacity:1;transform:none}
+ .sec-h{display:none}
+ html.flow .sec-h{display:flex;align-items:center;gap:16px;grid-column:1/-1;margin:64px 0 2px;scroll-margin-top:84px}
+ html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:8px;padding:5px 10px}
+ html.flow .sec-h h2{font-size:34px;line-height:1.2;margin:0;white-space:nowrap}
+ html.flow .sec-h i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}html[dir=rtl].flow .sec-h i{background:linear-gradient(-90deg,var(--line),transparent)}
+ html.light.flow .sec-h .sn{color:#4d7c0f;border-color:rgba(77,124,15,.35);background:#f2fbd8}
+ html.flow.reveal .fr,html.flow.reveal .sec-h{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
+ html.flow.reveal .fr.seen,html.flow.reveal .sec-h.seen{opacity:1;transform:none}
+ html.flow.reveal .sec-h{transition:opacity .6s ease,transform .6s ease}
 }
 @media (min-width:761px) and (max-width:1020px){html.flow .f-about,html.flow .f-vision,html.flow .f-learning,html.flow .f-volunteer,html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf{grid-column:1/-1}html.flow .f-next .pj{grid-template-columns:1fr}}
 /* a11y */
@@ -494,7 +492,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
 <div id="vp"><div id="board">
   <div class="note-lbl big" style="left:100px;top:40px"><span class="ar">بورد ياسمين</span><span class="en">yasmin’s board</span></div>
   <div class="note-lbl" style="left:100px;top:1370px"><span class="ar">// المشاريع</span><span class="en">// projects</span></div>
-  
+  <div class="sec-h" style="order:3"><span class="sn">01</span><h2><span class="ar">عنّي</span><span class="en">About</span></h2><i></i></div><div class="sec-h" style="order:5"><span class="sn">02</span><h2><span class="ar">المشاريع</span><span class="en">Projects</span></h2><i></i></div><div class="sec-h" style="order:11"><span class="sn">03</span><h2><span class="ar">الشهادات والخبرات</span><span class="en">Experience</span></h2><i></i></div><div class="sec-h" style="order:14"><span class="sn">04</span><h2><span class="ar">تواصل</span><span class="en">Contact</span></h2><i></i></div>
   <section class="fr f-quote" id="quote" data-x="1250" data-y="160" data-w="1000" data-h="260" style="left:1250px;top:160px;width:1000px;min-height:260px">
     <div class="fr-bar"><i></i><i></i><i></i><span>~/quote.txt</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
@@ -738,7 +736,7 @@ function deck(t,dir){
 function go(id,dir){
   if(!STOPS.includes(id)) return; const ni=STOPS.indexOf(id); if(dir===undefined) dir=ni>=cur?1:-1; cur=ni; label(id);
   if(mobile()){ const t=(id==='overview'?'hero':id==='projects'?'hajar':id); deck(t,dir); return; }
-  if(flow()){ if(id==='overview'){ location.search='?board'; return; } const t=id==='projects'?'hajar':id; spyLock=Date.now(); document.getElementById(t).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}); return; }
+  if(flow()){ if(id==='overview'){ location.search='?board'; return; } const t=id==='projects'?'hajar':id; spyLock=Date.now(); document.getElementById(t).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); return; }
   fit(rectOf(id));
 }
 window.__go=go;
@@ -808,9 +806,7 @@ if(!BOARD){
   root.classList.add('reveal');
   const spy=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting||!flow()||Date.now()-spyLock<900) return; const i=STOPS.indexOf(e.target.id); if(i>=0){ cur=i; label(e.target.id); } }),{rootMargin:'-42% 0px -52% 0px'});
   const rv=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); rv.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.06});
-  const on=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-44% 0px -44% 0px'});
-  const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--h',e.target.offsetHeight+'px')));
-  document.querySelectorAll('.fr').forEach(f=>{ spy.observe(f); rv.observe(f); on.observe(f); ro.observe(f); });
+  document.querySelectorAll('.fr').forEach(f=>{ spy.observe(f); rv.observe(f); }); document.querySelectorAll('.sec-h').forEach(f=>rv.observe(f));
   addEventListener('scroll',()=>{ if(flow()&&scrollY<40){ cur=1; label('hero'); } },{passive:true});
 }
 function startSite(){
