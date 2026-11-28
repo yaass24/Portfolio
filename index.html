@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yasmin Almomen | ياسمين المؤمن</title>
-<meta name="description" content="Yasmin Almomen — Computer Information Systems, Imam Abdulrahman Bin Faisal University">
+<meta name="description" content="Portfolio of Yasmin Almomen, a final-year Computer Information Systems student at Imam Abdulrahman Bin Faisal University: projects in data, systems analysis and UX.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yaass24.github.io/Portfolio/">
 <meta property="og:title" content="Yasmin Almomen | ياسمين المؤمن">
@@ -197,7 +197,7 @@ html.light .chips.g>span{color:#047857;background:#ecfdf5;border-color:rgba(4,12
 .lb button{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px}
 [hidden]{display:none!important}
 
-html.light{--bg:#eef1f5;--panel:#ffffff;--tile:#f6f8fa;--line:#e1e6ec;--text:#111827;--muted:#5f6b7a;--cm:#7a8696;--acc:#c6f432;--kw:#7c3aed;--fn:#2563eb;--num:#c2410c;--grn:#047857;
+html.light{--bg:#eef1f5;--panel:#ffffff;--tile:#f6f8fa;--line:#e1e6ec;--text:#111827;--muted:#5f6b7a;--cm:#5f6b7a;--acc:#c6f432;--kw:#7c3aed;--fn:#2563eb;--num:#c2410c;--grn:#047857;
  --glass:rgba(255,255,255,.92);--frame:#ffffff;--topbar:rgba(238,241,245,.95);--hover:#f1f4f8;--bar:#f6f8fa;--deep:#f6f8fa;--soft:#374151;--ghost:#dfe5ec;--dot:rgba(17,24,39,.09)}
 html.light body{color:var(--text)}
 html.light .fr{box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 32px rgba(17,24,39,.07)}
@@ -318,11 +318,13 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
  html.flow .f-learning,html.flow .f-volunteer,html.flow .f-about,html.flow .f-vision{align-self:stretch}
  html.flow .vol{grid-template-columns:1fr}
  html.flow .f-hero .fr-body{padding:48px 56px}
- html.flow .f-hero h1{font-size:clamp(54px,6.4vw,84px)}
+ html.flow .f-hero h1{font-size:clamp(48px,5.4vw,72px)}
+ html.flow .dock,html.flow .idx{display:none!important}
+ html.flow .top{background:var(--topbar);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);padding:10px 20px}
  html.flow .f-quote blockquote{font-size:26px}
  html.flow .dock [data-act=in],html.flow .dock [data-act=out],html.flow .dock .sep{display:none}
  .sec-h{display:none}
- html.flow .sec-h{display:flex;align-items:center;gap:16px;grid-column:1/-1;margin:64px 0 2px;scroll-margin-top:84px}
+ html.flow .sec-h{display:flex;align-items:center;gap:16px;grid-column:1/-1;margin:64px 0 2px;scroll-margin-top:100px}
  html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:8px;padding:5px 10px}
  html.flow .sec-h h2{font-size:34px;line-height:1.2;margin:0;white-space:nowrap}
  html.flow .sec-h i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}html[dir=rtl].flow .sec-h i{background:linear-gradient(-90deg,var(--line),transparent)}
@@ -477,14 +479,11 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
 <header class="top">
   <a href="#" class="logo" data-go="hero"><span class="u">yasmin</span><span class="m">@</span><span class="h">portfolio</span><span class="m">:~$</span></a>
   <nav class="nav">
-    <button data-go="overview">⊞ <span class="ar">البورد</span><span class="en">board</span></button>
-    <button data-go="about"><span class="ar">عنّي</span><span class="en">about</span></button>
-    <button data-go="vision"><span class="ar">رؤية 2030</span><span class="en">vision</span></button>
-    <button data-go="projects"><span class="ar">المشاريع</span><span class="en">projects</span></button>
-    <button data-go="learning"><span class="ar">الشهادات</span><span class="en">certificates</span></button>
-    <button data-go="volunteer"><span class="ar">التطوع</span><span class="en">volunteering</span></button>
-    <button data-go="hackathons"><span class="ar">الهاكاثونات</span><span class="en">hackathons</span></button>
-    <button data-go="contact"><span class="ar">تواصل</span><span class="en">contact</span></button>
+    <button class="board-only" data-go="overview">⊞ <span class="ar">البورد</span><span class="en">board</span></button>
+    <button data-go="about"><span class="ar">عنّي</span><span class="en">About</span></button>
+    <button data-go="projects"><span class="ar">المشاريع</span><span class="en">Projects</span></button>
+    <button data-go="learning"><span class="ar">الشهادات والخبرات</span><span class="en">Experience</span></button>
+    <button data-go="contact"><span class="ar">تواصل</span><span class="en">Contact</span></button>
   </nav>
   <div class="tr"><a class="chipbtn board-only" href="./"><span class="ar">عرض عادي</span><span class="en">normal view</span></a><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة"><span class="ar">EN</span><span class="en">عربي</span></button></div>
 </header>
@@ -492,7 +491,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
 <div id="vp"><div id="board">
   <div class="note-lbl big" style="left:100px;top:40px"><span class="ar">بورد ياسمين</span><span class="en">yasmin’s board</span></div>
   <div class="note-lbl" style="left:100px;top:1370px"><span class="ar">// المشاريع</span><span class="en">// projects</span></div>
-  <div class="sec-h" style="order:3"><span class="sn">01</span><h2><span class="ar">عنّي</span><span class="en">About</span></h2><i></i></div><div class="sec-h" style="order:5"><span class="sn">02</span><h2><span class="ar">المشاريع</span><span class="en">Projects</span></h2><i></i></div><div class="sec-h" style="order:11"><span class="sn">03</span><h2><span class="ar">الشهادات والخبرات</span><span class="en">Experience</span></h2><i></i></div><div class="sec-h" style="order:14"><span class="sn">04</span><h2><span class="ar">تواصل</span><span class="en">Contact</span></h2><i></i></div>
+  <div class="sec-h" id="sec-about" style="order:3"><span class="sn" aria-hidden="true">01</span><h2><span class="ar">عنّي</span><span class="en">About</span></h2><i></i></div><div class="sec-h" id="sec-projects" style="order:5"><span class="sn" aria-hidden="true">02</span><h2><span class="ar">المشاريع</span><span class="en">Projects</span></h2><i></i></div><div class="sec-h" id="sec-experience" style="order:11"><span class="sn" aria-hidden="true">03</span><h2><span class="ar">الشهادات والخبرات</span><span class="en">Experience</span></h2><i></i></div><div class="sec-h" id="sec-contact" style="order:14"><span class="sn" aria-hidden="true">04</span><h2><span class="ar">تواصل</span><span class="en">Contact</span></h2><i></i></div>
   <section class="fr f-quote" id="quote" data-x="1250" data-y="160" data-w="1000" data-h="260" style="left:1250px;top:160px;width:1000px;min-height:260px">
     <div class="fr-bar"><i></i><i></i><i></i><span>~/quote.txt</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
@@ -506,13 +505,13 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
       <h1><span class="ar">ياسمين المؤمن</span><span class="en">Yasmin Almomen</span><em><span class="ar">Yasmin Almomen</span><span class="en">ياسمين المؤمن</span></em></h1>
       <p class="tag1"><span class="ar">أبني حلولًا رقمية <mark>لمشاكل حقيقية</mark></span><span class="en">I build digital solutions for <mark>real problems</mark></span><span class="cursor"></span></p>
       <p class="sub"><span class="ar">طالبة نظم معلومات حاسوبية في السنة الأخيرة · جامعة الإمام عبدالرحمن بن فيصل</span><span class="en">Final-year Computer Information Systems student · Imam Abdulrahman Bin Faisal University</span></p>
-      <div class="row"><button class="btn acc" data-go="projects"><span class="ar">استكشف أعمالي ←</span><span class="en">explore my work →</span></button><button class="btn" data-go="overview"><span class="ar">شوف البورد كامل ⊞</span><span class="en">see the whole board ⊞</span></button><a class="btn cv-btn" href="assets/cv.pdf" download hidden><span class="ar">السيرة الذاتية ↓</span><span class="en">Résumé ↓</span></a></div></div>
+      <div class="row"><button class="btn acc" data-go="projects"><span class="ar">استكشف أعمالي ←</span><span class="en">explore my work →</span></button><button class="btn" data-go="contact"><span class="ar">تواصل معي</span><span class="en">Contact me</span></button><a class="btn cv-btn" href="assets/cv.pdf" download hidden><span class="ar">السيرة الذاتية ↓</span><span class="en">Résumé ↓</span></a></div></div>
   </section>
   <section class="fr f-proj" id="hajar" data-x="100" data-y="1440" data-w="620" data-h="780" style="left:100px;top:1440px;width:620px;min-height:780px">
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/hajar</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card "><img src="assets/hajar-logo-dark-v3.png" data-dark="assets/hajar-logo-dark-v3.png" data-light="assets/hajar-logo-light-v3.png" alt="HAJAR" style="width:226px!important;height:106px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status live"><i></i><span class="ar">الإصدار 2</span><span class="en">Version 2</span></span></div>
+        <div class="pj-media"><div class="logo-card "><img loading="lazy" decoding="async" src="assets/hajar-logo-dark-v3.png" data-dark="assets/hajar-logo-dark-v3.png" data-light="assets/hajar-logo-light-v3.png" alt="HAJAR" style="width:226px!important;height:106px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status live"><i></i><span class="ar">الإصدار 2</span><span class="en">Version 2</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">هَجَر <bdi>· HAJAR</bdi></span><span class="en">HAJAR <bdi class="bd-ar"><span class="dt">·</span> هَجَر</bdi></span></h3>
           <p class="hook"><span class="ar">الأحساء في لعبة ثلاثية الأبعاد</span><span class="en">Al-Ahsa as a 3D adventure</span></p>
@@ -526,7 +525,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/mueen</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card "><img src="assets/mueen-logo-trim.png" alt="MU'EEN" style="width:242px!important;height:99px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج أولي</span><span class="en">Prototype</span></span></div>
+        <div class="pj-media"><div class="logo-card "><img loading="lazy" decoding="async" src="assets/mueen-logo-trim.png" alt="MU'EEN" style="width:242px!important;height:99px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج أولي</span><span class="en">Prototype</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">مُعين <bdi>· MU'EEN</bdi></span><span class="en">MU'EEN <bdi class="bd-ar"><span class="dt">·</span> مُعين</bdi></span></h3>
           <p class="hook"><span class="ar">دعم صحي استباقي داخل الحرم</span><span class="en">Proactive campus health support</span></p>
@@ -540,7 +539,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/wadeh</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card lc-wide"><img src="assets/wadeh-logo-v2-trim.png" data-dark="assets/wadeh-logo-v2-trim.png" data-light="assets/wadeh-logo-light-trim.png" alt="WADEH" style="width:241px!important;height:100px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status live"><i></i><span class="ar">الإصدار 2</span><span class="en">Version 2</span></span></div>
+        <div class="pj-media"><div class="logo-card lc-wide"><img loading="lazy" decoding="async" src="assets/wadeh-logo-v2-trim.png" data-dark="assets/wadeh-logo-v2-trim.png" data-light="assets/wadeh-logo-light-trim.png" alt="WADEH" style="width:241px!important;height:100px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status live"><i></i><span class="ar">الإصدار 2</span><span class="en">Version 2</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">واضح <bdi>· WADEH</bdi></span><span class="en">WADEH <bdi class="bd-ar"><span class="dt">·</span> واضح</bdi></span></h3>
           <p class="hook"><span class="ar">تجربة بنكية أوضح وأسهل</span><span class="en">A clearer, simpler banking experience</span></p>
@@ -554,7 +553,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/rawiyyah</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card "><img src="assets/rawiyyah-logo-dark-trim.png" data-dark="assets/rawiyyah-logo-dark-trim.png" data-light="assets/rawiyyah-logo-light-trim.png" alt="RAWIYYAH" style="width:204px!important;height:118px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج أولي</span><span class="en">Prototype</span></span></div>
+        <div class="pj-media"><div class="logo-card "><img loading="lazy" decoding="async" src="assets/rawiyyah-logo-dark-trim.png" data-dark="assets/rawiyyah-logo-dark-trim.png" data-light="assets/rawiyyah-logo-light-trim.png" alt="RAWIYYAH" style="width:204px!important;height:118px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج أولي</span><span class="en">Prototype</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">رَويَّة <bdi>· RAWIYYAH</bdi></span><span class="en">RAWIYYAH <bdi class="bd-ar"><span class="dt">·</span> رَويَّة</bdi></span></h3>
           <p class="hook"><span class="ar">تخطيط ملاعب دامجة ومراجعتها واعتمادها</span><span class="en">Plan, review and approve inclusive playgrounds</span></p>
@@ -568,7 +567,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/dhad</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card "><img src="assets/dhad-logo-trim.png" alt="DHAD" style="width:168px!important;height:152px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status live"><i></i><span class="ar">متاح</span><span class="en">Live</span></span></div>
+        <div class="pj-media"><div class="logo-card "><img loading="lazy" decoding="async" src="assets/dhad-logo-trim.png" alt="DHAD" style="width:168px!important;height:152px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status live"><i></i><span class="ar">متاح</span><span class="en">Live</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">ضاد <bdi>· DHAD</bdi></span><span class="en">DHAD <bdi class="bd-ar"><span class="dt">·</span> ضاد</bdi></span></h3>
           <p class="hook"><span class="ar">تعلّم العربية... وعِش الحكاية</span><span class="en">Learn Arabic by living the story</span></p>
@@ -582,7 +581,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/khalaf</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="pj">
-        <div class="pj-media"><div class="logo-card "><img src="assets/khalaf-logo-dark-v2.png" data-dark="assets/khalaf-logo-dark-v2.png" data-light="assets/khalaf-logo-light-v2.png" alt="KHALAF" style="width:300px!important;height:148px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج بحثي</span><span class="en">Research Prototype</span></span></div>
+        <div class="pj-media"><div class="logo-card "><img loading="lazy" decoding="async" src="assets/khalaf-logo-dark-v2.png" data-dark="assets/khalaf-logo-dark-v2.png" data-light="assets/khalaf-logo-light-v2.png" alt="KHALAF" style="width:300px!important;height:148px!important;max-width:none!important;max-height:none!important;transform:none"></div><span class="status dev"><i></i><span class="ar">نموذج بحثي</span><span class="en">Research Prototype</span></span></div>
         <div class="pj-info">
           <h3><span class="ar">خَلَف <bdi>· KHALAF</bdi></span><span class="en">KHALAF <bdi class="bd-ar"><span class="dt">·</span> خَلَف</bdi></span></h3>
           <p class="hook"><span class="ar">حفظ اللهجات العربية بالذكاء الاصطناعي</span><span class="en">Preserving Arabic dialects through AI</span></p>
@@ -601,7 +600,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
           <h3><span class="ar">مشاريع قادمة</span><span class="en">Upcoming projects</span></h3>
           <p class="hook"><span class="ar">مشروعان جديدان قيد العمل</span><span class="en">2 new projects in progress</span></p>
           
-          <div class="facts"><div class="fact"><span><span class="ar">النوع</span><span class="en">Type</span></span><b>—</b></div><div class="fact"><span><span class="ar">الأدوات</span><span class="en">Tools</span></span><b class="mono-b">—</b></div><div class="fact"><span><span class="ar">الحالة</span><span class="en">Status</span></span><b><span class="ar">قيد العمل</span><span class="en">In progress</span></b></div></div>
+          
           <div class="row"><a href="https://www.linkedin.com/in/yasmin-almomen-9a45a13a5" target="_blank" rel="noopener" class="btn acc sm"><span class="ar">تابعني لتعرفه أولًا</span><span class="en">Follow to see it first</span> ↗&#xFE0E;</a></div>
         </div>
       </div></div>
@@ -690,7 +689,7 @@ html.flow.arrive #board{animation:arriveZ 1s cubic-bezier(.2,.7,.2,1) both;trans
   <ul id="idx-list"></ul></div>
 </div>
 <div class="prog" id="prog"></div>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><img id="lb-img" alt=""><button id="lb-x" aria-label="Close / إغلاق">✕</button></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><img loading="lazy" decoding="async" id="lb-img" alt=""><button id="lb-x" aria-label="Close / إغلاق">✕</button></div>
 
 <script>
 (function(){
@@ -718,8 +717,8 @@ function label(id){
   const L=root.classList.contains('lang-en')?'en':'ar';
   document.getElementById('w-path').textContent=PATHS[id]||'~/';
   document.getElementById('w-name').textContent=NAMES[L][id]||'';
-  document.querySelectorAll('.fr').forEach(f=>f.classList.toggle('active',f.id===id||(id==='projects'&&f.classList.contains('f-proj'))));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.querySelectorAll('.fr').forEach(f=>f.classList.toggle('active',f.id===id||(id==='projects'&&!flow()&&f.classList.contains('f-proj'))));
+  { const G={vision:'about',hajar:'projects',mueen:'projects',wadeh:'projects',rawiyyah:'projects',dhad:'projects',khalaf:'projects',next:'projects',more:'projects',volunteer:'learning',hackathons:'learning'}, g=G[id]||id; document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===g)); }
   document.getElementById('prog').style.width=(100*STOPS.indexOf(id)/(STOPS.length-1))+'%';
   const vis=STOPS.filter(x=>x!=='overview'&&x!=='projects'), k=vis.indexOf(id);
   document.getElementById('w-count').textContent=k>=0?String(k+1).padStart(2,'0')+' / '+String(vis.length).padStart(2,'0'):'';
@@ -736,7 +735,7 @@ function deck(t,dir){
 function go(id,dir){
   if(!STOPS.includes(id)) return; const ni=STOPS.indexOf(id); if(dir===undefined) dir=ni>=cur?1:-1; cur=ni; label(id);
   if(mobile()){ const t=(id==='overview'?'hero':id==='projects'?'hajar':id); deck(t,dir); return; }
-  if(flow()){ if(id==='overview'){ location.search='?board'; return; } const t=id==='projects'?'hajar':id; spyLock=Date.now(); document.getElementById(t).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); return; }
+  if(flow()){ if(id==='overview'){ location.search='?board'; return; } const t={about:'sec-about',projects:'sec-projects',learning:'sec-experience',contact:'sec-contact'}[id]||id; spyLock=Date.now(); if(STOPS.indexOf(id)>=0){ cur=STOPS.indexOf(id); label(id); } document.getElementById(t).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); return; }
   fit(rectOf(id));
 }
 window.__go=go;
@@ -807,7 +806,7 @@ if(!BOARD){
   const spy=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting||!flow()||Date.now()-spyLock<900) return; const i=STOPS.indexOf(e.target.id); if(i>=0){ cur=i; label(e.target.id); } }),{rootMargin:'-42% 0px -52% 0px'});
   const rv=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); rv.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.06});
   document.querySelectorAll('.fr').forEach(f=>{ spy.observe(f); rv.observe(f); }); document.querySelectorAll('.sec-h').forEach(f=>rv.observe(f));
-  addEventListener('scroll',()=>{ if(flow()&&scrollY<40){ cur=1; label('hero'); } },{passive:true});
+  addEventListener('scroll',()=>{ if(flow()&&scrollY<40&&Date.now()-spyLock>900){ cur=1; label('hero'); } },{passive:true});
 }
 function startSite(){
   if(mobile()){ if(!mcur) deck('hero',1); }
@@ -821,8 +820,11 @@ if(mobile()) deck('hero',1); else if(flow()){ cur=1; label('hero'); } else { fit
   const intro=document.getElementById('intro'), wrap=document.getElementById('iz-wrap'), scr=document.getElementById('iz-scr');
   let done=false, running=false;
   const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const prevOv=root.style.overflow; root.style.overflow='hidden';
-  const finish=()=>{ if(done) return; done=true; intro.classList.add('gone'); root.style.overflow=prevOv; setTimeout(()=>{ intro.style.display='none'; },900); if(!root.classList.contains('arrive')) startSite(); };
+  const prevOv=root.style.overflow;
+  let seen=false; try{ seen=localStorage.getItem('introSeen')==='1'; }catch(_){}
+  if(seen&&!new URLSearchParams(location.search).has('intro')){ intro.style.display='none'; done=true; window.__intro={run(){},skip(){}}; startSite(); return; }
+  root.style.overflow='hidden';
+  const finish=()=>{ if(done) return; done=true; try{ localStorage.setItem('introSeen','1'); }catch(_){} intro.classList.add('gone'); root.style.overflow=prevOv; setTimeout(()=>{ intro.style.display='none'; },900); if(!root.classList.contains('arrive')) startSite(); };
   const skip=()=>{ if(done) return; intro.classList.add('run','flash'); setTimeout(finish,260); };
   const run=()=>{
     if(running||done) return; running=true; intro.classList.add('run','typing');
