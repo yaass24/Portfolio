@@ -844,11 +844,12 @@ if(!BOARD){
     const vh=innerHeight;
     groups.forEach(g=>{
       let top=1e9,bot=-1e9; g.forEach(e=>{ const r=e.getBoundingClientRect(); const t=r.top-(+e.dataset.ty||0); top=Math.min(top,t); bot=Math.max(bot,t+r.height); });
-      const en=Math.min(1,Math.max(0,(vh-top)/(vh*.55)));
-      const ex=Math.min(1,Math.max(0,(bot-64)/(vh*.45)));
-      const k=en<1?en:ex, ease=1-Math.pow(1-k,3);
-      const ty=en<1?(1-ease)*110:0, sc=en<1?.9+.1*ease:.93+.07*ease, op=en<1?.08+.92*ease:.2+.8*ease;
-      g.forEach(e=>{ e.dataset.ty=ty; e.style.transform=`translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`; e.style.opacity=op.toFixed(3); });
+      const en=Math.min(1,Math.max(0,(vh-top)/(vh*.85)));
+      const ex=Math.min(1,Math.max(0,(bot-64)/(vh*.7)));
+      const k=en<1?en:ex, ease=k*k*(3-2*k);
+      const ent=en<1, q=1-ease;
+      const ty=ent?q*220:-q*70, sc=ent?.8+.2*ease:.86+.14*ease, op=ent?ease:.05+.95*ease, rx=ent?q*16:-q*10;
+      g.forEach(e=>{ e.dataset.ty=ty; e.style.transform=`perspective(1400px) translateY(${ty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`; e.style.opacity=op.toFixed(3); });
     });
   };
   const req=()=>{ if(!tick){ tick=true; requestAnimationFrame(paint); } };
