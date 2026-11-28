@@ -346,24 +346,20 @@ html.light .iz-go{box-shadow:0 0 0 6px rgba(77,124,15,.15),0 10px 30px rgba(77,1
  html.light.flow .sec-h .sn{color:#4d7c0f;border-color:rgba(77,124,15,.35);background:#f2fbd8}
  html.paged,html.paged body{overflow:hidden;height:100%}
  html.paged #board{display:none!important}
+ html.paged .top{backdrop-filter:none!important;background:var(--bg)}
+ html.paged .fr{box-shadow:0 8px 24px rgba(0,0,0,.28)}html.light.paged .fr{box-shadow:0 1px 2px rgba(17,24,39,.05),0 6px 18px rgba(17,24,39,.06)}
+ .page.in-up,.page.in-down,.page.out-up,.page.out-down{will-change:transform,opacity}
  #pages{position:fixed;inset:0;z-index:1}
  .page{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:92px 64px 56px;visibility:hidden;opacity:0;scrollbar-width:thin}
  .page.cur{visibility:visible;opacity:1}
  .pg-in{max-width:1160px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;align-content:center}
  .page .sec-h{margin:0 0 2px!important}
- .page.in-up{animation:pgInUp .7s cubic-bezier(.22,.8,.2,1) .26s both}.page.in-down{animation:pgInDown .7s cubic-bezier(.22,.8,.2,1) .26s both}
- .page.out-up{visibility:visible;animation:pgOutUp .45s cubic-bezier(.6,0,.6,1) both}.page.out-down{visibility:visible;animation:pgOutDown .45s cubic-bezier(.6,0,.6,1) both}
- @keyframes pgInUp{from{opacity:0;transform:translateY(90px) scale(.96)}to{opacity:1;transform:none}}
- @keyframes pgInDown{from{opacity:0;transform:translateY(-90px) scale(.96)}to{opacity:1;transform:none}}
- @keyframes pgOutUp{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-70px) scale(.94)}}
- @keyframes pgOutDown{from{opacity:1;transform:none}to{opacity:0;transform:translateY(70px) scale(.94)}}
- .pdots{position:fixed;inset-inline-end:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
- .pdots button{display:flex;align-items:center;gap:10px;min-height:30px;padding:2px 4px;color:var(--cm);font-size:12.5px;font-weight:600}
- .pdots button span{opacity:0;transition:opacity .2s;white-space:nowrap;background:var(--glass);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
- .pdots button i{width:8px;height:8px;border-radius:50%;background:var(--cm);opacity:.5;transition:all .25s;flex:none}
- .pdots button:hover span,.pdots button:focus-visible span{opacity:1}
- .pdots button.on{color:var(--fg)}.pdots button.on i{background:var(--acc);opacity:1;height:22px;border-radius:5px}
- html.light .pdots button.on i{background:#4d7c0f}
+ .page.in-up{animation:pgInUp .42s cubic-bezier(.2,.8,.2,1) .12s both}.page.in-down{animation:pgInDown .42s cubic-bezier(.2,.8,.2,1) .12s both}
+ .page.out-up{visibility:visible;animation:pgOutUp .26s ease-in both}.page.out-down{visibility:visible;animation:pgOutDown .26s ease-in both}
+ @keyframes pgInUp{from{opacity:0;transform:translate3d(0,48px,0)}to{opacity:1;transform:none}}
+ @keyframes pgInDown{from{opacity:0;transform:translate3d(0,-48px,0)}to{opacity:1;transform:none}}
+ @keyframes pgOutUp{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,-36px,0)}}
+ @keyframes pgOutDown{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,36px,0)}}
  @media (prefers-reduced-motion:reduce){ .page.in-up,.page.in-down,.page.out-up,.page.out-down{animation:none} }
  html.flow.reveal .fr,html.flow.reveal .sec-h{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
  html.flow.reveal .fr.seen,html.flow.reveal .sec-h.seen{opacity:1;transform:none}
@@ -859,11 +855,8 @@ if(!BOARD&&flow()){
     wrap.appendChild(pg); return pg;
   });
   root.classList.add('paged');
-  const dots=document.createElement('nav'); dots.className='pdots'; dots.setAttribute('aria-label','sections');
-  dots.innerHTML=GR.map((g,k)=>`<button data-p="${k}"><span>${g[3]}</span><i></i></button>`).join('');
-  document.body.appendChild(dots);
   let pi=0, lock=0, busy=false;
-  const mark=()=>{ dots.querySelectorAll('button').forEach((d,k)=>{ d.classList.toggle('on',k===pi); d.setAttribute('aria-current',k===pi?'true':'false'); }); const pr=document.getElementById('prog'); if(pr) pr.style.width=((pi+1)/pages.length*100)+'%'; };
+  const mark=()=>{ const pr=document.getElementById('prog'); if(pr) pr.style.width=((pi+1)/pages.length*100)+'%'; };
   const show=(n,dir,then,top)=>{
     if(n<0||n>=pages.length) return;
     if(n===pi){ then&&then(); return; }
@@ -872,10 +865,9 @@ if(!BOARD&&flow()){
     a.classList.add(dir>0?'out-up':'out-down'); a.classList.remove('cur');
     b.classList.add('cur',dir>0?'in-up':'in-down'); b.scrollTop=(top||dir>0)?0:b.scrollHeight;
     pi=n; cur=STOPS.indexOf(GR[n][2]); label(GR[n][2]); mark();
-    setTimeout(()=>{ a.classList.remove('out-up','out-down'); b.classList.remove('in-up','in-down'); busy=false; then&&then(); },RMq?0:960);
+    setTimeout(()=>{ a.classList.remove('out-up','out-down'); b.classList.remove('in-up','in-down'); busy=false; then&&then(); },RMq?0:560);
   };
   pages[0].classList.add('cur'); mark();
-  dots.addEventListener('click',e=>{ const d=e.target.closest('button'); if(d) show(+d.dataset.p,undefined,null,true); });
   const atEnd=p=>p.scrollTop+p.clientHeight>=p.scrollHeight-3, atTop=p=>p.scrollTop<=2;
   const introOn=()=>{ const iz=document.getElementById('intro'); return iz&&iz.style.display!=='none'&&!iz.classList.contains('gone'); };
   addEventListener('wheel',e=>{
@@ -883,8 +875,8 @@ if(!BOARD&&flow()){
     const p=pages[pi], now=Date.now();
     if(busy){ e.preventDefault(); lock=now+300; return; }
     const quiet=now>lock;
-    if(e.deltaY>4&&atEnd(p)){ e.preventDefault(); if(quiet&&pi<pages.length-1){ lock=now+900; show(pi+1,1); } else lock=now+300; }
-    else if(e.deltaY<-4&&atTop(p)){ e.preventDefault(); if(quiet&&pi>0){ lock=now+900; show(pi-1,-1); } else lock=now+300; }
+    if(e.deltaY>4&&atEnd(p)){ e.preventDefault(); if(quiet&&pi<pages.length-1){ lock=now+650; show(pi+1,1); } else lock=now+300; }
+    else if(e.deltaY<-4&&atTop(p)){ e.preventDefault(); if(quiet&&pi>0){ lock=now+650; show(pi-1,-1); } else lock=now+300; }
     else lock=Math.max(lock,now+120);
   },{passive:false});
   addEventListener('keydown',e=>{
