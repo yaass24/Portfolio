@@ -312,9 +312,31 @@ html.light .iz-skip{color:#1f2937;background:rgba(255,255,255,.75);border-color:
 html.light .iz-hi{color:#0f172a}html.light .iz-hint{color:#334155}
 html.light .iz-go{box-shadow:0 0 0 6px rgba(77,124,15,.15),0 10px 30px rgba(77,124,15,.2)}
 .iz-cloud{animation:drift linear infinite alternate}@keyframes drift{to{transform:translateX(-120px)}}
+.sec-h{display:none}
 .board-only{display:none!important}
 @media (min-width:761px){html:not(.flow) .board-only{display:inline-flex!important;align-items:center}}
 
+/* ===== phone: normal scrolling page (swipe deck only in ?board) ===== */
+@media (max-width:760px){
+ html.flow,html.flow body{height:auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+ html.flow::-webkit-scrollbar,html.flow body::-webkit-scrollbar{display:none;width:0}
+ html.flow body{background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:24px 24px}
+ html.flow #vp{position:static;overflow:visible;touch-action:auto}
+ html.flow #board{position:static;inset:auto;display:flex;flex-direction:column;gap:14px;padding:76px 12px 44px;transform:none!important;width:auto!important;height:auto!important;background:none}
+ html.flow .fr{position:relative!important;left:auto!important;right:auto;top:auto!important;width:auto!important;min-height:0!important;max-height:none;overflow:hidden;opacity:1;transform:none;pointer-events:auto;transition:border-color .3s;scroll-margin-top:72px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+ html.light.flow .fr{box-shadow:0 1px 2px rgba(17,24,39,.05),0 4px 14px rgba(17,24,39,.06)}
+ html.flow .fr-bar{position:static}
+ html.flow .dock,html.flow .hint,html.flow .idx,html.flow .note-lbl,html.flow .links,html.flow .fr-zoom{display:none!important}
+ html.flow .top{background:var(--bg);backdrop-filter:none}
+ html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3}html.flow .f-vision{order:4}
+ html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #next{order:9}
+ html.flow .f-more{order:10}html.flow .f-learning{order:11}html.flow .f-volunteer{order:12}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
+ html.flow .sec-h{display:flex;align-items:center;gap:10px;margin:22px 2px 0;scroll-margin-top:72px}
+ html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:7px;padding:3px 8px}
+ html.light.flow .sec-h .sn{color:#4d7c0f;border-color:rgba(77,124,15,.35);background:#f2fbd8}
+ html.flow .sec-h h2{font-size:22px;margin:0;white-space:nowrap}
+ html.flow .sec-h i{flex:1;height:1px;background:var(--line)}
+}
 /* ===== desktop: normal scrolling page ===== */
 @media (min-width:761px){
  html.flow,html.flow body{height:auto;overflow-x:hidden;overflow-y:auto}
@@ -340,7 +362,7 @@ html.light .iz-go{box-shadow:0 0 0 6px rgba(77,124,15,.15),0 10px 30px rgba(77,1
  html.flow .fr{box-shadow:0 8px 24px rgba(0,0,0,.28)}html.light.flow .fr{box-shadow:0 1px 2px rgba(17,24,39,.05),0 6px 18px rgba(17,24,39,.06)}
  html.flow .f-quote blockquote{font-size:26px}
  html.flow .dock [data-act=in],html.flow .dock [data-act=out],html.flow .dock .sep{display:none}
- .sec-h{display:none}
+ html:not(.flow) .sec-h{display:none!important}
  html.flow .sec-h{display:flex;align-items:center;gap:16px;grid-column:1/-1;margin:64px 0 2px;scroll-margin-top:100px}
  html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:8px;padding:5px 10px}
  html.flow .sec-h h2{font-size:34px;line-height:1.2;margin:0;white-space:nowrap}
@@ -723,10 +745,10 @@ const root=document.documentElement, vp=document.getElementById('vp'), board=doc
 const STOPS=['overview','hero','quote','about','vision','projects','hajar','mueen','wadeh','rawiyyah','dhad','khalaf','next','more','learning','volunteer','hackathons','contact'], PATHS={'overview':'~/','hero':'~/whoami','quote':'~/quote.txt','about':'~/about.md','vision':'~/vision-2030.md','projects':'~/projects','hajar':'~/projects/hajar','mueen':'~/projects/mueen','wadeh':'~/projects/wadeh','rawiyyah':'~/projects/rawiyyah','dhad':'~/projects/dhad','khalaf':'~/projects/khalaf','next':'~/projects/next','more':'~/projects/more','learning':'~/learning.md','volunteer':'~/volunteering.log','hackathons':'~/hackathons.log','contact':'~/contact'};
 const NAMES={ar:{overview:'البورد كامل',hero:'البداية',quote:'جملة ملهمة',projects:'المشاريع',hajar:'هَجَر',mueen:'مُعين',wadeh:'واضح',next:'مشاريع قادمة',rawiyyah:'رَويَّة',more:'تجارب أخرى',learning:'التعلّم والشهادات',volunteer:'التطوع والأنشطة',hackathons:'الهاكاثونات',about:'عنّي',vision:'رؤية 2030',contact:'تواصل'},
  en:{overview:'whole board',hero:'start',quote:'inspiration',projects:'projects',hajar:'HAJAR',mueen:"MU'EEN",wadeh:'WADEH',next:'upcoming projects',rawiyyah:'RAWIYYAH',more:'more',learning:'certificates',volunteer:'volunteering',hackathons:'hackathons',about:'about',vision:'vision 2030',contact:'contact'}};
-const mobile=()=>matchMedia('(max-width:760px)').matches;
+const mobile=()=>BOARD&&matchMedia('(max-width:760px)').matches;
 const BOARD=new URLSearchParams(location.search).has('board');
 if(!BOARD) root.classList.add('flow');
-const flow=()=>!BOARD&&!mobile();
+const flow=()=>!BOARD;
 let s=1,tx=0,ty=0,cur=1;
 const apply=(anim)=>{board.classList.toggle('anim',!!anim);board.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;};
 const rectOf=id=>{
