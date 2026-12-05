@@ -250,6 +250,14 @@ html.light .vol-cert{background:#f2fbd8;border-color:rgba(77,124,15,.3)}html.lig
 .vs-l{font-size:13px;color:var(--cm);margin:2px 0 8px}.vol-list+.vs-l{margin-top:14px}
 .vol-chips{display:flex;flex-wrap:wrap;gap:8px}.vol-chips>span{font-size:14px;border:1px solid var(--line);background:var(--tile);padding:7px 12px;border-radius:999px;color:var(--soft)}
 .certs2{list-style:none;display:flex;flex-direction:column;gap:10px}
+.sub-l{margin-top:10px;font-size:12.5px;color:var(--cm)}
+.subc{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.certs2 .subc li{display:block;background:none;border:0;padding:0;border-radius:0;padding-inline-start:20px;position:relative;line-height:1.45}
+.subc li>span{position:absolute;inset-inline-start:0;top:1px;color:var(--acc);font-size:13px}html.light .subc li>span{color:#4d7c0f}
+.certs2 .subc b{display:inline;font-size:14.5px;font-weight:600;line-height:1.4}
+.subc em{font-style:normal;font-size:12.5px;color:var(--cm);white-space:nowrap}.subc em::before{content:' · '}
+.certs2 li:has(.subc){align-items:flex-start}
+
 .certs2 li{display:flex;align-items:center;gap:14px;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .lc-ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(212,255,63,.1);color:var(--acc);font-size:17px}
 .certs2 b{display:block;font-size:18px;font-family:Inter,"IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:start;unicode-bidi:plaintext}
@@ -691,11 +699,11 @@ html.light .iz-go{box-shadow:0 0 0 6px rgba(77,124,15,.15),0 10px 30px rgba(77,1
       <div class="lbl"><span class="ar">التعلّم والشهادات</span><span class="en">Learning &amp; Certificates</span></div>
       <div class="vs-l"><span class="ar">أدرس حاليًا</span><span class="en">Currently studying</span></div>
       <ul class="certs2 now2">
-        <li><span class="lc-ic now" aria-hidden="true">◉</span><div><b>KAUST Academy · Bioinformatics</b><small><span class="ar">أكاديمية كاوست · المعلوماتية الحيوية</span><span class="en">King Abdullah University of Science and Technology</span></small></div><span class="hk-now"><i></i><span class="ar">جارٍ</span><span class="en">ongoing</span></span></li>
+        <li><span class="lc-ic now" aria-hidden="true">◉</span><div><b>KAUST Academy · Bioinformatics</b><small><span class="ar">أكاديمية كاوست · المعلوماتية الحيوية</span><span class="en">King Abdullah University of Science and Technology</span></small><p class="sub-l"><span class="ar">أنهيت ضمن البرنامج · Coursera</span><span class="en">Completed in the program · Coursera</span></p><ul class="subc"><li><span aria-hidden="true">✓</span><b>Fundamental Skills in Bioinformatics</b><em>KAUST</em></li><li><span aria-hidden="true">✓</span><b>Python Programming Essentials</b><em>Rice University</em></li><li><span aria-hidden="true">✓</span><b>Linux Commands &amp; Shell Scripting</b><em>IBM</em></li></ul></div><span class="hk-now"><i></i><span class="ar">جارٍ</span><span class="en">ongoing</span></span></li>
         <li><span class="lc-ic now" aria-hidden="true">◉</span><div><b>AWS Solutions Architect – Associate (SAA-C03)</b><small><span class="ar">دورة · Amazon Web Services</span><span class="en">Course · Amazon Web Services</span></small></div><span class="hk-now"><i></i><span class="ar">جارٍ</span><span class="en">ongoing</span></span></li>
       </ul>
       <div class="vs-l" style="margin-top:16px"><span class="ar">مكتملة</span><span class="en">Completed</span></div>
-      <ul class="certs2"><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Fundamental Skills in Bioinformatics</b><small><span class="ar">جامعة الملك عبدالله للعلوم والتقنية · Coursera</span><span class="en">King Abdullah University of Science and Technology · Coursera</span></small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Python Programming Essentials</b><small><span class="ar">جامعة رايس · Coursera</span><span class="en">Rice University · Coursera</span></small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Hands-on Introduction to Linux Commands and Shell Scripting</b><small>IBM · Coursera</small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>AI Foundations</b><small>OpenAI Academy</small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Introduction to UI/UX Design</b><small><span class="ar">جمعية ترميز لتقنية المعلومات</span><span class="en">Tarmiz Association for IT</span></small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Introduction to AI &amp; ML on Google Cloud</b><small><span class="ar">وزارة الاتصالات وتقنية المعلومات</span><span class="en">Ministry of Communications and IT</span></small></div></li></ul></div>
+      <ul class="certs2"><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>AI Foundations</b><small>OpenAI Academy</small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Introduction to UI/UX Design</b><small><span class="ar">جمعية ترميز لتقنية المعلومات</span><span class="en">Tarmiz Association for IT</span></small></div></li><li><span class="lc-ic" aria-hidden="true">✦</span><div><b>Introduction to AI &amp; ML on Google Cloud</b><small><span class="ar">وزارة الاتصالات وتقنية المعلومات</span><span class="en">Ministry of Communications and IT</span></small></div></li></ul></div>
   </section>
   <section class="fr f-volunteer" id="volunteer" data-x="1250" data-y="2960" data-w="1000" data-h="480" style="left:1250px;top:2960px;width:1000px;min-height:480px">
     <div class="fr-bar"><i></i><i></i><i></i><span>~/volunteering.log</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
