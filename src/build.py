@@ -636,7 +636,7 @@ html.flow .top{background:var(--bg);border-bottom:3px solid var(--ink)}
 .logo b,.iz-logo b{color:#ee5a52}
 .lg-av{width:38px;height:38px;flex:none}
 .nav{border:2.5px solid var(--ink);background:var(--panel);border-radius:999px;box-shadow:3px 3px 0 var(--shc);backdrop-filter:none}
-.nav button{border-radius:999px;color:var(--text);font-weight:500}
+.nav button{border-radius:999px;color:var(--text);font-weight:700;font-size:.95rem;padding:8px 16px}
 .nav button:hover{background:var(--hover);color:var(--text)}
 .nav button.on{background:var(--acc);color:#1d1d1b}
 .chipbtn{border:2.5px solid var(--ink);background:var(--panel);color:var(--text);border-radius:999px;box-shadow:3px 3px 0 var(--shc);backdrop-filter:none;font-weight:600}
