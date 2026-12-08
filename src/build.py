@@ -15,10 +15,10 @@ GM='mailto:yasssssmin38@gmail.com'
 INK='currentColor'
 def sq(x,y,f='#fffdf6'): return f'<rect x="{x-7}" y="{y-7}" width="14" height="14" fill="{f}" stroke="currentColor" stroke-width="3"/>'
 def pen(x,y): return f'<g transform="translate({x} {y})" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M0 80 C80 0 160 160 240 80"/><path d="M0 80 L80 0 M240 80 L160 160" stroke-dasharray="2 7"/>{sq(0,80)}{sq(240,80)}{sq(80,0,"#ffc933")}{sq(160,160,"#ffc933")}</g>'
-def cross(x,y,c='#f37a9b'): return f'<path d="M{x-12} {y}h24M{x} {y-12}v24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
+def cross(x,y,c='#e8336b'): return f'<path d="M{x-12} {y}h24M{x} {y-12}v24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
 def dots(x,y,n=4): return '<g fill="currentColor" opacity=".55">'+''.join(f'<circle cx="{x+i*16}" cy="{y+j*16}" r="2.6"/>' for i in range(n) for j in range(3))+'</g>'
 AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="avc"><circle cx="100" cy="100" r="94"/></clipPath></defs><symbol id="av" viewBox="0 0 200 200">
-<circle cx="100" cy="100" r="94" fill="#8fd3c7"/>
+<circle cx="100" cy="100" r="94" fill="#2ec4b6"/>
 <g clip-path="url(#avc)" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M22 214 C28 168 62 150 100 150 C138 150 172 168 178 214 Z" fill="#ffc933"/>
 <path d="M100 30 C142 30 162 62 162 100 C162 122 156 136 148 146 C164 154 172 166 176 186 L24 186 C28 166 36 154 52 146 C44 136 38 122 38 100 C38 62 58 30 100 30 Z" fill="#fffdf6"/>
@@ -32,23 +32,23 @@ AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <path d="M90 124 Q100 133 110 124" fill="none"/>
 </g>
 <ellipse cx="78" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/><ellipse cx="122" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/>
-<circle cx="141" cy="141" r="5" fill="#f7b6c8" stroke="#1d1d1b" stroke-width="3"/>
+<circle cx="141" cy="141" r="5" fill="#ff5c8a" stroke="#1d1d1b" stroke-width="3"/>
 <circle cx="100" cy="100" r="94" fill="none" stroke="#1d1d1b" stroke-width="5"/>
 </symbol></svg>"""
 HERO_ART=('<svg class="dd" viewBox="0 0 420 420" aria-hidden="true">'
- '<rect x="14" y="40" width="74" height="74" fill="#b5e3a1" stroke="currentColor" stroke-width="3"/>'+sq(14,40)+sq(88,40)+sq(14,114)+sq(88,114)+
- '<polygon points="336,22 406,128 300,118" fill="#a9c8ff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
- '<path d="M330 400 a62 62 0 0 1 84 -84 z" fill="#f7b6c8" stroke="currentColor" stroke-width="3"/>'
+ '<rect x="14" y="40" width="74" height="74" fill="#4cc76b" stroke="currentColor" stroke-width="3"/>'+sq(14,40)+sq(88,40)+sq(14,114)+sq(88,114)+
+ '<polygon points="336,22 406,128 300,118" fill="#3b8cff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+ '<path d="M330 400 a62 62 0 0 1 84 -84 z" fill="#ff5c8a" stroke="currentColor" stroke-width="3"/>'
  '<rect x="30" y="330" width="44" height="44" fill="#ffc933" stroke="currentColor" stroke-width="3" transform="rotate(-8 52 352)"/>'
- +cross(380,210)+cross(150,22,'#ffb37a')+dots(250,20,3)+dots(20,236,3)+'</svg>'
+ +cross(380,210)+cross(150,22,'#ff7a3d')+dots(250,20,3)+dots(20,236,3)+'</svg>'
  '<div class="av-wrap"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>')
 INTRO_DD=('<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
- '<rect x="150" y="120" width="120" height="120" fill="#b5e3a1" stroke="currentColor" stroke-width="3"/>'+sq(150,120)+sq(270,120)+sq(150,240)+sq(270,240)+
- '<polygon points="1300,110 1420,280 1240,262" fill="#a9c8ff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
- '<path d="M1300 820 a110 110 0 0 1 150 -150 z" fill="#f7b6c8" stroke="currentColor" stroke-width="3"/>'
+ '<rect x="150" y="120" width="120" height="120" fill="#4cc76b" stroke="currentColor" stroke-width="3"/>'+sq(150,120)+sq(270,120)+sq(150,240)+sq(270,240)+
+ '<polygon points="1300,110 1420,280 1240,262" fill="#3b8cff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+ '<path d="M1300 820 a110 110 0 0 1 150 -150 z" fill="#ff5c8a" stroke="currentColor" stroke-width="3"/>'
  '<rect x="200" y="640" width="70" height="70" fill="#ffc933" stroke="currentColor" stroke-width="3" transform="rotate(-10 235 675)"/>'
- '<circle cx="1180" cy="520" r="34" fill="#ffb37a" stroke="currentColor" stroke-width="3"/>'
- +pen(80,400)+cross(470,180)+cross(1120,180,'#8fd3c7')+cross(1460,480,'#ffc933')+dots(380,760,5)+dots(1080,700,4)+'</svg>')
+ '<circle cx="1180" cy="520" r="34" fill="#ff7a3d" stroke="currentColor" stroke-width="3"/>'
+ +pen(80,400)+cross(470,180)+cross(1120,180,'#2ec4b6')+cross(1460,480,'#ffc933')+dots(380,760,5)+dots(1080,700,4)+'</svg>')
 
 def frame(fid,path,x,y,w,h,inner,cls=''):
     return f'''
@@ -604,8 +604,8 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
 }
 
 /* ===== doodle theme (cream, black outlines, hard shadows) ===== */
-:root{--bg:#1b1a17;--panel:#262520;--tile:#2e2c26;--frame:#262520;--line:#4a463c;--text:#fbf6e9;--muted:#cfc8b6;--soft:#e8e1cf;--cm:#bdb6a3;--acc:#ffc933;--ink:#fbf6e9;--shc:#ffc933;--glass:#262520;--topbar:#1b1a17;--hover:#34322b;--bar:#2e2c26;--deep:#2e2c26;--ghost:#3a372f;--dot:rgba(251,246,233,.13);--grn:#9fdc86;--kw:#f7b6c8;--fn:#a9c8ff;--num:#ffb37a;--teal:#24433e;--pink:#4a2e36;--green:#2e4128;--orange:#4a3422;--blue:#28344a;--yel:#4a3d1c}
-html.light{--bg:#fbf6e9;--panel:#fffdf6;--tile:#fff8e6;--frame:#fffdf6;--line:#1d1d1b;--text:#1d1d1b;--muted:#57524a;--soft:#3a3631;--cm:#6b6559;--ink:#1d1d1b;--shc:#1d1d1b;--glass:#fffdf6;--topbar:#fbf6e9;--hover:#fff1c7;--bar:#fff8e6;--deep:#fff8e6;--ghost:#efe6cf;--dot:rgba(29,29,27,.16);--grn:#1f7a4d;--kw:#a8285c;--fn:#2d5bd1;--num:#c2410c;--teal:#d3efe9;--pink:#fde0e8;--green:#e1f3d6;--orange:#ffe4cc;--blue:#dde8ff;--yel:#fff0c2}
+:root{--bg:#1b1a17;--panel:#262520;--tile:#2e2c26;--frame:#262520;--line:#4a463c;--text:#fbf6e9;--muted:#cfc8b6;--soft:#e8e1cf;--cm:#bdb6a3;--acc:#ffc933;--ink:#fbf6e9;--shc:#ffc933;--glass:#262520;--topbar:#1b1a17;--hover:#34322b;--bar:#2e2c26;--deep:#2e2c26;--ghost:#3a372f;--dot:rgba(251,246,233,.13);--grn:#9fdc86;--kw:#ff5c8a;--fn:#3b8cff;--num:#ff7a3d;--teal:#11665e;--pink:#8a2c4f;--green:#256b3c;--orange:#8a3d14;--blue:#1e4f8f;--yel:#7a5a00}
+html.light{--bg:#ffc21a;--panel:#fffaf0;--tile:#fff4d6;--frame:#fffaf0;--line:#1d1d1b;--text:#1d1d1b;--muted:#3d3830;--soft:#2b2823;--cm:#4a443a;--ink:#1d1d1b;--shc:#1d1d1b;--glass:#fffaf0;--topbar:#ffc21a;--hover:#ffe58a;--bar:#fff4d6;--deep:#fff4d6;--ghost:#ffd75c;--dot:rgba(29,29,27,.3);--grn:#0f6b3e;--kw:#a01d52;--fn:#1d4ed8;--num:#c2410c;--teal:#4fd1c5;--pink:#ff8fb1;--green:#6fd08c;--orange:#ff8a4c;--blue:#6aaeff;--yel:#ffe066}
 html,body{background-color:var(--bg)}
 body{font-family:"Baloo Bhaijaan 2",Lexend,system-ui,sans-serif}
 html.lang-en body{font-family:Lexend,"Baloo Bhaijaan 2",system-ui,sans-serif}
@@ -618,7 +618,7 @@ html.flow body{background-image:radial-gradient(var(--dot) 1.6px,transparent 1.6
 html.flow .top{background:var(--bg);border-bottom:3px solid var(--ink)}
 @media (max-width:760px){.top{background:var(--bg);border-bottom:3px solid var(--ink);backdrop-filter:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;direction:ltr;color:var(--text)}
-.logo b,.iz-logo b{color:#f37a9b}
+.logo b,.iz-logo b{color:#e8336b}
 .lg-av{width:38px;height:38px;flex:none}
 .nav{border:2.5px solid var(--ink);background:var(--panel);border-radius:999px;box-shadow:3px 3px 0 var(--shc);backdrop-filter:none}
 .nav button{border-radius:999px;color:var(--text);font-weight:500}
@@ -637,7 +637,7 @@ html:not(.light) .btn.acc{box-shadow:4px 4px 0 var(--ink)}html:not(.light) .btn.
 .fr.active{border-color:var(--ink);box-shadow:9px 9px 0 var(--shc)}
 html.flow .fr{box-shadow:6px 6px 0 var(--shc)}
 .fr-bar{background:var(--yel);border-bottom:3px solid var(--ink)}
-.fr-bar i,.dw-bar i{border:2px solid var(--ink);background:#f7b6c8}.fr-bar i:nth-child(2),.dw-bar i:nth-child(2){background:#ffc933}.fr-bar i:nth-child(3),.dw-bar i:nth-child(3){background:#8fd3c7}
+.fr-bar i,.dw-bar i{border:2px solid var(--ink);background:#ff5c8a}.fr-bar i:nth-child(2),.dw-bar i:nth-child(2){background:#ffc933}.fr-bar i:nth-child(3),.dw-bar i:nth-child(3){background:#2ec4b6}
 .fr-bar span{color:var(--text);font-weight:600}
 .fr-zoom{border:2px solid var(--ink);color:var(--text);border-radius:999px}
 html.flow .fr-bar{display:none}
@@ -654,7 +654,7 @@ html.flow .fr-bar{display:none}
 html:not(.light) .hl{background:linear-gradient(transparent 58%,rgba(255,201,51,.5) 58%,rgba(255,201,51,.5) 92%,transparent 92%)}
 .f-hero h1 em{color:var(--muted);font-size:28px;font-weight:600}
 .tag1{color:var(--text)}
-mark{background:none;color:inherit;text-decoration:underline wavy #f37a9b;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+mark{background:none;color:inherit;text-decoration:underline wavy #e8336b;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .hero-art{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center;color:var(--ink)}
 .hero-art .dd{position:absolute;inset:0;width:100%;height:100%}
 .av-wrap{position:absolute;left:18%;top:17%;width:64%;aspect-ratio:1;border-radius:50%;box-shadow:7px 7px 0 var(--shc)}
@@ -685,10 +685,10 @@ html.light .logo-card img[alt=HAJAR]{border-radius:16px;object-fit:cover}
 .logo-card.lc-next{border:3px dashed var(--ink);animation:none}.nx-q{color:var(--text)}
 .f-next{border-style:dashed;border-color:var(--ink)}
 .hk-now{color:var(--text);background:var(--yel);border:2px solid var(--ink)}.hk-now i{background:#ff8a3d;box-shadow:none}
-.lc-ic{background:var(--acc);color:#1d1d1b;border:2px solid var(--ink);border-radius:50%}.lc-ic.now{background:#ffb37a;color:#1d1d1b}.now2 li{border-color:var(--ink)}
+.lc-ic{background:var(--acc);color:#1d1d1b;border:2px solid var(--ink);border-radius:50%}.lc-ic.now{background:#ff7a3d;color:#1d1d1b}.now2 li{border-color:var(--ink)}
 .subc li>span{color:var(--grn)}
 .vn2,.hk-n{color:var(--acc)}
-html.light .vn2,html.light .hk-n{color:var(--text);background:linear-gradient(transparent 55%,var(--acc) 55%,var(--acc) 90%,transparent 90%)}
+html.light .vn2,html.light .hk-n{color:var(--text);background:linear-gradient(transparent 55%,#fffaf0 55%,#fffaf0 90%,transparent 90%)}
 .vd.on{background:#3fbf7f;box-shadow:none;border:1.5px solid var(--ink)}
 .vol-cert{background:var(--panel)}
 .dash-grid figure{border:2px solid var(--ink)!important;background:var(--panel)!important}
