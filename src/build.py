@@ -67,7 +67,7 @@ def frame(fid,path,x,y,w,h,inner,cls=''):
   </section>'''
 
 hero=frame('hero','yasmin@portfolio — zsh',1250,480,1000,560,f'''
-      <div class="hero-g"><div class="hero-t"><span class="hi-pill">{T('أهلًا، أنا','Hi, I’m')}</span>
+      <div class="hero-g"><div class="hero-t">
       <h1><span class="hl">{T('ياسمين المؤمن','Yasmin Almomen')}</span><em>{T('Yasmin Almomen','ياسمين المؤمن')}</em></h1>
       <p class="tag1">{T('أبني حلولًا رقمية <mark>لمشاكل حقيقية</mark>','I build digital solutions for <mark>real problems</mark>')}</p>
       <p class="sub">{T('طالبة نظم معلومات حاسوبية في السنة الأخيرة · جامعة الإمام عبدالرحمن بن فيصل','Final-year Computer Information Systems student · Imam Abdulrahman Bin Faisal University')}</p>
@@ -833,7 +833,7 @@ html=f'''<!DOCTYPE html>
     <div class="iz-dd" aria-hidden="true">{INTRO_DD}</div>
     <div class="iz-stage">
       <div class="iz-av" id="iz-scr" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>
-      <p class="iz-hi">{T('أهلًا، أنا ياسمين<br>أبني حلولًا رقمية <span class="rd">لمشاكل حقيقية</span><span class="rd">!</span>','Hi, I’m Yasmin<br>I build digital solutions for <span class="rd">real problems</span><span class="rd">!</span>')}</p>
+      <p class="iz-hi">{T('أهلًا، أنا <span class="rd">ياسمين</span>','Hi, I’m <span class="rd">Yasmin</span>')}</p>
       <button class="iz-go" id="iz-go">{T('استكشف أعمالي ←','See my work →')}</button>
       <p class="iz-hint">{T('اضغط أو مرّر للدخول','tap or scroll to enter')}</p>
     </div>
