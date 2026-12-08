@@ -687,6 +687,17 @@ mark{background:none;color:inherit;text-decoration:underline wavy #ee5a52;text-d
 .chips.x>span{background:var(--yel);color:var(--text);border-color:var(--ink)}
 .chips:not(.g):not(.x)>span:nth-child(5n+1){background:var(--teal)}.chips:not(.g):not(.x)>span:nth-child(5n+2){background:var(--pink)}.chips:not(.g):not(.x)>span:nth-child(5n+3){background:var(--blue)}.chips:not(.g):not(.x)>span:nth-child(5n+4){background:var(--orange)}.chips:not(.g):not(.x)>span:nth-child(5n){background:var(--green)}
 .v30{border-bottom:2px dashed var(--ink)}.v30-l{color:var(--muted)}
+/* about: calmer chips */
+.f-about .motto{font-size:19px;line-height:1.6;padding:16px 20px;margin:20px 0}
+.f-about .chips{gap:6px;margin-top:8px}
+.f-about .chips>span{font-size:13px;font-weight:600;padding:4px 11px;border-width:1.5px;line-height:1.5}
+.f-about .chips.g>span{background:var(--panel);display:inline-flex;align-items:center;gap:7px}
+.f-about .chips.g>span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);border:1.5px solid var(--ink);flex:none}
+.f-about .chips.x>span{background:var(--yel)}
+.f-about .chips:not(.g):not(.x)>span{background:transparent!important;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12.5px;border-style:dashed}
+.f-about .v30{margin-top:14px;padding-bottom:14px;margin-bottom:6px;border-bottom-width:1.5px}
+.f-about .v30-l{font-size:12.5px;margin-bottom:2px}
+@media (max-width:760px){.f-about .motto{font-size:16px;padding:14px 16px}.f-about .chips>span{font-size:12px;padding:3px 9px}}
 /* projects */
 html .f-proj .pj-media{background:var(--tint,var(--yel));border-bottom:3px solid var(--ink)}
 #hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#next{--tint:var(--panel)}
@@ -865,7 +876,7 @@ html=f'''<!DOCTYPE html>
       <p class="iz-hint">{T('اضغط أو مرّر للدخول','tap or scroll to enter')}</p>
     </div>
   </div>
-  <div class="iz-ui"><div class="iz-top"><span class="iz-logo">yasmin<b>.</b></span><button class="iz-skip" id="iz-skip">{T('تخطي','skip')}</button></div></div>
+  <div class="iz-ui"><div class="iz-top"><span class="iz-logo">yasmin<b>.</b></span></div></div>
   <div id="iz-flash"></div>
 </div>
 <header class="top">
@@ -1055,7 +1066,6 @@ if(mobile()) deck('hero',1); else if(flow()){{ cur=1; label('hero'); }} else {{ 
   const show=()=>{{ done=false; running=false; root.classList.remove('arrive'); intro.style.display=''; void intro.offsetWidth; intro.classList.remove('gone','lift','dive','run','flash','typing','fly'); scr.style.transform=''; root.style.overflow='hidden'; setTimeout(()=>{{ try{{ document.getElementById('iz-go').focus({{preventScroll:true}}); }}catch(_){{}} }},200); }};
   window.__intro={{run,skip,show}};
   document.getElementById('iz-go').addEventListener('click',e=>{{ e.stopPropagation(); run(); }});
-  document.getElementById('iz-skip').addEventListener('click',e=>{{ e.stopPropagation(); skip(); }});
   intro.addEventListener('click',()=>run());
   intro.addEventListener('wheel',e=>{{ e.preventDefault(); if(e.deltaY>8) run(); }},{{passive:false}});
   let ty0=null; intro.addEventListener('touchstart',e=>{{ ty0=e.touches[0].clientY; }},{{passive:true}});
