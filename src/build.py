@@ -826,7 +826,7 @@ html=f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>try{{var t=localStorage.getItem('theme'),h=new Date().getHours();if(t==='light'||(!t&&h>=5&&h<18))document.documentElement.classList.add('light');}}catch(e){{var h2=new Date().getHours();if(h2>=5&&h2<18)document.documentElement.classList.add('light');}}try{{if(localStorage.getItem('lang')==='ar'){{document.documentElement.classList.remove('lang-en');document.documentElement.lang='ar';document.documentElement.dir='rtl';}}}}catch(e){{}}</script>
+<script>try{{if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');}}catch(e){{document.documentElement.classList.add('light');}}try{{if(localStorage.getItem('lang')==='ar'){{document.documentElement.classList.remove('lang-en');document.documentElement.lang='ar';document.documentElement.dir='rtl';}}}}catch(e){{}}</script>
 <style>{css}</style>
 </head>
 <body>
