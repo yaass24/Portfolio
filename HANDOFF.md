@@ -61,7 +61,7 @@ Repo: yaass24/Portfolio. Always push to both branches: `git push origin main mai
 - Links for KHALAF and a Figma link for DHAD.
 
 ## Next task, requested but not started: redesign to the reference style
-References are in `docs/refs/` (ref1-doodle-challenges.png, ref2-pet-app.jpg, ref3-language-app.png). The shared style:
+References are in `docs/refs/`. The main ones (Yasmin sent them again) are **ref2-pet-app.jpg** (cream app, black outlines, yellow buttons, colored pills, cartoon mascot) and **ref1-doodle-challenges.png** (yellow dotted background, line-art avatar, doodle shapes, hard shadows). ref3-language-app.png is secondary. The shared style:
 - cream background (#fbf6e9-ish) with a subtle dot grid
 - cards with thick black outlines (2–3px), big radius (~24px) and a hard offset shadow (5px 5px 0 #1d1d1b)
 - yellow accent (#ffc933) for pill buttons, which also get a black border and a hard shadow
