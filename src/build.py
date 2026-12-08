@@ -38,7 +38,7 @@ HERO_ART=('<svg class="dd" viewBox="0 0 420 420" aria-hidden="true">'
  '<path d="M330 400 a62 62 0 0 1 84 -84 z" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
  '<rect x="30" y="330" width="44" height="44" fill="#ffe11f" stroke="currentColor" stroke-width="3" transform="rotate(-8 52 352)"/>'
  +cross(380,210)+cross(150,22,'#74c7e3')+dots(250,20,3)+dots(20,236,3)+'</svg>'
- '<div class="av-wrap"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>')
+)
 INTRO_DD_M=('<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
  '<g stroke="currentColor" stroke-width="3" fill="#ffe11f"><rect x="150" y="70" width="120" height="50"/><path d="M180 70V120M210 70V120M240 70V120M150 95H270" fill="none"/></g>'
  '<rect x="26" y="110" width="80" height="80" fill="#5fbf4a" stroke="currentColor" stroke-width="3"/>'+sq(26,110)+sq(106,110)+sq(26,190)+sq(106,190)+
