@@ -20,19 +20,17 @@ def dots(x,y,n=4): return '<g fill="currentColor" opacity=".55">'+''.join(f'<cir
 AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="avc"><circle cx="100" cy="100" r="94"/></clipPath></defs><symbol id="av" viewBox="0 0 200 200">
 <circle cx="100" cy="100" r="94" fill="#fbf1e6"/>
 <g clip-path="url(#avc)" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<path d="M22 214 C28 168 62 150 100 150 C138 150 172 168 178 214 Z" fill="#ffe11f"/>
-<path d="M100 30 C142 30 162 62 162 100 C162 122 156 136 148 146 C164 154 172 166 176 186 L24 186 C28 166 36 154 52 146 C44 136 38 122 38 100 C38 62 58 30 100 30 Z" fill="#262626"/>
-<path d="M100 60 C124 60 136 80 136 102 C136 126 120 142 100 142 C80 142 64 126 64 102 C64 80 76 60 100 60 Z" fill="#f6d5b5"/>
-<path d="M66 86 C76 68 124 68 134 86" fill="none"/>
-<path d="M58 146 C70 158 84 162 100 162 C116 162 130 158 142 146" fill="none" stroke="#6b6b6b"/>
-<path d="M52 112 C50 126 52 138 58 146 M150 112 C152 124 150 134 146 142" fill="none" stroke="#6b6b6b" stroke-width="3"/>
-<path d="M80 95 q7 -5 14 0 M106 95 q7 -5 14 0" fill="none" stroke-width="3.5"/>
-<circle cx="87" cy="106" r="4.5" fill="#1d1d1b" stroke="none"/><circle cx="113" cy="106" r="4.5" fill="#1d1d1b" stroke="none"/>
-<path d="M100 111 q-3 6 2 8" fill="none" stroke-width="3"/>
-<path d="M90 124 Q100 133 110 124" fill="none"/>
+<path d="M100 42 C130 42 148 64 148 94 C148 116 145 132 152 146 C162 162 180 172 190 204 L10 204 C20 172 38 162 48 146 C55 132 52 116 52 94 C52 64 70 42 100 42 Z" fill="#262626"/>
+<path d="M100 66 C120 66 132 82 132 104 C132 126 118 142 100 142 C82 142 68 126 68 104 C68 82 80 66 100 66 Z" fill="#f6d5b5"/>
+<path d="M68 102 C68 80 82 67 100 67 C118 67 132 80 132 102 C122 88 78 88 68 102 Z" fill="#3a3a3a" stroke-width="3"/>
+<path d="M72 144 C84 158 116 158 128 144" fill="none" stroke="#5c5c5c" stroke-width="3"/>
+<path d="M81 96 q7 -5 14 0 M105 96 q7 -5 14 0" fill="none" stroke-width="3.5"/>
+<circle cx="88" cy="107" r="4.5" fill="#1d1d1b" stroke="none"/><circle cx="112" cy="107" r="4.5" fill="#1d1d1b" stroke="none"/>
+<path d="M100 112 q-3 6 2 8" fill="none" stroke-width="3"/>
+<path d="M90 125 Q100 134 110 125" fill="none"/>
 </g>
-<ellipse cx="78" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/><ellipse cx="122" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/>
-<circle cx="141" cy="141" r="5" fill="#ee5a52" stroke="#1d1d1b" stroke-width="3"/>
+<ellipse cx="80" cy="121" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/><ellipse cx="120" cy="121" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/>
+<circle cx="128" cy="146" r="4.5" fill="#ee5a52" stroke="#1d1d1b" stroke-width="3"/>
 <circle cx="100" cy="100" r="94" fill="none" stroke="#1d1d1b" stroke-width="5"/>
 </symbol></svg>"""
 HERO_ART=('<svg class="dd" viewBox="0 0 420 420" aria-hidden="true">'
