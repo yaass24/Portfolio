@@ -168,7 +168,6 @@ about=frame('about','~/about.md',100,160,1000,880,f'''
       <h2>{T('مرحبًا، أنا ياسمين','Hi, I’m Yasmin')}</h2>
       <p class="lead">{T('طالبة في السنة الأخيرة بتخصص نظم المعلومات الحاسوبية، أهتم بالربط بين البيانات والتقنية وإدارة المشاريع، لتقديم حلول عملية تصنع قيمة حقيقية للأعمال وتدعم رؤية المملكة 2030؛ أبدأ بفهم المشكلة بعمق، وأنتهي بحلٍّ عامل قابل للاختبار.','Final-year Computer Information Systems student interested in bridging data, technology, and project management to deliver practical solutions that drive business value and support Saudi Vision 2030. I start by deeply understanding the problem and finish with a working, testable solution.')}</p>
       <p class="motto">{quote_motto}</p>
-      <div class="v30"><span class="v30-l">{T('مشاريعي تخدم برامج رؤية 2030','My projects serve Vision 2030 programs')}</span><div class="chips g">{''.join(f'<span>{T(a,b)}</span>' for a,b in [('جودة الحياة','Quality of Life'),('تحول القطاع الصحي','Health Sector Transformation'),('تطوير القطاع المالي','Financial Sector Development'),('تنمية القدرات البشرية','Human Capability Development')])}</div></div>
       <div class="chips x">{''.join(f'<span>{T(a,b)}</span>' for a,b in EX)}</div>
       <div class="chips">{''.join(f'<span>{t}</span>' for t in TL)}</div>''','f-about')
 
