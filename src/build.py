@@ -961,7 +961,7 @@ if(mobile()) deck('hero',1); else if(flow()){{ cur=1; label('hero'); }} else {{ 
   const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const prevOv=root.style.overflow;
   let seen=false; try{{ seen=localStorage.getItem('introSeen')==='1'; }}catch(_){{}}
-  if(seen&&!new URLSearchParams(location.search).has('intro')){{ intro.style.display='none'; done=true; window.__intro={{run(){{}},skip(){{}}}}; startSite(); return; }}
+  if(new URLSearchParams(location.search).has('nointro')){{ intro.style.display='none'; done=true; window.__intro={{run(){{}},skip(){{}}}}; startSite(); return; }}
   root.style.overflow='hidden';
   const finish=()=>{{ if(done) return; done=true; try{{ localStorage.setItem('introSeen','1'); }}catch(_){{}} intro.classList.add('gone'); root.style.overflow=prevOv; setTimeout(()=>{{ intro.style.display='none'; }},900); if(!root.classList.contains('arrive')) startSite(); }};
   const skip=()=>{{ if(done) return; intro.classList.add('run','flash'); setTimeout(finish,260); }};
