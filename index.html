@@ -558,6 +558,20 @@ html .vn2,html .hk-n{display:inline-flex;gap:8px;background:none!important;font-
  html.flow .nav button{font-size:13px;padding:8px 6px}
  html.flow #board{padding-bottom:110px!important}
 }
+/* intro: avatar flies into the hero */
+#intro{background:none!important}
+#intro::before{content:"";position:absolute;inset:0;background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.6px) 0 0/26px 26px;transition:opacity .6s ease}
+#intro.fly::before{opacity:0}
+#intro.fly .iz-stage{opacity:1!important;transform:none!important}
+#intro.fly .iz-ui{opacity:0}
+#intro .iz-av{transition:transform 1s cubic-bezier(.65,0,.25,1)}
+html.av-hide .f-hero .av-wrap{visibility:hidden}
+html.flow.reveal .f-hero{opacity:1!important;transform:none!important}
+/* scroll transitions (phone + desktop) */
+html.flow.reveal .fr:not(.f-hero){opacity:0;transform:translate3d(0,48px,0) scale(.97);transition:opacity .6s ease,transform .75s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+html.flow.reveal .sec-h{opacity:0;transform:translate3d(-28px,0,0);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+html[dir=rtl].flow.reveal .sec-h{transform:translate3d(28px,0,0)}
+html.flow.reveal .fr.seen,html.flow.reveal .sec-h.seen{opacity:1;transform:none}
 /* intro: full-screen welcome */
 .iz-dd-m{display:none}@media (max-aspect-ratio:4/5){.iz-dd-d{display:none}.iz-dd-m{display:block}}
 .iz-stage{transition:opacity .35s ease,transform .45s cubic-bezier(.4,0,.2,1)}
@@ -997,11 +1011,16 @@ if(mobile()) deck('hero',1); else if(flow()){ cur=1; label('hero'); } else { fit
   const run=()=>{
     if(running||done) return; running=true; intro.classList.add('run','typing');
     if(RM){ skip(); return; }
-    intro.classList.add('dive');
-    setTimeout(()=>{ intro.classList.add('lift'); root.classList.add('arrive'); startSite(); },380);
-    setTimeout(finish,1250);
+    intro.classList.add('dive'); startSite();
+    const tg=document.querySelector('.f-hero .av-wrap'), tr=tg&&tg.getBoundingClientRect();
+    if(!tr||!tr.width){ root.classList.add('arrive'); setTimeout(()=>intro.classList.add('lift'),380); setTimeout(finish,1250); return; }
+    root.classList.add('av-hide');
+    const sr=scr.getBoundingClientRect(), k=tr.width/sr.width, dx=(tr.left+tr.width/2)-(sr.left+sr.width/2), dy=(tr.top+tr.height/2)-(sr.top+sr.height/2);
+    intro.classList.add('fly');
+    requestAnimationFrame(()=>{ scr.style.transform=`translate(${dx}px,${dy}px) scale(${k})`; });
+    setTimeout(()=>{ root.classList.remove('av-hide'); finish(); },1050);
   };
-  const show=()=>{ done=false; running=false; root.classList.remove('arrive'); intro.style.display=''; void intro.offsetWidth; intro.classList.remove('gone','lift','dive','run','flash','typing'); root.style.overflow='hidden'; setTimeout(()=>{ try{ document.getElementById('iz-go').focus({preventScroll:true}); }catch(_){} },200); };
+  const show=()=>{ done=false; running=false; root.classList.remove('arrive'); intro.style.display=''; void intro.offsetWidth; intro.classList.remove('gone','lift','dive','run','flash','typing','fly'); scr.style.transform=''; root.style.overflow='hidden'; setTimeout(()=>{ try{ document.getElementById('iz-go').focus({preventScroll:true}); }catch(_){} },200); };
   window.__intro={run,skip,show};
   document.getElementById('iz-go').addEventListener('click',e=>{ e.stopPropagation(); run(); });
   document.getElementById('iz-skip').addEventListener('click',e=>{ e.stopPropagation(); skip(); });
