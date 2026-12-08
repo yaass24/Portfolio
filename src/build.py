@@ -14,13 +14,13 @@ GM='mailto:yasssssmin38@gmail.com'
 
 INK='currentColor'
 def sq(x,y,f='#fffdf6'): return f'<rect x="{x-7}" y="{y-7}" width="14" height="14" fill="{f}" stroke="currentColor" stroke-width="3"/>'
-def pen(x,y): return f'<g transform="translate({x} {y})" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M0 80 C80 0 160 160 240 80"/><path d="M0 80 L80 0 M240 80 L160 160" stroke-dasharray="2 7"/>{sq(0,80)}{sq(240,80)}{sq(80,0,"#ffc933")}{sq(160,160,"#ffc933")}</g>'
-def cross(x,y,c='#e8336b'): return f'<path d="M{x-12} {y}h24M{x} {y-12}v24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
+def pen(x,y): return f'<g transform="translate({x} {y})" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M0 80 C80 0 160 160 240 80"/><path d="M0 80 L80 0 M240 80 L160 160" stroke-dasharray="2 7"/>{sq(0,80)}{sq(240,80)}{sq(80,0,"#ffe11f")}{sq(160,160,"#ffe11f")}</g>'
+def cross(x,y,c='#ee5a52'): return f'<path d="M{x-12} {y}h24M{x} {y-12}v24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
 def dots(x,y,n=4): return '<g fill="currentColor" opacity=".55">'+''.join(f'<circle cx="{x+i*16}" cy="{y+j*16}" r="2.6"/>' for i in range(n) for j in range(3))+'</g>'
 AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="avc"><circle cx="100" cy="100" r="94"/></clipPath></defs><symbol id="av" viewBox="0 0 200 200">
-<circle cx="100" cy="100" r="94" fill="#2ec4b6"/>
+<circle cx="100" cy="100" r="94" fill="#fbf1e6"/>
 <g clip-path="url(#avc)" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<path d="M22 214 C28 168 62 150 100 150 C138 150 172 168 178 214 Z" fill="#ffc933"/>
+<path d="M22 214 C28 168 62 150 100 150 C138 150 172 168 178 214 Z" fill="#ffe11f"/>
 <path d="M100 30 C142 30 162 62 162 100 C162 122 156 136 148 146 C164 154 172 166 176 186 L24 186 C28 166 36 154 52 146 C44 136 38 122 38 100 C38 62 58 30 100 30 Z" fill="#fffdf6"/>
 <path d="M100 60 C124 60 136 80 136 102 C136 126 120 142 100 142 C80 142 64 126 64 102 C64 80 76 60 100 60 Z" fill="#f6d5b5"/>
 <path d="M66 86 C76 68 124 68 134 86" fill="none"/>
@@ -32,23 +32,23 @@ AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <path d="M90 124 Q100 133 110 124" fill="none"/>
 </g>
 <ellipse cx="78" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/><ellipse cx="122" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/>
-<circle cx="141" cy="141" r="5" fill="#ff5c8a" stroke="#1d1d1b" stroke-width="3"/>
+<circle cx="141" cy="141" r="5" fill="#ee5a52" stroke="#1d1d1b" stroke-width="3"/>
 <circle cx="100" cy="100" r="94" fill="none" stroke="#1d1d1b" stroke-width="5"/>
 </symbol></svg>"""
 HERO_ART=('<svg class="dd" viewBox="0 0 420 420" aria-hidden="true">'
- '<rect x="14" y="40" width="74" height="74" fill="#4cc76b" stroke="currentColor" stroke-width="3"/>'+sq(14,40)+sq(88,40)+sq(14,114)+sq(88,114)+
- '<polygon points="336,22 406,128 300,118" fill="#3b8cff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
- '<path d="M330 400 a62 62 0 0 1 84 -84 z" fill="#ff5c8a" stroke="currentColor" stroke-width="3"/>'
- '<rect x="30" y="330" width="44" height="44" fill="#ffc933" stroke="currentColor" stroke-width="3" transform="rotate(-8 52 352)"/>'
- +cross(380,210)+cross(150,22,'#ff7a3d')+dots(250,20,3)+dots(20,236,3)+'</svg>'
+ '<rect x="14" y="40" width="74" height="74" fill="#5fbf4a" stroke="currentColor" stroke-width="3"/>'+sq(14,40)+sq(88,40)+sq(14,114)+sq(88,114)+
+ '<polygon points="336,22 406,128 300,118" fill="#5a7bea" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+ '<path d="M330 400 a62 62 0 0 1 84 -84 z" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
+ '<rect x="30" y="330" width="44" height="44" fill="#ffe11f" stroke="currentColor" stroke-width="3" transform="rotate(-8 52 352)"/>'
+ +cross(380,210)+cross(150,22,'#74c7e3')+dots(250,20,3)+dots(20,236,3)+'</svg>'
  '<div class="av-wrap"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>')
 INTRO_DD=('<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
- '<rect x="150" y="120" width="120" height="120" fill="#4cc76b" stroke="currentColor" stroke-width="3"/>'+sq(150,120)+sq(270,120)+sq(150,240)+sq(270,240)+
- '<polygon points="1300,110 1420,280 1240,262" fill="#3b8cff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
- '<path d="M1300 820 a110 110 0 0 1 150 -150 z" fill="#ff5c8a" stroke="currentColor" stroke-width="3"/>'
- '<rect x="200" y="640" width="70" height="70" fill="#ffc933" stroke="currentColor" stroke-width="3" transform="rotate(-10 235 675)"/>'
- '<circle cx="1180" cy="520" r="34" fill="#ff7a3d" stroke="currentColor" stroke-width="3"/>'
- +pen(80,400)+cross(470,180)+cross(1120,180,'#2ec4b6')+cross(1460,480,'#ffc933')+dots(380,760,5)+dots(1080,700,4)+'</svg>')
+ '<rect x="150" y="120" width="120" height="120" fill="#5fbf4a" stroke="currentColor" stroke-width="3"/>'+sq(150,120)+sq(270,120)+sq(150,240)+sq(270,240)+
+ '<polygon points="1300,110 1420,280 1240,262" fill="#5a7bea" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+ '<path d="M1300 820 a110 110 0 0 1 150 -150 z" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
+ '<rect x="200" y="640" width="70" height="70" fill="#ffe11f" stroke="currentColor" stroke-width="3" transform="rotate(-10 235 675)"/>'
+ '<circle cx="1180" cy="520" r="34" fill="#74c7e3" stroke="currentColor" stroke-width="3"/>'
+ +pen(80,400)+cross(470,180)+cross(1120,180,'#74c7e3')+cross(1460,480,'#ffe11f')+dots(380,760,5)+dots(1080,700,4)+'</svg>')
 
 def frame(fid,path,x,y,w,h,inner,cls=''):
     return f'''
@@ -605,7 +605,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
 
 /* ===== doodle theme (cream, black outlines, hard shadows) ===== */
 :root{--bg:#1b1a17;--panel:#262520;--tile:#2e2c26;--frame:#262520;--line:#4a463c;--text:#fbf6e9;--muted:#cfc8b6;--soft:#e8e1cf;--cm:#bdb6a3;--acc:#ffc933;--ink:#fbf6e9;--shc:#ffc933;--glass:#262520;--topbar:#1b1a17;--hover:#34322b;--bar:#2e2c26;--deep:#2e2c26;--ghost:#3a372f;--dot:rgba(251,246,233,.13);--grn:#9fdc86;--kw:#ff5c8a;--fn:#3b8cff;--num:#ff7a3d;--teal:#11665e;--pink:#8a2c4f;--green:#256b3c;--orange:#8a3d14;--blue:#1e4f8f;--yel:#7a5a00}
-html.light{--bg:#ffc21a;--panel:#fffaf0;--tile:#fff4d6;--frame:#fffaf0;--line:#1d1d1b;--text:#1d1d1b;--muted:#3d3830;--soft:#2b2823;--cm:#4a443a;--ink:#1d1d1b;--shc:#1d1d1b;--glass:#fffaf0;--topbar:#ffc21a;--hover:#ffe58a;--bar:#fff4d6;--deep:#fff4d6;--ghost:#ffd75c;--dot:rgba(29,29,27,.3);--grn:#0f6b3e;--kw:#a01d52;--fn:#1d4ed8;--num:#c2410c;--teal:#4fd1c5;--pink:#ff8fb1;--green:#6fd08c;--orange:#ff8a4c;--blue:#6aaeff;--yel:#ffe066}
+html.light{--bg:#f7b41c;--panel:#fbf1e6;--tile:#f6e8d8;--frame:#fbf1e6;--line:#1d1d1b;--text:#1d1d1b;--muted:#4a443a;--soft:#2b2823;--cm:#5a5245;--ink:#1d1d1b;--shc:#1d1d1b;--acc:#ffe11f;--glass:#fbf1e6;--topbar:#f7b41c;--hover:#fff3a3;--bar:#f6e8d8;--deep:#f6e8d8;--ghost:#ffcf5c;--dot:rgba(29,29,27,.35);--grn:#2f7d1f;--kw:#c0392b;--fn:#1d4ed8;--num:#c2410c;--teal:#74c7e3;--pink:#f08a84;--green:#7fcf5f;--orange:#f7b41c;--blue:#8fa4f2;--yel:#ffe11f}
 html,body{background-color:var(--bg)}
 body{font-family:"Baloo Bhaijaan 2",Lexend,system-ui,sans-serif}
 html.lang-en body{font-family:Lexend,"Baloo Bhaijaan 2",system-ui,sans-serif}
@@ -618,7 +618,7 @@ html.flow body{background-image:radial-gradient(var(--dot) 1.6px,transparent 1.6
 html.flow .top{background:var(--bg);border-bottom:3px solid var(--ink)}
 @media (max-width:760px){.top{background:var(--bg);border-bottom:3px solid var(--ink);backdrop-filter:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;direction:ltr;color:var(--text)}
-.logo b,.iz-logo b{color:#e8336b}
+.logo b,.iz-logo b{color:#ee5a52}
 .lg-av{width:38px;height:38px;flex:none}
 .nav{border:2.5px solid var(--ink);background:var(--panel);border-radius:999px;box-shadow:3px 3px 0 var(--shc);backdrop-filter:none}
 .nav button{border-radius:999px;color:var(--text);font-weight:500}
@@ -654,7 +654,7 @@ html.flow .fr-bar{display:none}
 html:not(.light) .hl{background:linear-gradient(transparent 58%,rgba(255,201,51,.5) 58%,rgba(255,201,51,.5) 92%,transparent 92%)}
 .f-hero h1 em{color:var(--muted);font-size:28px;font-weight:600}
 .tag1{color:var(--text)}
-mark{background:none;color:inherit;text-decoration:underline wavy #e8336b;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+mark{background:none;color:inherit;text-decoration:underline wavy #ee5a52;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .hero-art{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center;color:var(--ink)}
 .hero-art .dd{position:absolute;inset:0;width:100%;height:100%}
 .av-wrap{position:absolute;left:18%;top:17%;width:64%;aspect-ratio:1;border-radius:50%;box-shadow:7px 7px 0 var(--shc)}
@@ -708,6 +708,12 @@ html.flow .sec-h i{height:0;background:none!important;border-top:3px dashed var(
 #idx-list button.on,#idx-list button.on .ix-p,#idx-list button.on .ix-t{background:var(--acc);color:#1d1d1b}
 .lb button{border:2px solid var(--ink);border-radius:999px}
 :focus-visible{outline:3px solid var(--fn);outline-offset:3px}
+html.light .f-quote,html.light .f-vision,html.light .f-learning,html.light .f-volunteer,html.light .f-hackathons,html.light .f-contact,html.light .minis .mini{background:var(--panel)}
+html.light .f-proj .pj-media{background:var(--panel) radial-gradient(rgba(29,29,27,.18) 1.4px,transparent 1.4px) 0 0/18px 18px}
+html.light .f-proj .pj-media::after{content:"";position:absolute;inset-inline-end:18px;bottom:16px;width:34px;height:34px;border:2.5px solid var(--ink);background:var(--tint);border-radius:8px;transform:rotate(-8deg)}
+#hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#next{--tint:#fbf1e6}
+html.light mark{text-decoration:none;color:#d63c33}
+html.light .f-quote cite{color:#b03a2e}
 /* intro: phone card */
 #intro{position:fixed;inset:0;z-index:200;background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.6px) 0 0/26px 26px;overflow:hidden;transition:opacity .8s ease;color:var(--text)}
 #intro.gone{opacity:0;pointer-events:none}
