@@ -21,11 +21,11 @@ AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 <circle cx="100" cy="100" r="94" fill="#fbf1e6"/>
 <g clip-path="url(#avc)" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M22 214 C28 168 62 150 100 150 C138 150 172 168 178 214 Z" fill="#ffe11f"/>
-<path d="M100 30 C142 30 162 62 162 100 C162 122 156 136 148 146 C164 154 172 166 176 186 L24 186 C28 166 36 154 52 146 C44 136 38 122 38 100 C38 62 58 30 100 30 Z" fill="#fffdf6"/>
+<path d="M100 30 C142 30 162 62 162 100 C162 122 156 136 148 146 C164 154 172 166 176 186 L24 186 C28 166 36 154 52 146 C44 136 38 122 38 100 C38 62 58 30 100 30 Z" fill="#262626"/>
 <path d="M100 60 C124 60 136 80 136 102 C136 126 120 142 100 142 C80 142 64 126 64 102 C64 80 76 60 100 60 Z" fill="#f6d5b5"/>
 <path d="M66 86 C76 68 124 68 134 86" fill="none"/>
-<path d="M58 146 C70 158 84 162 100 162 C116 162 130 158 142 146" fill="none"/>
-<path d="M52 112 C50 126 52 138 58 146 M150 112 C152 124 150 134 146 142" fill="none" stroke-width="3"/>
+<path d="M58 146 C70 158 84 162 100 162 C116 162 130 158 142 146" fill="none" stroke="#6b6b6b"/>
+<path d="M52 112 C50 126 52 138 58 146 M150 112 C152 124 150 134 146 142" fill="none" stroke="#6b6b6b" stroke-width="3"/>
 <path d="M80 95 q7 -5 14 0 M106 95 q7 -5 14 0" fill="none" stroke-width="3.5"/>
 <circle cx="87" cy="106" r="4.5" fill="#1d1d1b" stroke="none"/><circle cx="113" cy="106" r="4.5" fill="#1d1d1b" stroke="none"/>
 <path d="M100 111 q-3 6 2 8" fill="none" stroke-width="3"/>
@@ -68,7 +68,7 @@ hero=frame('hero','yasmin@portfolio — zsh',1250,480,1000,560,f'''
       <h1><span class="hl">{T('ياسمين المؤمن','Yasmin Almomen')}</span><em>{T('Yasmin Almomen','ياسمين المؤمن')}</em></h1>
       <p class="tag1">{T('أبني حلولًا رقمية <mark>لمشاكل حقيقية</mark>','I build digital solutions for <mark>real problems</mark>')}</p>
       <p class="sub">{T('طالبة نظم معلومات حاسوبية في السنة الأخيرة · جامعة الإمام عبدالرحمن بن فيصل','Final-year Computer Information Systems student · Imam Abdulrahman Bin Faisal University')}</p>
-      <div class="row"><button class="btn acc" data-go="projects">{T('استكشف أعمالي ←','explore my work →')}</button><button class="btn" data-go="contact">{T('تواصل معي','Contact me')}</button><a class="btn cv-btn" href="assets/cv.pdf" download hidden>{T('السيرة الذاتية ↓','Résumé ↓')}</a></div></div><div class="hero-art" aria-hidden="true">{HERO_ART}</div></div>''','f-hero')
+      <div class="row"><button class="btn acc" data-go="projects">{T('استكشف أعمالي ←','explore my work →')}</button><button class="btn" data-go="contact">{T('تواصل معي','Contact me')}</button><a class="btn cv-btn" href="assets/cv.pdf" download hidden>{T('السيرة الذاتية ↓','Résumé ↓')}</a></div></div></div>''','f-hero')
 
 quote=frame('quote','~/quote.txt',1250,160,1000,260,f'''
       <blockquote>{T('«إن العالم يعيش في زمن الابتكارات العلمية والتقنية غير المسبوقة، وآفاق النمو غير المحدودة»','“The world is living in an era of unprecedented scientific and technological innovation, and limitless horizons for growth.”')}</blockquote>
@@ -89,7 +89,7 @@ def proj(fid,x,img,ar,en,hook,desc,typ,tools,st,urls,cls='',extra='',y=1440):
     title=T(ar+' <bdi>· '+en+'</bdi>', en+' <bdi class="bd-ar"><span class="dt">·</span> '+ar+'</bdi>') if en else T(ar,extra)
     return frame(fid,f'~/projects/{fid}',x,y,620,780,f"""
       <div class="pj">
-        <div class="pj-media"><div class="logo-card {cls}">{media}</div><span class="status {stc}"><i></i>{T(sa,se)}</span></div>
+        <div class="pj-media">{f'<span class="ptag">{typ}</span>' if img else ''}<div class="logo-card {cls}">{media}</div><span class="status {stc}"><i></i>{T(sa,se)}</span></div>
         <div class="pj-info">
           <h3>{title}</h3>
           <p class="hook">{hook}</p>
@@ -187,7 +187,7 @@ VM=[T('عضو أساسي · فريق التصوير · CCSIT','Core Member · Ph
 volunteer=frame('volunteer','~/volunteering.log',1250,2960,1000,480,f'''
       <div class="lbl">{T('التطوع والأنشطة','Volunteering &amp; Activities')}</div>
       <div class="vol">
-        <div class="vol-cert"><div class="vc-num"><span class="vn2">181</span><span class="vu">{T('ساعة تطوعية<br>العام الدراسي <bdi>2025–2026</bdi>','volunteer hours<br>academic year <bdi>2025–2026</bdi>')}</span></div><div><b>{T('شهادة ساعات تطوعية','Volunteer Hours Certificate')}</b><small>{T('أندية كلية علوم الحاسب وتقنية المعلومات · جامعة الإمام عبدالرحمن بن فيصل','CCSIT Clubs · Imam Abdulrahman Bin Faisal University')}</small></div></div>
+        <div class="vol-cert"><div class="vc-num"><span class="vn2"><i>1</i><i>8</i><i>1</i></span><span class="vu">{T('ساعة تطوعية<br>العام الدراسي <bdi>2025–2026</bdi>','volunteer hours<br>academic year <bdi>2025–2026</bdi>')}</span></div><div><b>{T('شهادة ساعات تطوعية','Volunteer Hours Certificate')}</b><small>{T('أندية كلية علوم الحاسب وتقنية المعلومات · جامعة الإمام عبدالرحمن بن فيصل','CCSIT Clubs · Imam Abdulrahman Bin Faisal University')}</small></div></div>
         <div class="vol-side"><div class="vs-l">'''+T('الأندية','Clubs')+'''</div><ul class="vol-list"><li><span class="vd on"></span><div class="vt"><b>'''+T('نادي CCSIT','CCSIT Club')+'''</b></div></li><li><span class="vd on"></span><div class="vt"><b>'''+T('GDG at IAU','GDG at IAU')+'''</b></div></li><li><span class="vd on"></span><div class="vt"><b>'''+T('نادي AI &amp; Robot','AI &amp; Robot Club')+'''</b></div></li><li><span class="vd on"></span><div class="vt"><b>'''+T('نادي الأمن السيبراني','Cyber Security Club')+'''</b></div></li><li><span class="vd on"></span><div class="vt"><b>'''+T('نادي ريادة الأعمال التقنية','Tech Entrepreneurship Club')+'''</b></div></li></ul></div>
       </div>''','f-volunteer')
 
@@ -199,7 +199,7 @@ HK=[(T('هاكاثون فرق','Farq Hackathon'),T('جامعة اليمامة','
     (T('هاكاثون نمكّن للذكاء الاصطناعي 2026','Nmkkn AI Hackathon 2026'),T('نمكّن','Nmkkn'),'now')]
 hacks=frame('hackathons','~/hackathons.log',1250,3520,1000,460,f'''
       <div class="lbl">{T('الهاكاثونات والمسابقات','Hackathons &amp; Competitions')}</div>
-      <div class="hk-head"><span class="hk-n">6</span><span class="hk-u">{T('مشاركات','participations')}</span></div>
+      <div class="hk-head"><span class="hk-n"><i>6</i></span><span class="hk-u">{T('مشاركات','participations')}</span></div>
       <ul class="hk-list">'''+''.join(f'<li><div class="vt"><b>{a}</b><small>{o}</small></div>{"<span class=hk-now><i></i>"+T("جارٍ","ongoing")+"</span>" if n else ""}</li>' for a,o,n in HK)+'''</ul>''','f-hackathons')
 
 contact=frame('contact','~/contact',1250,4060,1000,300,f'''
@@ -720,7 +720,52 @@ html.light .f-proj .pj-media::after{content:"";position:absolute;inset-inline-en
 #hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#next{--tint:#fbf1e6}
 html.light mark{text-decoration:none;color:#d63c33}
 html.light .f-quote cite{color:#b03a2e}
+/* project cards: pastel top, tag, stats row, tilt, rings */
+html.light #hajar{--tint:#dcefd2}html.light #mueen{--tint:#dfe5fb}html.light #wadeh{--tint:#d4ecea}html.light #rawiyyah{--tint:#f8dcda}html.light #dhad{--tint:#fff1b3}html.light #khalaf{--tint:#e4f2d6}html.light #next{--tint:var(--panel)}
+html:not(.light) #hajar{--tint:var(--green)}html:not(.light) #mueen{--tint:var(--blue)}html:not(.light) #wadeh{--tint:var(--teal)}html:not(.light) #rawiyyah{--tint:var(--orange)}html:not(.light) #dhad{--tint:var(--pink)}html:not(.light) #khalaf{--tint:var(--yel)}html:not(.light) #next{--tint:var(--panel)}
+#hajar{--pt:#5fbf4a}#mueen{--pt:#8fa4f2}#wadeh{--pt:#74c7e3}#rawiyyah{--pt:#f08a84}#dhad{--pt:#ffe11f}#khalaf{--pt:#7fcf5f}
+html.light .f-proj .pj-media{background:var(--tint)}
+html.light .f-proj .pj-media::after{content:none}
+.f-proj .pj-media{border-radius:23px 23px 0 0}
+html.flow .f-proj{overflow:visible}
+.ptag{position:absolute;top:16px;inset-inline-start:16px;background:var(--pt);color:#1d1d1b;border:2px solid var(--ink);border-radius:999px;padding:3px 13px;font-size:13px;font-weight:700}
+.f-proj .status{inset-inline-start:auto;inset-inline-end:16px}
+html .f-proj .facts{gap:0;margin:8px -34px 0;padding:14px 0;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.f-proj .fact{background:none;border:0;border-radius:0;text-align:center;display:flex;flex-direction:column-reverse;gap:2px;padding:0 8px}
+.f-proj .fact+.fact{border-inline-start:2px dashed var(--ink)}
+.f-proj .fact b{font-size:16px;font-weight:700}.f-proj .fact>span{font-size:12px}
+.f-proj .mono-b{text-align:center!important;white-space:normal}
+@media (max-width:760px){html .f-proj .facts{margin:6px -18px 0}.f-proj .fact b{font-size:13px}}
+@media (max-width:360px){.f-proj .fact{flex-direction:row-reverse;justify-content:space-between;text-align:start;padding:4px 18px}.f-proj .fact+.fact{border-inline-start:0;border-top:2px dashed var(--ink)}}
+html.flow #hajar,html.flow #rawiyyah,html.flow #dhad{rotate:-1.2deg}html.flow #mueen,html.flow #wadeh,html.flow #khalaf{rotate:1deg}
+@media (min-width:1021px){html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #next{--ring:block}}
+@media (max-width:1020px){html.flow .f-proj:not(#hajar){--ring:block}}
+html.flow .f-proj::before,html.flow .f-proj::after{content:"";display:var(--ring,none);position:absolute;top:-36px;inset-inline-start:52px;width:12px;height:48px;z-index:3;background:radial-gradient(circle at 50% 6px,var(--ink) 5px,transparent 5.5px),radial-gradient(circle at 50% calc(100% - 6px),var(--ink) 5px,transparent 5.5px),linear-gradient(var(--ink),var(--ink)) 50% 50%/2.5px calc(100% - 12px) no-repeat}
+html.flow .f-proj::after{inset-inline-start:auto;inset-inline-end:52px}
+/* ideas from ref1: back button, marker tabs, boxed digits, list rows, phone tab bar */
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1d1d1b}
+html[dir=rtl] .back-btn svg{transform:scaleX(-1)}
+@media (max-width:760px){.back-btn span{display:none}}
+.nav button.on{background:linear-gradient(transparent 52%,var(--acc) 52%,var(--acc) 88%,transparent 88%);color:var(--text);font-weight:700}
+html:not(.light) .nav button.on{background:linear-gradient(transparent 52%,rgba(255,201,51,.55) 52%,rgba(255,201,51,.55) 88%,transparent 88%)}
+html .vn2,html .hk-n{display:inline-flex;gap:8px;background:none!important;font-size:44px}
+.vn2 i,.hk-n i{font-style:normal;display:grid;place-items:center;min-width:1.15em;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;background:var(--panel);box-shadow:3px 3px 0 var(--shc);color:var(--text)}
+.hk-list,.vol-list{gap:0!important;grid-template-columns:1fr!important;border:2.5px solid var(--ink);border-radius:18px;background:var(--panel);overflow:hidden;box-shadow:4px 4px 0 var(--shc)}
+.hk-list li,.vol-list li{border:0!important;border-radius:0!important;background:none!important;border-bottom:2px solid var(--ink)!important;padding:14px 18px}
+.hk-list li:last-child,.vol-list li:last-child{border-bottom:0!important}
+@media (max-width:760px){
+ html.flow .nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;padding:6px}
+ html.flow .nav button{font-size:13px;padding:8px 6px}
+ html.flow #board{padding-bottom:110px!important}
+}
+.hero-g{grid-template-columns:1fr}
 /* intro: full-screen welcome */
+.iz-stage{transition:opacity .35s ease,transform .45s cubic-bezier(.4,0,.2,1)}
+.iz-dd{transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1)}
+#intro.dive .iz-stage{opacity:0;transform:translateY(-28px) scale(.97)}
+#intro.dive .iz-dd{opacity:0;transform:scale(1.06)}
+#intro{transition:opacity .8s ease,transform .85s cubic-bezier(.7,0,.25,1)}
+#intro.lift{transform:translateY(-100%)}
 .iz-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding:24px;max-width:680px}
 .iz-stage .iz-av{width:min(210px,48vw)}
 .iz-stage .iz-hi{font-size:clamp(26px,4.2vw,44px);line-height:1.4;margin:0}
@@ -794,7 +839,7 @@ html=f'''<!DOCTYPE html>
   <div id="iz-flash"></div>
 </div>
 <header class="top">
-  <a href="#" class="logo" data-go="hero"><svg class="lg-av" viewBox="0 0 200 200" aria-hidden="true"><use href="#av"/></svg><span>yasmin<b>.</b></span></a>
+  <a href="#" class="logo" data-go="hero"><span>yasmin<b>.</b></span></a>
   <nav class="nav">
     <button class="board-only" data-go="overview">⊞ {T('البورد','board')}</button>
     <button data-go="about">{T('عنّي','About')}</button>
@@ -802,7 +847,7 @@ html=f'''<!DOCTYPE html>
     <button data-go="learning">{T('الشهادات والخبرات','Experience')}</button>
     <button data-go="contact">{T('تواصل','Contact')}</button>
   </nav>
-  <div class="tr"><a class="chipbtn board-only" href="./">{T('عرض عادي','normal view')}</a><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة">{T('EN','عربي')}</button></div>
+  <div class="tr"><button class="chipbtn back-btn" id="back-home" aria-label="Back to welcome / العودة للترحيب"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{T('الترحيب','Welcome')}</span></button><a class="chipbtn board-only" href="./">{T('عرض عادي','normal view')}</a><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة">{T('EN','عربي')}</button></div>
 </header>
 
 <div id="vp"><div id="board">{lines}{notes}{secs}{quote}{hero}{hajar}{mueen}{wadeh}{raw}{dhad}{khalaf}{nextp}{minis}{about}{vision}{learning}{volunteer}{hacks}{contact}
@@ -968,18 +1013,12 @@ if(mobile()) deck('hero',1); else if(flow()){{ cur=1; label('hero'); }} else {{ 
   const run=()=>{{
     if(running||done) return; running=true; intro.classList.add('run','typing');
     if(RM){{ skip(); return; }}
-    setTimeout(()=>{{
-      const r=scr.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-      const k=Math.max(innerWidth/r.width,innerHeight/r.height)*2;
-      wrap.style.transformOrigin=cx+'px '+cy+'px';
-      wrap.classList.add('zoom');
-      wrap.style.transform=`translate(${{innerWidth/2-cx}}px,${{innerHeight/2-cy}}px) scale(${{k}})`;
-      setTimeout(()=>intro.classList.add('dive'),250);
-      setTimeout(()=>{{ intro.classList.add('gone'); root.classList.add('arrive'); startSite(); }},1450);
-      setTimeout(finish,2300);
-    }},700);
+    intro.classList.add('dive');
+    setTimeout(()=>{{ intro.classList.add('lift'); root.classList.add('arrive'); startSite(); }},380);
+    setTimeout(finish,1250);
   }};
-  window.__intro={{run,skip}};
+  const show=()=>{{ done=false; running=false; root.classList.remove('arrive'); intro.style.display=''; void intro.offsetWidth; intro.classList.remove('gone','lift','dive','run','flash','typing'); root.style.overflow='hidden'; setTimeout(()=>{{ try{{ document.getElementById('iz-go').focus({{preventScroll:true}}); }}catch(_){{}} }},200); }};
+  window.__intro={{run,skip,show}};
   document.getElementById('iz-go').addEventListener('click',e=>{{ e.stopPropagation(); run(); }});
   document.getElementById('iz-skip').addEventListener('click',e=>{{ e.stopPropagation(); skip(); }});
   intro.addEventListener('click',()=>run());
@@ -989,6 +1028,7 @@ if(mobile()) deck('hero',1); else if(flow()){{ cur=1; label('hero'); }} else {{ 
   addEventListener('keydown',e=>{{ if(done) return; if(['Enter',' ','ArrowDown','PageDown'].includes(e.key)){{ e.preventDefault(); run(); }} if(e.key==='Escape') skip(); }});
   setTimeout(()=>{{ try{{ document.getElementById('iz-go').focus({{preventScroll:true}}); }}catch(_){{}} }},300);
 }})();
+document.getElementById('back-home').addEventListener('click',e=>{{ e.preventDefault(); if(window.__intro&&window.__intro.show) window.__intro.show(); else go('hero'); }});
 }})();
 </script>
 </body>
