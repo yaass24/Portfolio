@@ -48,6 +48,12 @@ INTRO_DD=('<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria
  '<path d="M1300 820 a110 110 0 0 1 150 -150 z" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
  '<rect x="200" y="640" width="70" height="70" fill="#ffe11f" stroke="currentColor" stroke-width="3" transform="rotate(-10 235 675)"/>'
  '<circle cx="1180" cy="520" r="34" fill="#74c7e3" stroke="currentColor" stroke-width="3"/>'
+ +'<rect x="1440" y="60" width="44" height="300" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
+ '<path d="M1380 330 H1600 M1400 300 V420" stroke="currentColor" stroke-width="3"/>'
+ '<g stroke="currentColor" stroke-width="3" fill="#ffe11f"><rect x="300" y="60" width="160" height="70"/><path d="M340 60V130M380 60V130M420 60V130M300 95H460" fill="none"/></g>'
+ '<rect x="1060" y="760" width="230" height="110" fill="#74c7e3" stroke="currentColor" stroke-width="3"/>'
+ '<polygon points="1110,590 1200,740 1020,740" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>'
+ '<path d="M1010 330 l52 18 -22 8 14 22 -10 6 -14 -22 -16 14 z" fill="currentColor"/>'
  +pen(80,400)+cross(470,180)+cross(1120,180,'#74c7e3')+cross(1460,480,'#ffe11f')+dots(380,760,5)+dots(1080,700,4)+'</svg>')
 
 def frame(fid,path,x,y,w,h,inner,cls=''):
@@ -605,7 +611,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
 
 /* ===== doodle theme (cream, black outlines, hard shadows) ===== */
 :root{--bg:#1b1a17;--panel:#262520;--tile:#2e2c26;--frame:#262520;--line:#4a463c;--text:#fbf6e9;--muted:#cfc8b6;--soft:#e8e1cf;--cm:#bdb6a3;--acc:#ffc933;--ink:#fbf6e9;--shc:#ffc933;--glass:#262520;--topbar:#1b1a17;--hover:#34322b;--bar:#2e2c26;--deep:#2e2c26;--ghost:#3a372f;--dot:rgba(251,246,233,.13);--grn:#9fdc86;--kw:#ff5c8a;--fn:#3b8cff;--num:#ff7a3d;--teal:#11665e;--pink:#8a2c4f;--green:#256b3c;--orange:#8a3d14;--blue:#1e4f8f;--yel:#7a5a00}
-html.light{--bg:#f7b41c;--panel:#fbf1e6;--tile:#f6e8d8;--frame:#fbf1e6;--line:#1d1d1b;--text:#1d1d1b;--muted:#4a443a;--soft:#2b2823;--cm:#5a5245;--ink:#1d1d1b;--shc:#1d1d1b;--acc:#ffe11f;--glass:#fbf1e6;--topbar:#f7b41c;--hover:#fff3a3;--bar:#f6e8d8;--deep:#f6e8d8;--ghost:#ffcf5c;--dot:rgba(29,29,27,.35);--grn:#2f7d1f;--kw:#c0392b;--fn:#1d4ed8;--num:#c2410c;--teal:#74c7e3;--pink:#f08a84;--green:#7fcf5f;--orange:#f7b41c;--blue:#8fa4f2;--yel:#ffe11f}
+html.light{--bg:#f8ece2;--panel:#fffaf4;--tile:#f6e8d8;--frame:#fbf1e6;--line:#1d1d1b;--text:#1d1d1b;--muted:#4a443a;--soft:#2b2823;--cm:#5a5245;--ink:#1d1d1b;--shc:#1d1d1b;--acc:#ffe11f;--glass:#fbf1e6;--topbar:#f8ece2;--hover:#fff3a3;--bar:#f6e8d8;--deep:#f6e8d8;--ghost:#ffcf5c;--dot:rgba(29,29,27,.22);--grn:#2f7d1f;--kw:#c0392b;--fn:#1d4ed8;--num:#c2410c;--teal:#74c7e3;--pink:#f08a84;--green:#7fcf5f;--orange:#f7b41c;--blue:#8fa4f2;--yel:#ffe11f}
 html,body{background-color:var(--bg)}
 body{font-family:"Baloo Bhaijaan 2",Lexend,system-ui,sans-serif}
 html.lang-en body{font-family:Lexend,"Baloo Bhaijaan 2",system-ui,sans-serif}
@@ -714,6 +720,14 @@ html.light .f-proj .pj-media::after{content:"";position:absolute;inset-inline-en
 #hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#next{--tint:#fbf1e6}
 html.light mark{text-decoration:none;color:#d63c33}
 html.light .f-quote cite{color:#b03a2e}
+/* intro: full-screen welcome */
+.iz-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding:24px;max-width:680px}
+.iz-stage .iz-av{width:min(210px,48vw)}
+.iz-stage .iz-hi{font-size:clamp(26px,4.2vw,44px);line-height:1.4;margin:0}
+.rd{color:#d63c33}html:not(.light) .rd{color:#ff7a70}
+.iz-stage>*{transition:opacity .35s}
+#intro.dive .iz-stage>*:not(#iz-scr){opacity:0}
+#intro.dive .iz-av{animation:none;box-shadow:none}
 /* intro: phone card */
 #intro{position:fixed;inset:0;z-index:200;background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.6px) 0 0/26px 26px;overflow:hidden;transition:opacity .8s ease;color:var(--text)}
 #intro.gone{opacity:0;pointer-events:none}
@@ -769,16 +783,12 @@ html=f'''<!DOCTYPE html>
 <div id="intro" role="dialog" aria-label="Intro">
   <div id="iz-wrap">
     <div class="iz-dd" aria-hidden="true">{INTRO_DD}</div>
-    <div class="iz-phone"><div id="iz-scr" class="iz-screen">
-      <div class="iz-status" aria-hidden="true"><b>9:41</b><span class="isl"></span><i class="bat"></i></div>
-      <div class="iz-c">
-        <div class="iz-av" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>
-        <p class="iz-hi">{T('أهلًا، أنا <span class="hl">ياسمين</span>','Hi, I’m <span class="hl">Yasmin</span>')}</p>
-        <p class="iz-sub">{T('طالبة نظم معلومات حاسوبية في السنة الأخيرة','Final-year Computer Information Systems student')}</p>
-        <button class="iz-go" id="iz-go">{T('ابدأ الرحلة ←','Start the journey →')}</button>
-        <p class="iz-hint">{T('اضغط أو مرّر للدخول','tap or scroll to enter')}</p>
-      </div>
-    </div></div>
+    <div class="iz-stage">
+      <div class="iz-av" id="iz-scr" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>
+      <p class="iz-hi">{T('أهلًا، أنا ياسمين<br>أبني حلولًا رقمية <span class="rd">لمشاكل حقيقية</span><span class="rd">!</span>','Hi, I’m Yasmin<br>I build digital solutions for <span class="rd">real problems</span><span class="rd">!</span>')}</p>
+      <button class="iz-go" id="iz-go">{T('استكشف أعمالي ←','See my work →')}</button>
+      <p class="iz-hint">{T('اضغط أو مرّر للدخول','tap or scroll to enter')}</p>
+    </div>
   </div>
   <div class="iz-ui"><div class="iz-top"><span class="iz-logo">yasmin<b>.</b></span><button class="iz-skip" id="iz-skip">{T('تخطي','skip')}</button></div></div>
   <div id="iz-flash"></div>
@@ -960,7 +970,7 @@ if(mobile()) deck('hero',1); else if(flow()){{ cur=1; label('hero'); }} else {{ 
     if(RM){{ skip(); return; }}
     setTimeout(()=>{{
       const r=scr.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-      const k=Math.max(innerWidth/r.width,innerHeight/r.height)*1.08;
+      const k=Math.max(innerWidth/r.width,innerHeight/r.height)*2;
       wrap.style.transformOrigin=cx+'px '+cy+'px';
       wrap.classList.add('zoom');
       wrap.style.transform=`translate(${{innerWidth/2-cx}}px,${{innerHeight/2-cy}}px) scale(${{k}})`;
