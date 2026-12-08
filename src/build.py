@@ -66,7 +66,7 @@ hero=frame('hero','yasmin@portfolio — zsh',1250,480,1000,560,f'''
       <h1><span class="hl">{T('ياسمين المؤمن','Yasmin Almomen')}</span><em>{T('Yasmin Almomen','ياسمين المؤمن')}</em></h1>
       <p class="tag1">{T('أبني حلولًا رقمية <mark>لمشاكل حقيقية</mark>','I build digital solutions for <mark>real problems</mark>')}</p>
       <p class="sub">{T('طالبة نظم معلومات حاسوبية في السنة الأخيرة · جامعة الإمام عبدالرحمن بن فيصل','Final-year Computer Information Systems student · Imam Abdulrahman Bin Faisal University')}</p>
-      <div class="row"><button class="btn acc" data-go="projects">{T('استكشف أعمالي ←','explore my work →')}</button><button class="btn" data-go="contact">{T('تواصل معي','Contact me')}</button><a class="btn cv-btn" href="assets/cv.pdf" download hidden>{T('السيرة الذاتية ↓','Résumé ↓')}</a></div></div></div>''','f-hero')
+      <div class="row"><button class="btn acc" data-go="projects">{T('استكشف أعمالي ←','explore my work →')}</button><button class="btn" data-go="contact">{T('تواصل معي','Contact me')}</button><a class="btn cv-btn" href="assets/cv.pdf" download hidden>{T('السيرة الذاتية ↓','Résumé ↓')}</a></div></div><div class="hero-art" aria-hidden="true">{HERO_ART}</div></div>''','f-hero')
 
 quote=frame('quote','~/quote.txt',1250,160,1000,260,f'''
       <blockquote>{T('«إن العالم يعيش في زمن الابتكارات العلمية والتقنية غير المسبوقة، وآفاق النمو غير المحدودة»','“The world is living in an era of unprecedented scientific and technological innovation, and limitless horizons for growth.”')}</blockquote>
@@ -756,7 +756,6 @@ html .vn2,html .hk-n{display:inline-flex;gap:8px;background:none!important;font-
  html.flow .nav button{font-size:13px;padding:8px 6px}
  html.flow #board{padding-bottom:110px!important}
 }
-.hero-g{grid-template-columns:1fr}
 /* intro: full-screen welcome */
 .iz-stage{transition:opacity .35s ease,transform .45s cubic-bezier(.4,0,.2,1)}
 .iz-dd{transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1)}
