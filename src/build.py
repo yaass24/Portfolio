@@ -7,6 +7,7 @@ head_meta=re.search(r'(<meta property="og:type".*?<meta name="theme-color" conte
 # doodle theme: cream favicon + theme color
 head_meta=re.sub(r'<link rel="icon"[^\n]*>',"""<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='3' y='3' width='58' height='58' rx='18' fill='%23ffc933' stroke='%231d1d1b' stroke-width='5'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='800' font-size='36' fill='%231d1d1b'>Y</text></svg>">""",head_meta)
 head_meta=re.sub(r'<meta name="theme-color" content="[^"]*">','<meta name="theme-color" content="#fbf6e9">',head_meta)
+head_meta=head_meta.replace('assets/og.png','assets/og-v2.png')
 quote_motto=re.search(r'<p class="motto">(.*?)</p>',src,re.S).group(1)
 def T(a,e): return f'<span class="ar">{a}</span><span class="en">{e}</span>'
 LI='https://www.linkedin.com/in/yasmin-almomen-9a45a13a5'
