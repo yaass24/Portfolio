@@ -20,19 +20,17 @@ def dots(x,y,n=4): return '<g fill="currentColor" opacity=".55">'+''.join(f'<cir
 AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="avc"><circle cx="100" cy="100" r="94"/></clipPath></defs><symbol id="av" viewBox="0 0 200 200">
 <circle cx="100" cy="100" r="94" fill="#fbf1e6"/>
 <g clip-path="url(#avc)" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<path d="M100 42 C130 42 148 64 148 94 C148 116 145 132 152 146 C162 162 180 172 190 204 L10 204 C20 172 38 162 48 146 C55 132 52 116 52 94 C52 64 70 42 100 42 Z" fill="#1f2a44"/>
+<path d="M100 42 C130 42 148 64 148 94 C148 116 145 132 152 146 C162 162 180 172 190 204 L10 204 C20 172 38 162 48 146 C55 132 52 116 52 94 C52 64 70 42 100 42 Z" fill="#1b1b1b"/>
 <path d="M100 66 C120 66 132 82 132 104 C132 126 118 142 100 142 C82 142 68 126 68 104 C68 82 80 66 100 66 Z" fill="#f6d5b5"/>
-<path d="M72 144 C84 158 116 158 128 144" fill="none" stroke="#3d4b6e" stroke-width="3"/>
+<path d="M72 144 C84 158 116 158 128 144" fill="none" stroke="#4a4a4a" stroke-width="3"/>
 <path d="M80 93 Q87 88 95 91 M105 91 Q113 88 120 93" fill="none" stroke="#3a2a22" stroke-width="2.6"/>
 <path d="M81 105 Q88 98 95 105 M105 105 Q112 98 119 105" fill="none" stroke="#1d1d1b" stroke-width="2.6"/>
-<path d="M81 105 l-4 -3 M119 105 l4 -3" fill="none" stroke="#1d1d1b" stroke-width="2.4"/>
-<ellipse cx="88" cy="107" rx="4.6" ry="5.2" fill="#1d1d1b" stroke="none"/><ellipse cx="112" cy="107" rx="4.6" ry="5.2" fill="#1d1d1b" stroke="none"/>
+<path d="M81 105 l-4 -3 M82.5 102 l-3 -3.5 M119 105 l4 -3 M117.5 102 l3 -3.5" fill="none" stroke="#1d1d1b" stroke-width="2.2"/>
+<ellipse cx="88" cy="107" rx="5.2" ry="6" fill="#1d1d1b" stroke="none"/><ellipse cx="112" cy="107" rx="5.2" ry="6" fill="#1d1d1b" stroke="none"/>
 <circle cx="89.8" cy="105" r="1.6" fill="#fff" stroke="none"/><circle cx="113.8" cy="105" r="1.6" fill="#fff" stroke="none"/>
 <path d="M100 113 q-2.5 4.5 1.5 5.5" fill="none" stroke="#b9785a" stroke-width="2"/>
-<path d="M92 124 Q100 132 108 124 Q100 127 92 124 Z" fill="#e8637a" stroke="#1d1d1b" stroke-width="2"/>
-<g fill="none" stroke="#1d1d1b" stroke-width="2.4"><circle cx="88" cy="106" r="9.5"/><circle cx="112" cy="106" r="9.5"/><path d="M97.5 105 Q100 102.5 102.5 105"/></g>
-<path d="M86 148 L97 168 M114 148 L103 168" fill="none" stroke="#fffdf8" stroke-width="3.2"/>
-<rect x="91" y="166" width="18" height="20" rx="3" fill="#fffdf8" stroke="#1d1d1b" stroke-width="2"/><circle cx="100" cy="177" r="3" fill="#5fbf4a" stroke="none"/>
+<path d="M91 123 Q95.5 121 100 123 Q104.5 121 109 123 Q100 133 91 123 Z" fill="#e05a72" stroke="#1d1d1b" stroke-width="1.8"/>
+<g fill="none" stroke="#1d1d1b" stroke-width="1.8"><circle cx="88" cy="106" r="10"/><circle cx="112" cy="106" r="10"/><path d="M97.5 105 Q100 102.5 102.5 105"/></g>
 </g>
 <ellipse cx="79" cy="119" rx="7" ry="4" fill="#f59ab0" opacity=".6"/><ellipse cx="121" cy="119" rx="7" ry="4" fill="#f59ab0" opacity=".6"/>
 
@@ -45,6 +43,17 @@ HERO_ART=('<svg class="dd" viewBox="0 0 420 420" aria-hidden="true">'
  '<rect x="30" y="330" width="44" height="44" fill="#ffe11f" stroke="currentColor" stroke-width="3" transform="rotate(-8 52 352)"/>'
  +cross(380,210)+cross(150,22,'#74c7e3')+dots(250,20,3)+dots(20,236,3)+'</svg>'
  '<div class="av-wrap"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>')
+INTRO_DD_M=('<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+ '<g stroke="currentColor" stroke-width="3" fill="#ffe11f"><rect x="150" y="70" width="120" height="50"/><path d="M180 70V120M210 70V120M240 70V120M150 95H270" fill="none"/></g>'
+ '<rect x="26" y="110" width="80" height="80" fill="#5fbf4a" stroke="currentColor" stroke-width="3"/>'+sq(26,110)+sq(106,110)+sq(26,190)+sq(106,190)+
+ '<polygon points="320,150 392,260 282,250" fill="#5a7bea" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+ '<rect x="360" y="300" width="30" height="190" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
+ '<path d="M-10 520 a70 70 0 0 1 100 -100 z" fill="#ee5a52" stroke="currentColor" stroke-width="3"/>'
+ '<rect x="250" y="740" width="170" height="80" fill="#74c7e3" stroke="currentColor" stroke-width="3"/>'
+ '<polygon points="300,630 360,730 240,730" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>'
+ '<rect x="40" y="700" width="56" height="56" fill="#ffe11f" stroke="currentColor" stroke-width="3" transform="rotate(-10 68 728)"/>'
+ '<circle cx="40" cy="300" r="20" fill="#74c7e3" stroke="currentColor" stroke-width="3"/>'
+ +cross(330,90)+cross(60,620,'#74c7e3')+cross(200,800,'#ee5a52')+dots(120,640,4)+dots(300,560,3)+'</svg>')
 INTRO_DD=('<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
  '<rect x="150" y="120" width="120" height="120" fill="#5fbf4a" stroke="currentColor" stroke-width="3"/>'+sq(150,120)+sq(270,120)+sq(150,240)+sq(270,240)+
  '<polygon points="1300,110 1420,280 1240,262" fill="#5a7bea" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
@@ -761,6 +770,7 @@ html .vn2,html .hk-n{display:inline-flex;gap:8px;background:none!important;font-
  html.flow #board{padding-bottom:110px!important}
 }
 /* intro: full-screen welcome */
+.iz-dd-m{display:none}@media (max-aspect-ratio:4/5){.iz-dd-d{display:none}.iz-dd-m{display:block}}
 .iz-stage{transition:opacity .35s ease,transform .45s cubic-bezier(.4,0,.2,1)}
 .iz-dd{transition:opacity .5s ease,transform .7s cubic-bezier(.4,0,.2,1)}
 #intro.dive .iz-stage{opacity:0;transform:translateY(-28px) scale(.97)}
@@ -828,7 +838,7 @@ html=f'''<!DOCTYPE html>
 
 <div id="intro" role="dialog" aria-label="Intro">
   <div id="iz-wrap">
-    <div class="iz-dd" aria-hidden="true">{INTRO_DD}</div>
+    <div class="iz-dd iz-dd-d" aria-hidden="true">{INTRO_DD}</div><div class="iz-dd iz-dd-m" aria-hidden="true">{INTRO_DD_M}</div>
     <div class="iz-stage">
       <div class="iz-av" id="iz-scr" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#av"/></svg></div>
       <p class="iz-hi">{T('أهلًا، أنا <span class="rd">ياسمين</span>','Hi, I’m <span class="rd">Yasmin</span>')}</p>
