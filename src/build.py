@@ -112,7 +112,7 @@ hajar=proj('hajar',100,'assets/hajar-logo-t.png','هَجَر','HAJAR',
  T('الأحساء في لعبة ثلاثية الأبعاد','Al-Ahsa as a 3D adventure'),
  T('رحلة من ١٠ مراحل بين معالم الأحساء، تُلعب من المتصفح على أي جهاز.','A 10-stage journey through Al-Ahsa’s landmarks, playable in any browser.'),
  T('لعبة','Game'),'Web · 3D',('live','الإصدار 2','Version 2'),
- ['https://hajar-adventure.platformy.workers.dev/','https://www.figma.com/design/ATX26Fxhx2PWwExfgdswzQ','https://github.com/yaass24/Hajar'])
+ ['https://hajar-3d-adventure.platformy.workers.dev/','https://www.figma.com/design/ATX26Fxhx2PWwExfgdswzQ','https://github.com/yaass24/Hajar'])
 mueen=proj('mueen',770,'assets/mueen-logo.png','مُعين',"MU'EEN",
  T('دعم صحي استباقي داخل الحرم','Proactive campus health support'),
  T('يربط الاحتياجات الصحية المعتمدة بالجداول وحالة المرافق ليكشف عوائق الوصول مبكرًا، ويتيح بلاغًا صحيًا فوريًا بمسح QR.','Links approved health needs to schedules and facility status to flag accessibility barriers early, with instant health alerts via QR.'),
