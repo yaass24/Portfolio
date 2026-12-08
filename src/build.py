@@ -18,21 +18,21 @@ def pen(x,y): return f'<g transform="translate({x} {y})" fill="none" stroke="cur
 def cross(x,y,c='#ee5a52'): return f'<path d="M{x-12} {y}h24M{x} {y-12}v24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
 def dots(x,y,n=4): return '<g fill="currentColor" opacity=".55">'+''.join(f'<circle cx="{x+i*16}" cy="{y+j*16}" r="2.6"/>' for i in range(n) for j in range(3))+'</g>'
 AV_SYM="""<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="avc"><circle cx="100" cy="100" r="94"/></clipPath></defs><symbol id="av" viewBox="0 0 200 200">
-<circle cx="100" cy="100" r="94" fill="#8fd3c7"/>
-<g clip-path="url(#avc)" stroke="#1d1d1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<path d="M22 214 C28 168 62 150 100 150 C138 150 172 168 178 214 Z" fill="#ffc933"/>
-<path d="M100 30 C142 30 162 62 162 100 C162 122 156 136 148 146 C164 154 172 166 176 186 L24 186 C28 166 36 154 52 146 C44 136 38 122 38 100 C38 62 58 30 100 30 Z" fill="#262626"/>
-<path d="M100 60 C124 60 136 80 136 102 C136 126 120 142 100 142 C80 142 64 126 64 102 C64 80 76 60 100 60 Z" fill="#f6d5b5"/>
-<path d="M66 86 C76 68 124 68 134 86" fill="none"/>
-<path d="M58 146 C70 158 84 162 100 162 C116 162 130 158 142 146" fill="none" stroke="#6b6b6b"/>
-<path d="M52 112 C50 126 52 138 58 146 M150 112 C152 124 150 134 146 142" fill="none" stroke="#6b6b6b" stroke-width="3"/>
-<path d="M80 95 q7 -5 14 0 M106 95 q7 -5 14 0" fill="none" stroke-width="3.5"/>
-<circle cx="87" cy="106" r="4.5" fill="#1d1d1b" stroke="none"/><circle cx="113" cy="106" r="4.5" fill="#1d1d1b" stroke="none"/>
-<path d="M100 111 q-3 6 2 8" fill="none" stroke-width="3"/>
-<path d="M90 124 Q100 133 110 124" fill="none"/>
+<circle cx="100" cy="100" r="94" fill="#fbf1e6"/>
+<g clip-path="url(#avc)"><g transform="translate(15 22) scale(.85)">
+<path d="M6 214 C10 184 30 172 62 166 L138 166 C170 172 190 184 194 214 Z" fill="#111"/>
+<path d="M100 186 V214" stroke="#000" stroke-width="1.6"/>
+<path d="M100 38 C130 38 146 60 146 88 C146 108 141 122 143 134 C145 148 154 158 172 166 C184 172 190 180 192 190 C164 182 132 190 104 190 C78 190 50 184 26 192 L8 196 C14 178 30 168 50 160 C60 148 59 136 57 122 C55 106 53 94 55 82 C58 58 72 38 100 38 Z" fill="#2a2a2a"/>
+<path d="M100 52 C120 52 133 66 134 86 L134 94 C126 72 74 72 66 94 L66 86 C67 66 80 52 100 52 Z" fill="#161616"/>
+<path d="M100 62 C117 62 129 80 129 102 C129 124 117 140 100 140 C83 140 71 124 71 102 C71 80 83 62 100 62 Z" fill="#f8dfbf"/>
+<path d="M100 62 C116 62 127 76 129 94 C120 78 80 78 71 94 C73 76 84 62 100 62 Z" fill="#e2bc93"/>
+<path d="M129 112 C128 136 114 150 94 156 C78 160 62 164 46 172 C62 180 92 180 116 172 C138 164 150 152 150 140 C144 134 136 124 129 112 Z" fill="#333"/>
+<g fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round">
+<path d="M64 98 C62 122 64 140 72 152"/><path d="M136 98 C138 116 138 130 134 142"/>
+<path d="M70 166 C92 168 122 160 144 148"/><path d="M60 174 C90 178 128 168 152 154"/>
+<path d="M28 186 C46 180 62 178 80 180"/><path d="M150 170 C164 172 176 176 186 182"/>
 </g>
-<ellipse cx="78" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/><ellipse cx="122" cy="120" rx="6" ry="3.5" fill="#f59ab0" opacity=".75"/>
-<circle cx="141" cy="141" r="5" fill="#f7b6c8" stroke="#1d1d1b" stroke-width="3"/>
+</g></g>
 <circle cx="100" cy="100" r="94" fill="none" stroke="#1d1d1b" stroke-width="5"/>
 </symbol></svg>"""
 HERO_ART=('<svg class="dd" viewBox="0 0 420 420" aria-hidden="true">'
