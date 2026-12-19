@@ -219,7 +219,7 @@ pod=frame('podcast','~/podcast',2400,3520,1000,460,f'''
           <h3>{T('سطر جديد','Satr Jadeed · New Line')}</h3>
           <p class="pod-l">{T('مساحة لمشاركة الأفكار والتجارب التعليمية والتقنية من زوايا مختلفة.','A space for sharing educational and tech ideas and experiences from different angles.')}</p>
           <p class="pod-q">{T('«لأن بعض الأفكار ما تحتاج نهاية، قد ما تحتاج سطر جديد»','“Some ideas don’t need an ending, just a new line.”')}</p>
-          <span class="pod-new">{T('إطلاق جديد','Just launched')}</span>
+          <div class="row pod-row"><a class="btn acc sm" href="https://podcasts.apple.com/sa/podcast/%D8%B3%D8%B7%D8%B1-%D8%AC%D8%AF%D9%8A%D8%AF/id6837998070?l=ar" target="_blank" rel="noopener">{T('استمع على Apple Podcasts','Listen on Apple Podcasts')} ↗&#xFE0E;</a><span class="pod-new">{T('إطلاق جديد','Just launched')}</span></div>
         </div>
       </div>''','f-podcast')
 hacks=frame('hackathons','~/hackathons.log',1250,3520,1000,460,f'''
@@ -360,7 +360,7 @@ mark{background:none;color:var(--acc)}
 .pod-tx h3{font-size:32px;line-height:1.2;margin:2px 0 8px}
 .pod-l{font-size:17px;line-height:1.7;color:var(--muted)}
 .pod-q{margin-top:10px;font-size:15.5px;font-weight:600;color:#d4432b}html:not(.light) .pod-q{color:#f08a76}
-.pod-new{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;border:2px solid var(--ink,#1d1d1b);border-radius:999px;padding:4px 12px;background:var(--yel,#ffe11f);color:#1d1d1b}
+.pod-row{margin-top:16px;align-items:center}.pod-new{display:inline-block;font-size:13px;font-weight:700;border:2px solid var(--ink,#1d1d1b);border-radius:999px;padding:4px 12px;background:var(--yel,#ffe11f);color:#1d1d1b}
 @media (max-width:760px){.pod{flex-direction:column;align-items:flex-start;gap:16px}.pod-cover{width:140px;height:140px}.pod-tx h3{font-size:24px}.pod-l{font-size:15px}}
 .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .mini h4{display:flex;align-items:center;justify-content:space-between;gap:8px}.mini-lk{font-size:13px;font-weight:700;border:2px solid var(--ink,currentColor);border-radius:999px;padding:3px 10px;white-space:nowrap}.mini-lk:hover{background:var(--acc);color:#1d1d1b}
