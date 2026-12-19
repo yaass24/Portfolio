@@ -209,7 +209,7 @@ HK=[(T('هاكاثون فرق','Farq Hackathon'),T('جامعة اليمامة','
     (T('هاكاثون الطفولة','Childhood Hackathon'),T('جمعية إنماء لرعاية الطفولة','Enmaa Association'),''),
     ('AgentX Hackathon',T('الرياض','Riyadh'),''),
     (T('بطولة الاستشارات','Consulting Championship'),T('أرامكو','Aramco'),''),
-    (T('هاكاثون الابتكار للتحول الرقمي الصحي العسكري','Military Health Digital Transformation Hackathon'),T('كلية الأمير سلطان العسكرية للعلوم الصحية','Prince Sultan Military College of Health Sciences'),'now'),
+    (T('هاكاثون الابتكار للتحول الرقمي الصحي العسكري','Military Health Digital Transformation Hackathon'),T('كلية الأمير سلطان العسكرية للعلوم الصحية','Prince Sultan Military College of Health Sciences'),''),
     (T('هاكاثون نمكّن للذكاء الاصطناعي 2026','Nmkkn AI Hackathon 2026'),T('نمكّن','Nmkkn'),'')]
 pod=frame('podcast','~/podcast',2400,3520,1000,460,f'''
       <div class="pod">
