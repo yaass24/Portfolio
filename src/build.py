@@ -138,6 +138,11 @@ khalaf=proj('khalaf',290,'assets/khalaf-logo-dark.png','خَلَف','KHALAF',
  T('نموذج لغوي عربي يفهم اللهجات المحلية ويحفظها، يبدأ بلهجة المبرز في الأحساء، ويصل بين الإرث اللغوي والذكاء الاصطناعي.','An Arabic language model designed to understand and preserve local dialects, starting with the Al-Mubarraz dialect of Al-Ahsa, bridging linguistic heritage and artificial intelligence.'),
  T('نموذج لغوي','AI Language Model'),'Python · NLP · LLM',('dev','نموذج بحثي','Research Prototype'),
  [None,None,None],y=2440)
+dominos=proj('dominos',290,'assets/dominos-redesign.jpg','دومينوز بيتزا','DOMINO’S',
+ T('إعادة تصميم رحلة الطلب في تطبيق Domino’s Pizza','Redesigning the Domino’s Pizza ordering journey'),
+ T('إعادة تصميم واجهات تطبيق Domino’s Pizza بالتركيز على مبادئ HCI وتحسين تجربة المستخدم وتبسيط رحلة الطلب، مع الحفاظ على الهوية البصرية للعلامة التجارية. مشروع تصميم شخصي غير رسمي، ولا يتبع لأي جهة.','A redesign of the Domino’s Pizza app focused on HCI principles, better UX and a simpler ordering journey, while preserving the brand identity. Unofficial personal project, not affiliated with any organization.'),
+ T('إعادة تصميم UX/UI','UX/UI Redesign'),'Figma · HCI',('live','دراسة حالة','Case study'),
+ [None,'https://www.figma.com/design/Eu11AtmI4iOw1coeZ8orG0/google-maps?node-id=95-702',None],y=3320)
 nextp=proj('next',2590,'','مشاريع قادمة','',
  T('مشروعان جديدان قيد العمل','2 new projects in progress'),
  '',
@@ -223,7 +228,7 @@ notes=f'''
 lines=''
 secs=''.join(f'<div class="sec-h" id="sec-{k}" style="order:{o}"><span class="sn" aria-hidden="true">{n}</span><h2>{T(a,b)}</h2><i></i></div>' for k,o,n,a,b in [('about',3,'01','عنّي','About'),('projects',5,'02','المشاريع','Projects'),('experience',11,'03','الشهادات والخبرات','Experience'),('contact',14,'04','تواصل','Contact')])
 
-STOPS=[('overview',T('البورد','board'),'~/'),('hero',T('البداية','start'),'~/whoami'),('quote',T('الرؤية الملهمة','inspiration'),'~/quote.txt'),('about',T('عنّي','about'),'~/about.md'),('vision',T('رؤية 2030','vision 2030'),'~/vision-2030.md'),('projects',T('المشاريع','projects'),'~/projects'),('hajar','هَجَر','~/projects/hajar'),('mueen','مُعين','~/projects/mueen'),('wadeh','واضح','~/projects/wadeh'),('rawiyyah','رَويَّة','~/projects/rawiyyah'),('dhad','ضاد','~/projects/dhad'),('khalaf','خَلَف','~/projects/khalaf'),('next',T('القادم','next'),'~/projects/next'),('more',T('تجارب أخرى','more'),'~/projects/more'),('learning',T('الشهادات','certificates'),'~/learning.md'),('volunteer',T('التطوع','volunteering'),'~/volunteering.log'),('hackathons',T('الهاكاثونات','hackathons'),'~/hackathons.log'),('contact',T('تواصل','contact'),'~/contact')]
+STOPS=[('overview',T('البورد','board'),'~/'),('hero',T('البداية','start'),'~/whoami'),('quote',T('الرؤية الملهمة','inspiration'),'~/quote.txt'),('about',T('عنّي','about'),'~/about.md'),('vision',T('رؤية 2030','vision 2030'),'~/vision-2030.md'),('projects',T('المشاريع','projects'),'~/projects'),('hajar','هَجَر','~/projects/hajar'),('mueen','مُعين','~/projects/mueen'),('wadeh','واضح','~/projects/wadeh'),('rawiyyah','رَويَّة','~/projects/rawiyyah'),('dhad','ضاد','~/projects/dhad'),('khalaf','خَلَف','~/projects/khalaf'),('dominos','دومينوز','~/projects/dominos'),('next',T('القادم','next'),'~/projects/next'),('more',T('تجارب أخرى','more'),'~/projects/more'),('learning',T('الشهادات','certificates'),'~/learning.md'),('volunteer',T('التطوع','volunteering'),'~/volunteering.log'),('hackathons',T('الهاكاثونات','hackathons'),'~/hackathons.log'),('contact',T('تواصل','contact'),'~/contact')]
 stops_js='['+','.join(f"'{a}'" for a,_,_ in STOPS)+']'
 paths_js='{'+','.join(f"'{a}':'{c}'" for a,_,c in STOPS)+'}'
 
@@ -497,7 +502,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .dock,html.flow .hint,html.flow .idx,html.flow .note-lbl,html.flow .links,html.flow .fr-zoom{display:none!important}
  html.flow .top{background:var(--bg);backdrop-filter:none}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3}html.flow .f-vision{order:4}
- html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #next{order:9}
+ html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{order:9}
  html.flow .f-more{order:10}html.flow .f-learning{order:11}html.flow .f-volunteer{order:12}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
  html.flow .sec-h{display:flex;align-items:center;gap:10px;margin:22px 2px 0;scroll-margin-top:72px}
  html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:7px;padding:3px 8px}
@@ -515,10 +520,8 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .note-lbl,html.flow .links,html.flow .fr-zoom,html.flow .hint{display:none!important}
  html.flow .fr{position:relative;left:auto!important;top:auto!important;width:auto!important;min-height:0!important;grid-column:1/-1;scroll-margin-top:84px;cursor:auto}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3;grid-column:span 3}html.flow .f-vision{order:4;grid-column:span 3}
- html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #next{order:9}
- html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf{grid-column:span 3;align-self:stretch}
- html.flow .f-next .pj{grid-template-columns:1fr 1fr;grid-template-rows:auto}
- html.flow .f-next .pj-media{min-height:260px;border-bottom:0;border-inline-end:1px solid var(--line)}
+ html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #dominos{order:9}html.flow #next{order:9}
+ html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{grid-column:span 3;align-self:stretch}
  html.flow .f-more{order:10}html.flow .f-learning{order:11;grid-column:span 3}html.flow .f-volunteer{order:12;grid-column:span 3}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
  html.flow .f-learning,html.flow .f-volunteer,html.flow .f-about,html.flow .f-vision{align-self:stretch}
  html.flow .vol{grid-template-columns:1fr}
@@ -540,7 +543,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow.reveal .fr.seen,html.flow.reveal .sec-h.seen{opacity:1;transform:none}
  html.flow.reveal .sec-h{transition:opacity .6s ease,transform .6s ease}
 }
-@media (min-width:761px) and (max-width:1020px){html.flow .f-about,html.flow .f-vision,html.flow .f-learning,html.flow .f-volunteer,html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf{grid-column:1/-1}html.flow .f-next .pj{grid-template-columns:1fr}}
+@media (min-width:761px) and (max-width:1020px){html.flow .f-about,html.flow .f-vision,html.flow .f-learning,html.flow .f-volunteer,html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{grid-column:1/-1}html.flow .f-next .pj{grid-template-columns:1fr}}
 /* a11y */
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
@@ -699,9 +702,9 @@ mark{background:none;color:inherit;text-decoration:underline wavy #ee5a52;text-d
 @media (max-width:760px){.f-about .motto{font-size:16px;padding:14px 16px}.f-about .chips>span{font-size:12px;padding:3px 9px}}
 /* projects */
 html .f-proj .pj-media{background:var(--tint,var(--yel));border-bottom:3px solid var(--ink)}
-#hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#next{--tint:var(--panel)}
-html.flow .f-next .pj-media{border-bottom:0;border-inline-end:3px solid var(--ink)}
-@media (max-width:1020px){html.flow .f-next .pj-media{border-inline-end:0;border-bottom:3px solid var(--ink)}}
+#hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#dominos{--tint:var(--blue)}
+#dominos .logo-card{width:auto!important;height:auto!important;max-width:92%;overflow:visible}
+#dominos .pj-media img{width:min(380px,100%)!important;max-width:88%!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:10px}#next{--tint:var(--panel)}
 html.light .logo-card img[alt=HAJAR]{border-radius:16px;object-fit:cover}
 .status{background:var(--panel);color:var(--text);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--shc)}
 .status i{background:#3fbf7f;box-shadow:none;border:1.5px solid var(--ink)}.status.dev i{background:#ffb547;box-shadow:none}
@@ -736,13 +739,13 @@ html.flow .sec-h i{height:0;background:none!important;border-top:3px dashed var(
 html.light .f-quote,html.light .f-vision,html.light .f-learning,html.light .f-volunteer,html.light .f-hackathons,html.light .f-contact,html.light .minis .mini{background:var(--panel)}
 html.light .f-proj .pj-media{background:var(--panel) radial-gradient(rgba(29,29,27,.18) 1.4px,transparent 1.4px) 0 0/18px 18px}
 html.light .f-proj .pj-media::after{content:"";position:absolute;inset-inline-end:18px;bottom:16px;width:34px;height:34px;border:2.5px solid var(--ink);background:var(--tint);border-radius:8px;transform:rotate(-8deg)}
-#hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#next{--tint:#fbf1e6}
+#hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#dominos{--tint:#74c7e3}#next{--tint:#fbf1e6}
 html.light mark{text-decoration:none;color:#d63c33}
 html.light .f-quote cite{color:#b03a2e}
 /* project cards: pastel top, tag, stats row, tilt, rings */
-html.light #hajar{--tint:#dcefd2}html.light #mueen{--tint:#dfe5fb}html.light #wadeh{--tint:#d4ecea}html.light #rawiyyah{--tint:#f8dcda}html.light #dhad{--tint:#fff1b3}html.light #khalaf{--tint:#e4f2d6}html.light #next{--tint:var(--panel)}
-html:not(.light) #hajar{--tint:var(--green)}html:not(.light) #mueen{--tint:var(--blue)}html:not(.light) #wadeh{--tint:var(--teal)}html:not(.light) #rawiyyah{--tint:var(--orange)}html:not(.light) #dhad{--tint:var(--pink)}html:not(.light) #khalaf{--tint:var(--yel)}html:not(.light) #next{--tint:var(--panel)}
-#hajar{--pt:#5fbf4a}#mueen{--pt:#8fa4f2}#wadeh{--pt:#74c7e3}#rawiyyah{--pt:#f08a84}#dhad{--pt:#ffe11f}#khalaf{--pt:#7fcf5f}
+html.light #hajar{--tint:#dcefd2}html.light #mueen{--tint:#dfe5fb}html.light #wadeh{--tint:#d4ecea}html.light #rawiyyah{--tint:#f8dcda}html.light #dhad{--tint:#fff1b3}html.light #khalaf{--tint:#e4f2d6}html.light #dominos{--tint:#dde9f7}html.light #next{--tint:var(--panel)}
+html:not(.light) #hajar{--tint:var(--green)}html:not(.light) #mueen{--tint:var(--blue)}html:not(.light) #wadeh{--tint:var(--teal)}html:not(.light) #rawiyyah{--tint:var(--orange)}html:not(.light) #dhad{--tint:var(--pink)}html:not(.light) #khalaf{--tint:var(--yel)}html:not(.light) #dominos{--tint:var(--blue)}html:not(.light) #next{--tint:var(--panel)}
+#hajar{--pt:#5fbf4a}#mueen{--pt:#8fa4f2}#wadeh{--pt:#74c7e3}#rawiyyah{--pt:#f08a84}#dhad{--pt:#ffe11f}#khalaf{--pt:#7fcf5f}#dominos{--pt:#74c7e3}
 html.light .f-proj .pj-media{background:var(--tint)}
 html.light .f-proj .pj-media::after{content:none}
 .f-proj .pj-media{border-radius:23px 23px 0 0}
@@ -756,7 +759,7 @@ html .f-proj .facts{gap:0;margin:8px -34px 0;padding:14px 0;border-top:2.5px sol
 .f-proj .mono-b{text-align:center!important;white-space:normal}
 @media (max-width:760px){html .f-proj .facts{margin:6px -18px 0}.f-proj .fact b{font-size:13px}}
 @media (max-width:360px){.f-proj .fact{flex-direction:row-reverse;justify-content:space-between;text-align:start;padding:4px 18px}.f-proj .fact+.fact{border-inline-start:0;border-top:2px dashed var(--ink)}}
-@media (min-width:1021px){html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #next{--ring:block}}
+@media (min-width:1021px){html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{--ring:block}}
 @media (max-width:1020px){html.flow .f-proj:not(#hajar){--ring:block}}
 html.flow .f-proj::before,html.flow .f-proj::after{content:"";display:var(--ring,none);position:absolute;top:-36px;inset-inline-start:52px;width:12px;height:48px;z-index:3;background:radial-gradient(circle at 50% 6px,var(--ink) 5px,transparent 5.5px),radial-gradient(circle at 50% calc(100% - 6px),var(--ink) 5px,transparent 5.5px),linear-gradient(var(--ink),var(--ink)) 50% 50%/2.5px calc(100% - 12px) no-repeat}
 html.flow .f-proj::after{inset-inline-start:auto;inset-inline-end:52px}
@@ -890,7 +893,7 @@ html=f'''<!DOCTYPE html>
   <div class="tr"><button class="chipbtn back-btn" id="back-home" aria-label="Back to welcome / العودة للترحيب"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{T('الترحيب','Welcome')}</span></button><a class="chipbtn board-only" href="./">{T('عرض عادي','normal view')}</a><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة">{T('EN','عربي')}</button></div>
 </header>
 
-<div id="vp"><div id="board">{lines}{notes}{secs}{quote}{hero}{hajar}{mueen}{wadeh}{raw}{dhad}{khalaf}{nextp}{minis}{about}{vision}{learning}{volunteer}{hacks}{contact}
+<div id="vp"><div id="board">{lines}{notes}{secs}{quote}{hero}{hajar}{mueen}{wadeh}{raw}{dhad}{khalaf}{dominos}{nextp}{minis}{about}{vision}{learning}{volunteer}{hacks}{contact}
 </div></div>
 
 <div class="hint" id="hint"><span class="hd">{T('اسحب للتنقل · عجلة الماوس للتكبير · اضغط على أي نافذة','drag to pan · scroll to zoom · click any window')}</span><span class="hm">{T('اسحب يمينًا ويسارًا للتنقل','swipe to navigate →')}</span></div>
