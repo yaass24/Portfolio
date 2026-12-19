@@ -131,7 +131,8 @@ mark{background:none;color:var(--acc)}
 .vsub{color:var(--soft);font-size:19px;margin:-4px 0 20px}
 @media (max-width:760px){.vsub{font-size:15px;margin-bottom:14px}}
 /* minis */
-.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mini h4{display:flex;align-items:center;justify-content:space-between;gap:8px}.mini-lk{font-size:13px;font-weight:700;border:2px solid var(--ink,currentColor);border-radius:999px;padding:3px 10px;white-space:nowrap}.mini-lk:hover{background:var(--acc);color:#1d1d1b}
 .mini{background:var(--tile);border:1px solid var(--hover);border-radius:16px;padding:20px}
 .mini h4{font-size:20px}.mini p{color:var(--muted);font-size:15px;margin:6px 0 12px;line-height:1.6}
 .mini>span{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--kw)}
@@ -290,7 +291,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .dock,html.flow .hint,html.flow .idx,html.flow .note-lbl,html.flow .links,html.flow .fr-zoom{display:none!important}
  html.flow .top{background:var(--bg);backdrop-filter:none}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3}html.flow .f-vision{order:4}
- html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{order:9}
+ html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #next{order:9}
  html.flow .f-more{order:10}html.flow .f-learning{order:11}html.flow .f-volunteer{order:12}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
  html.flow .sec-h{display:flex;align-items:center;gap:10px;margin:22px 2px 0;scroll-margin-top:72px}
  html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:7px;padding:3px 8px}
@@ -308,8 +309,10 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .note-lbl,html.flow .links,html.flow .fr-zoom,html.flow .hint{display:none!important}
  html.flow .fr{position:relative;left:auto!important;top:auto!important;width:auto!important;min-height:0!important;grid-column:1/-1;scroll-margin-top:84px;cursor:auto}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3;grid-column:span 3}html.flow .f-vision{order:4;grid-column:span 3}
- html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #dominos{order:9}html.flow #next{order:9}
- html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{grid-column:span 3;align-self:stretch}
+ html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #next{order:9}
+ html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf{grid-column:span 3;align-self:stretch}
+ html.flow .f-next .pj{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ html.flow .f-next .pj-media{min-height:260px;border-bottom:0;border-inline-end:1px solid var(--line)}
  html.flow .f-more{order:10}html.flow .f-learning{order:11;grid-column:span 3}html.flow .f-volunteer{order:12;grid-column:span 3}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
  html.flow .f-learning,html.flow .f-volunteer,html.flow .f-about,html.flow .f-vision{align-self:stretch}
  html.flow .vol{grid-template-columns:1fr}
@@ -331,7 +334,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow.reveal .fr.seen,html.flow.reveal .sec-h.seen{opacity:1;transform:none}
  html.flow.reveal .sec-h{transition:opacity .6s ease,transform .6s ease}
 }
-@media (min-width:761px) and (max-width:1020px){html.flow .f-about,html.flow .f-vision,html.flow .f-learning,html.flow .f-volunteer,html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{grid-column:1/-1}html.flow .f-next .pj{grid-template-columns:1fr}}
+@media (min-width:761px) and (max-width:1020px){html.flow .f-about,html.flow .f-vision,html.flow .f-learning,html.flow .f-volunteer,html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf{grid-column:1/-1}html.flow .f-next .pj{grid-template-columns:1fr}}
 /* a11y */
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
@@ -490,9 +493,9 @@ mark{background:none;color:inherit;text-decoration:underline wavy #ee5a52;text-d
 @media (max-width:760px){.f-about .motto{font-size:16px;padding:14px 16px}.f-about .chips>span{font-size:12px;padding:3px 9px}}
 /* projects */
 html .f-proj .pj-media{background:var(--tint,var(--yel));border-bottom:3px solid var(--ink)}
-#hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#dominos{--tint:var(--blue)}
-#dominos .logo-card{width:auto!important;height:auto!important;max-width:92%;overflow:visible}
-#dominos .pj-media img{width:min(380px,100%)!important;max-width:88%!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:10px}#next{--tint:var(--panel)}
+#hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#next{--tint:var(--panel)}
+html.flow .f-next .pj-media{border-bottom:0;border-inline-end:3px solid var(--ink)}
+@media (max-width:1020px){html.flow .f-next .pj-media{border-inline-end:0;border-bottom:3px solid var(--ink)}}
 html.light .logo-card img[alt=HAJAR]{border-radius:16px;object-fit:cover}
 .status{background:var(--panel);color:var(--text);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--shc)}
 .status i{background:#3fbf7f;box-shadow:none;border:1.5px solid var(--ink)}.status.dev i{background:#ffb547;box-shadow:none}
@@ -527,13 +530,13 @@ html.flow .sec-h i{height:0;background:none!important;border-top:3px dashed var(
 html.light .f-quote,html.light .f-vision,html.light .f-learning,html.light .f-volunteer,html.light .f-hackathons,html.light .f-contact,html.light .minis .mini{background:var(--panel)}
 html.light .f-proj .pj-media{background:var(--panel) radial-gradient(rgba(29,29,27,.18) 1.4px,transparent 1.4px) 0 0/18px 18px}
 html.light .f-proj .pj-media::after{content:"";position:absolute;inset-inline-end:18px;bottom:16px;width:34px;height:34px;border:2.5px solid var(--ink);background:var(--tint);border-radius:8px;transform:rotate(-8deg)}
-#hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#dominos{--tint:#74c7e3}#next{--tint:#fbf1e6}
+#hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#next{--tint:#fbf1e6}
 html.light mark{text-decoration:none;color:#d63c33}
 html.light .f-quote cite{color:#b03a2e}
 /* project cards: pastel top, tag, stats row, tilt, rings */
-html.light #hajar{--tint:#dcefd2}html.light #mueen{--tint:#dfe5fb}html.light #wadeh{--tint:#d4ecea}html.light #rawiyyah{--tint:#f8dcda}html.light #dhad{--tint:#fff1b3}html.light #khalaf{--tint:#e4f2d6}html.light #dominos{--tint:#dde9f7}html.light #next{--tint:var(--panel)}
-html:not(.light) #hajar{--tint:var(--green)}html:not(.light) #mueen{--tint:var(--blue)}html:not(.light) #wadeh{--tint:var(--teal)}html:not(.light) #rawiyyah{--tint:var(--orange)}html:not(.light) #dhad{--tint:var(--pink)}html:not(.light) #khalaf{--tint:var(--yel)}html:not(.light) #dominos{--tint:var(--blue)}html:not(.light) #next{--tint:var(--panel)}
-#hajar{--pt:#5fbf4a}#mueen{--pt:#8fa4f2}#wadeh{--pt:#74c7e3}#rawiyyah{--pt:#f08a84}#dhad{--pt:#ffe11f}#khalaf{--pt:#7fcf5f}#dominos{--pt:#74c7e3}
+html.light #hajar{--tint:#dcefd2}html.light #mueen{--tint:#dfe5fb}html.light #wadeh{--tint:#d4ecea}html.light #rawiyyah{--tint:#f8dcda}html.light #dhad{--tint:#fff1b3}html.light #khalaf{--tint:#e4f2d6}html.light #next{--tint:var(--panel)}
+html:not(.light) #hajar{--tint:var(--green)}html:not(.light) #mueen{--tint:var(--blue)}html:not(.light) #wadeh{--tint:var(--teal)}html:not(.light) #rawiyyah{--tint:var(--orange)}html:not(.light) #dhad{--tint:var(--pink)}html:not(.light) #khalaf{--tint:var(--yel)}html:not(.light) #next{--tint:var(--panel)}
+#hajar{--pt:#5fbf4a}#mueen{--pt:#8fa4f2}#wadeh{--pt:#74c7e3}#rawiyyah{--pt:#f08a84}#dhad{--pt:#ffe11f}#khalaf{--pt:#7fcf5f}
 html.light .f-proj .pj-media{background:var(--tint)}
 html.light .f-proj .pj-media::after{content:none}
 .f-proj .pj-media{border-radius:23px 23px 0 0}
@@ -547,7 +550,7 @@ html .f-proj .facts{gap:0;margin:8px -34px 0;padding:14px 0;border-top:2.5px sol
 .f-proj .mono-b{text-align:center!important;white-space:normal}
 @media (max-width:760px){html .f-proj .facts{margin:6px -18px 0}.f-proj .fact b{font-size:13px}}
 @media (max-width:360px){.f-proj .fact{flex-direction:row-reverse;justify-content:space-between;text-align:start;padding:4px 18px}.f-proj .fact+.fact{border-inline-start:0;border-top:2px dashed var(--ink)}}
-@media (min-width:1021px){html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #dominos,html.flow #next{--ring:block}}
+@media (min-width:1021px){html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #next{--ring:block}}
 @media (max-width:1020px){html.flow .f-proj:not(#hajar){--ring:block}}
 html.flow .f-proj::before,html.flow .f-proj::after{content:"";display:var(--ring,none);position:absolute;top:-36px;inset-inline-start:52px;width:12px;height:48px;z-index:3;background:radial-gradient(circle at 50% 6px,var(--ink) 5px,transparent 5.5px),radial-gradient(circle at 50% calc(100% - 6px),var(--ink) 5px,transparent 5.5px),linear-gradient(var(--ink),var(--ink)) 50% 50%/2.5px calc(100% - 12px) no-repeat}
 html.flow .f-proj::after{inset-inline-start:auto;inset-inline-end:52px}
@@ -785,20 +788,6 @@ html:not(.light) .iz-go{box-shadow:5px 5px 0 var(--ink)}
         </div>
       </div></div>
   </section>
-  <section class="fr f-proj" id="dominos" data-x="290" data-y="3320" data-w="620" data-h="780" style="left:290px;top:3320px;width:620px;min-height:780px">
-    <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/dominos</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
-    <div class="fr-body">
-      <div class="pj">
-        <div class="pj-media"><span class="ptag"><span class="ar">إعادة تصميم UX/UI</span><span class="en">UX/UI Redesign</span></span><div class="logo-card "><img loading="lazy" decoding="async" src="assets/dominos-redesign.jpg" alt="DOMINO’S"></div><span class="status live"><i></i><span class="ar">دراسة حالة</span><span class="en">Case study</span></span></div>
-        <div class="pj-info">
-          <h3><span class="ar">دومينوز بيتزا <bdi>· DOMINO’S</bdi></span><span class="en">DOMINO’S <bdi class="bd-ar"><span class="dt">·</span> دومينوز بيتزا</bdi></span></h3>
-          <p class="hook"><span class="ar">إعادة تصميم رحلة الطلب في تطبيق Domino’s Pizza</span><span class="en">Redesigning the Domino’s Pizza ordering journey</span></p>
-          <p class="line"><span class="ar">إعادة تصميم واجهات تطبيق Domino’s Pizza بالتركيز على مبادئ HCI وتحسين تجربة المستخدم وتبسيط رحلة الطلب، مع الحفاظ على الهوية البصرية للعلامة التجارية. مشروع تصميم شخصي غير رسمي، ولا يتبع لأي جهة.</span><span class="en">A redesign of the Domino’s Pizza app focused on HCI principles, better UX and a simpler ordering journey, while preserving the brand identity. Unofficial personal project, not affiliated with any organization.</span></p>
-          <div class="facts"><div class="fact"><span><span class="ar">النوع</span><span class="en">Type</span></span><b><span class="ar">إعادة تصميم UX/UI</span><span class="en">UX/UI Redesign</span></b></div><div class="fact"><span><span class="ar">الأدوات</span><span class="en">Tools</span></span><b class="mono-b">Figma · HCI</b></div><div class="fact"><span><span class="ar">الحالة</span><span class="en">Status</span></span><b><span class="ar">دراسة حالة</span><span class="en">Case study</span></b></div></div>
-          <div class="row"><a href="https://www.figma.com/design/Eu11AtmI4iOw1coeZ8orG0/google-maps?node-id=95-702" target="_blank" rel="noopener" class="btn sm"><span class="ar">Figma</span><span class="en">Figma</span> ↗&#xFE0E;</a></div>
-        </div>
-      </div></div>
-  </section>
   <section class="fr f-proj f-next" id="next" data-x="2590" data-y="2440" data-w="620" data-h="780" style="left:2590px;top:2440px;width:620px;min-height:780px">
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/next</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
@@ -817,7 +806,7 @@ html:not(.light) .iz-go{box-shadow:5px 5px 0 var(--ink)}
     <div class="fr-bar"><i></i><i></i><i></i><span>~/projects/more</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
       <div class="lbl"><span class="ar">تجارب أخرى</span><span class="en">More experiments</span></div>
-      <div class="minis"><div class="mini "><h4>Greno ♻️</h4><p><span class="ar">صوّر النفاية، واعرف أين ترميها</span><span class="en">Snap the waste, learn where it goes</span></p><span>Python · YOLOv8 · Flask</span></div><div class="mini "><h4>EduTrack</h4><p><span class="ar">مهامك الدراسية في مكان واحد</span><span class="en">All your coursework in one place</span></p><span>Microsoft Project</span></div><div class="mini "><h4><bdi>FitPass+</bdi></h4><p><span class="ar">حصص رياضية ووجبات صحية بلمسة</span><span class="en">Classes and healthy meals in one tap</span></p><span>Figma</span></div></div><div class="dash-card">
+      <div class="minis"><div class="mini "><h4>Greno ♻️</h4><p><span class="ar">صوّر النفاية، واعرف أين ترميها</span><span class="en">Snap the waste, learn where it goes</span></p><span>Python · YOLOv8 · Flask</span></div><div class="mini "><h4>EduTrack</h4><p><span class="ar">مهامك الدراسية في مكان واحد</span><span class="en">All your coursework in one place</span></p><span>Microsoft Project</span></div><div class="mini "><h4><bdi>FitPass+</bdi></h4><p><span class="ar">حصص رياضية ووجبات صحية بلمسة</span><span class="en">Classes and healthy meals in one tap</span></p><span>Figma</span></div><div class="mini "><h4><bdi>Domino’s</bdi> <a class="mini-lk" href="https://www.figma.com/design/Eu11AtmI4iOw1coeZ8orG0/google-maps?node-id=95-702" target="_blank" rel="noopener">Figma ↗&#xFE0E;</a></h4><p><span class="ar">إعادة تصميم رحلة الطلب في التطبيق · مشروع شخصي غير رسمي</span><span class="en">Ordering-journey redesign · unofficial personal project</span></p><span>Figma · HCI</span></div></div><div class="dash-card">
         <div class="dash-head"><h4><span class="ar">لوحات تحليل البيانات</span><span class="en">Data dashboards</span></h4><span>Power BI · SQL Server</span></div>
         <p><span class="ar">تحويل البيانات إلى لوحات تفاعلية تدعم اتخاذ القرار.</span><span class="en">Turning data into interactive dashboards that support decisions.</span></p>
         <div class="dash-grid">
@@ -901,7 +890,7 @@ html:not(.light) .iz-go{box-shadow:5px 5px 0 var(--ink)}
 <script>
 (function(){
 const root=document.documentElement, vp=document.getElementById('vp'), board=document.getElementById('board');
-const STOPS=['overview','hero','quote','about','vision','projects','hajar','mueen','wadeh','rawiyyah','dhad','khalaf','dominos','next','more','learning','volunteer','hackathons','contact'], PATHS={'overview':'~/','hero':'~/whoami','quote':'~/quote.txt','about':'~/about.md','vision':'~/vision-2030.md','projects':'~/projects','hajar':'~/projects/hajar','mueen':'~/projects/mueen','wadeh':'~/projects/wadeh','rawiyyah':'~/projects/rawiyyah','dhad':'~/projects/dhad','khalaf':'~/projects/khalaf','dominos':'~/projects/dominos','next':'~/projects/next','more':'~/projects/more','learning':'~/learning.md','volunteer':'~/volunteering.log','hackathons':'~/hackathons.log','contact':'~/contact'};
+const STOPS=['overview','hero','quote','about','vision','projects','hajar','mueen','wadeh','rawiyyah','dhad','khalaf','next','more','learning','volunteer','hackathons','contact'], PATHS={'overview':'~/','hero':'~/whoami','quote':'~/quote.txt','about':'~/about.md','vision':'~/vision-2030.md','projects':'~/projects','hajar':'~/projects/hajar','mueen':'~/projects/mueen','wadeh':'~/projects/wadeh','rawiyyah':'~/projects/rawiyyah','dhad':'~/projects/dhad','khalaf':'~/projects/khalaf','next':'~/projects/next','more':'~/projects/more','learning':'~/learning.md','volunteer':'~/volunteering.log','hackathons':'~/hackathons.log','contact':'~/contact'};
 const NAMES={ar:{overview:'البورد كامل',hero:'البداية',quote:'جملة ملهمة',projects:'المشاريع',hajar:'هَجَر',mueen:'مُعين',wadeh:'واضح',next:'مشاريع قادمة',rawiyyah:'رَويَّة',more:'تجارب أخرى',learning:'التعلّم والشهادات',volunteer:'التطوع والأنشطة',hackathons:'الهاكاثونات',about:'عنّي',vision:'رؤية 2030',contact:'تواصل'},
  en:{overview:'whole board',hero:'start',quote:'inspiration',projects:'projects',hajar:'HAJAR',mueen:"MU'EEN",wadeh:'WADEH',next:'upcoming projects',rawiyyah:'RAWIYYAH',more:'more',learning:'certificates',volunteer:'volunteering',hackathons:'hackathons',about:'about',vision:'vision 2030',contact:'contact'}};
 const mobile=()=>BOARD&&matchMedia('(max-width:760px)').matches;
