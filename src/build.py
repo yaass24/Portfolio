@@ -205,7 +205,7 @@ HK=[(T('هاكاثون فرق','Farq Hackathon'),T('جامعة اليمامة','
     ('AgentX Hackathon',T('الرياض','Riyadh'),''),
     (T('بطولة الاستشارات','Consulting Championship'),T('أرامكو','Aramco'),''),
     (T('هاكاثون الابتكار للتحول الرقمي الصحي العسكري','Military Health Digital Transformation Hackathon'),T('كلية الأمير سلطان العسكرية للعلوم الصحية','Prince Sultan Military College of Health Sciences'),'now'),
-    (T('هاكاثون نمكّن للذكاء الاصطناعي 2026','Nmkkn AI Hackathon 2026'),T('نمكّن','Nmkkn'),'now')]
+    (T('هاكاثون نمكّن للذكاء الاصطناعي 2026','Nmkkn AI Hackathon 2026'),T('نمكّن','Nmkkn'),'')]
 hacks=frame('hackathons','~/hackathons.log',1250,3520,1000,460,f'''
       <div class="lbl">{T('الهاكاثونات والمسابقات','Hackathons &amp; Competitions')}</div>
       <div class="hk-head"><span class="hk-n"><i>6</i></span><span class="hk-u">{T('مشاركات','participations')}</span></div>
