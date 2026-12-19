@@ -131,6 +131,13 @@ mark{background:none;color:var(--acc)}
 .vsub{color:var(--soft);font-size:19px;margin:-4px 0 20px}
 @media (max-width:760px){.vsub{font-size:15px;margin-bottom:14px}}
 /* minis */
+.pod{display:flex;gap:28px;align-items:center}
+.pod-cover{width:200px;height:200px;flex:none;border-radius:14px;border:2.5px solid var(--ink,#1d1d1b);box-shadow:4px 4px 0 var(--shc,#1d1d1b);object-fit:cover}
+.pod-tx h3{font-size:32px;line-height:1.2;margin:2px 0 8px}
+.pod-l{font-size:17px;line-height:1.7;color:var(--muted)}
+.pod-q{margin-top:10px;font-size:15.5px;font-weight:600;color:#d4432b}html:not(.light) .pod-q{color:#f08a76}
+.pod-new{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;border:2px solid var(--ink,#1d1d1b);border-radius:999px;padding:4px 12px;background:var(--yel,#ffe11f);color:#1d1d1b}
+@media (max-width:760px){.pod{flex-direction:column;align-items:flex-start;gap:16px}.pod-cover{width:140px;height:140px}.pod-tx h3{font-size:24px}.pod-l{font-size:15px}}
 .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .mini h4{display:flex;align-items:center;justify-content:space-between;gap:8px}.mini-lk{font-size:13px;font-weight:700;border:2px solid var(--ink,currentColor);border-radius:999px;padding:3px 10px;white-space:nowrap}.mini-lk:hover{background:var(--acc);color:#1d1d1b}
 .mini{background:var(--tile);border:1px solid var(--hover);border-radius:16px;padding:20px}
@@ -292,7 +299,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .top{background:var(--bg);backdrop-filter:none}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3}html.flow .f-vision{order:4}
  html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #joud,html.flow #next{order:9}
- html.flow .f-more{order:10}html.flow .f-learning{order:11}html.flow .f-volunteer{order:12}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
+ html.flow .f-more{order:10}html.flow .f-learning{order:11}html.flow .f-volunteer{order:12}html.flow .f-hackathons{order:13}html.flow .f-podcast{order:13}html.flow .f-contact{order:14}
  html.flow .sec-h{display:flex;align-items:center;gap:10px;margin:22px 2px 0;scroll-margin-top:72px}
  html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:7px;padding:3px 8px}
  
@@ -311,7 +318,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3;grid-column:span 3}html.flow .f-vision{order:4;grid-column:span 3}
  html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #joud{order:9}html.flow #next{order:9}
  html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #joud,html.flow #next{grid-column:span 3;align-self:stretch}
- html.flow .f-more{order:10}html.flow .f-learning{order:11;grid-column:span 3}html.flow .f-volunteer{order:12;grid-column:span 3}html.flow .f-hackathons{order:13}html.flow .f-contact{order:14}
+ html.flow .f-more{order:10}html.flow .f-learning{order:11;grid-column:span 3}html.flow .f-volunteer{order:12;grid-column:span 3}html.flow .f-hackathons{order:13}html.flow .f-podcast{order:13;grid-column:1/-1}html.flow .f-contact{order:14}
  html.flow .f-learning,html.flow .f-volunteer,html.flow .f-about,html.flow .f-vision{align-self:stretch}
  html.flow .vol{grid-template-columns:1fr}
  html.flow .f-hero .fr-body{padding:48px 56px}
@@ -450,7 +457,7 @@ html.flow .fr-bar{display:none}
 .lbl{display:inline-block;background:var(--acc);color:#1d1d1b;border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px}
 .lbl::before{content:none}
 .f-quote{background:var(--pink)}.f-quote cite{color:var(--kw)}
-.f-vision{background:var(--green)}.f-learning{background:var(--teal)}.f-volunteer{background:var(--orange)}.f-hackathons{background:var(--blue)}.f-contact{background:var(--yel)}
+.f-vision{background:var(--green)}.f-learning{background:var(--teal)}.f-volunteer{background:var(--orange)}.f-hackathons{background:var(--blue)}.f-podcast{background:var(--pink)}.f-contact{background:var(--yel)}
 .note-lbl{color:var(--muted)}.note-lbl.big{color:var(--text)}
 /* hero */
 .hero-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
@@ -523,7 +530,7 @@ html.flow .sec-h i{height:0;background:none!important;border-top:3px dashed var(
 #idx-list button.on,#idx-list button.on .ix-p,#idx-list button.on .ix-t{background:var(--acc);color:#1d1d1b}
 .lb button{border:2px solid var(--ink);border-radius:999px}
 :focus-visible{outline:3px solid var(--fn);outline-offset:3px}
-html.light .f-quote,html.light .f-vision,html.light .f-learning,html.light .f-volunteer,html.light .f-hackathons,html.light .f-contact,html.light .minis .mini{background:var(--panel)}
+html.light .f-quote,html.light .f-vision,html.light .f-learning,html.light .f-volunteer,html.light .f-hackathons,html.light .f-podcast,html.light .f-contact,html.light .minis .mini{background:var(--panel)}
 html.light .f-proj .pj-media{background:var(--panel) radial-gradient(rgba(29,29,27,.18) 1.4px,transparent 1.4px) 0 0/18px 18px}
 html.light .f-proj .pj-media::after{content:"";position:absolute;inset-inline-end:18px;bottom:16px;width:34px;height:34px;border:2.5px solid var(--ink);background:var(--tint);border-radius:8px;transform:rotate(-8deg)}
 #hajar{--tint:#5fbf4a}#mueen{--tint:#5a7bea}#wadeh{--tint:#74c7e3}#rawiyyah{--tint:#ee5a52}#dhad{--tint:#ffe11f}#khalaf{--tint:#7fcf5f}#joud{--tint:#d8c6a3}#next{--tint:#fbf1e6}
@@ -871,6 +878,20 @@ html:not(.light) .iz-go{box-shadow:5px 5px 0 var(--ink)}
       <div class="hk-head"><span class="hk-n"><i>6</i></span><span class="hk-u"><span class="ar">مشاركات</span><span class="en">participations</span></span></div>
       <ul class="hk-list"><li><div class="vt"><b><span class="ar">هاكاثون فرق</span><span class="en">Farq Hackathon</span></b><small><span class="ar">جامعة اليمامة</span><span class="en">Al Yamamah University</span></small></div></li><li><div class="vt"><b><span class="ar">هاكاثون الطفولة</span><span class="en">Childhood Hackathon</span></b><small><span class="ar">جمعية إنماء لرعاية الطفولة</span><span class="en">Enmaa Association</span></small></div></li><li><div class="vt"><b>AgentX Hackathon</b><small><span class="ar">الرياض</span><span class="en">Riyadh</span></small></div></li><li><div class="vt"><b><span class="ar">بطولة الاستشارات</span><span class="en">Consulting Championship</span></b><small><span class="ar">أرامكو</span><span class="en">Aramco</span></small></div></li><li><div class="vt"><b><span class="ar">هاكاثون الابتكار للتحول الرقمي الصحي العسكري</span><span class="en">Military Health Digital Transformation Hackathon</span></b><small><span class="ar">كلية الأمير سلطان العسكرية للعلوم الصحية</span><span class="en">Prince Sultan Military College of Health Sciences</span></small></div><span class=hk-now><i></i><span class="ar">جارٍ</span><span class="en">ongoing</span></span></li><li><div class="vt"><b><span class="ar">هاكاثون نمكّن للذكاء الاصطناعي 2026</span><span class="en">Nmkkn AI Hackathon 2026</span></b><small><span class="ar">نمكّن</span><span class="en">Nmkkn</span></small></div></li></ul></div>
   </section>
+  <section class="fr f-podcast" id="podcast" data-x="2400" data-y="3520" data-w="1000" data-h="460" style="left:2400px;top:3520px;width:1000px;min-height:460px">
+    <div class="fr-bar"><i></i><i></i><i></i><span>~/podcast</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
+    <div class="fr-body">
+      <div class="pod">
+        <img class="pod-cover" loading="lazy" decoding="async" src="assets/podcast-satr-jadeed.jpg" alt="سطر جديد · Satr Jadeed podcast cover">
+        <div class="pod-tx">
+          <div class="lbl"><span class="ar">بودكاست</span><span class="en">Podcast</span></div>
+          <h3><span class="ar">سطر جديد</span><span class="en">Satr Jadeed · New Line</span></h3>
+          <p class="pod-l"><span class="ar">مساحة لمشاركة الأفكار والتجارب التعليمية والتقنية من زوايا مختلفة.</span><span class="en">A space for sharing educational and tech ideas and experiences from different angles.</span></p>
+          <p class="pod-q"><span class="ar">«لأن بعض الأفكار ما تحتاج نهاية، قد ما تحتاج سطر جديد»</span><span class="en">“Some ideas don’t need an ending, just a new line.”</span></p>
+          <span class="pod-new"><span class="ar">إطلاق جديد</span><span class="en">Just launched</span></span>
+        </div>
+      </div></div>
+  </section>
   <section class="fr f-contact" id="contact" data-x="1250" data-y="4060" data-w="1000" data-h="300" style="left:1250px;top:4060px;width:1000px;min-height:300px">
     <div class="fr-bar"><i></i><i></i><i></i><span>~/contact</span><button class="fr-zoom" aria-label="zoom">⤢</button></div>
     <div class="fr-body">
@@ -900,7 +921,7 @@ html:not(.light) .iz-go{box-shadow:5px 5px 0 var(--ink)}
 <script>
 (function(){
 const root=document.documentElement, vp=document.getElementById('vp'), board=document.getElementById('board');
-const STOPS=['overview','hero','quote','about','vision','projects','hajar','mueen','wadeh','rawiyyah','dhad','khalaf','joud','next','more','learning','volunteer','hackathons','contact'], PATHS={'overview':'~/','hero':'~/whoami','quote':'~/quote.txt','about':'~/about.md','vision':'~/vision-2030.md','projects':'~/projects','hajar':'~/projects/hajar','mueen':'~/projects/mueen','wadeh':'~/projects/wadeh','rawiyyah':'~/projects/rawiyyah','dhad':'~/projects/dhad','khalaf':'~/projects/khalaf','joud':'~/projects/joud','next':'~/projects/next','more':'~/projects/more','learning':'~/learning.md','volunteer':'~/volunteering.log','hackathons':'~/hackathons.log','contact':'~/contact'};
+const STOPS=['overview','hero','quote','about','vision','projects','hajar','mueen','wadeh','rawiyyah','dhad','khalaf','joud','next','more','learning','volunteer','hackathons','podcast','contact'], PATHS={'overview':'~/','hero':'~/whoami','quote':'~/quote.txt','about':'~/about.md','vision':'~/vision-2030.md','projects':'~/projects','hajar':'~/projects/hajar','mueen':'~/projects/mueen','wadeh':'~/projects/wadeh','rawiyyah':'~/projects/rawiyyah','dhad':'~/projects/dhad','khalaf':'~/projects/khalaf','joud':'~/projects/joud','next':'~/projects/next','more':'~/projects/more','learning':'~/learning.md','volunteer':'~/volunteering.log','hackathons':'~/hackathons.log','podcast':'~/podcast','contact':'~/contact'};
 const NAMES={ar:{overview:'البورد كامل',hero:'البداية',quote:'جملة ملهمة',projects:'المشاريع',hajar:'هَجَر',mueen:'مُعين',wadeh:'واضح',next:'مشاريع قادمة',rawiyyah:'رَويَّة',more:'تجارب أخرى',learning:'التعلّم والشهادات',volunteer:'التطوع والأنشطة',hackathons:'الهاكاثونات',about:'عنّي',vision:'رؤية 2030',contact:'تواصل'},
  en:{overview:'whole board',hero:'start',quote:'inspiration',projects:'projects',hajar:'HAJAR',mueen:"MU'EEN",wadeh:'WADEH',next:'upcoming projects',rawiyyah:'RAWIYYAH',more:'more',learning:'certificates',volunteer:'volunteering',hackathons:'hackathons',about:'about',vision:'vision 2030',contact:'contact'}};
 const mobile=()=>BOARD&&matchMedia('(max-width:760px)').matches;
@@ -924,7 +945,7 @@ function label(id){
   document.getElementById('w-path').textContent=PATHS[id]||'~/';
   document.getElementById('w-name').textContent=NAMES[L][id]||'';
   document.querySelectorAll('.fr').forEach(f=>f.classList.toggle('active',f.id===id||(id==='projects'&&!flow()&&f.classList.contains('f-proj'))));
-  { const G={vision:'about',hajar:'projects',mueen:'projects',wadeh:'projects',rawiyyah:'projects',dhad:'projects',khalaf:'projects',next:'projects',more:'projects',volunteer:'learning',hackathons:'learning'}, g=G[id]||id; document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===g)); }
+  { const G={vision:'about',hajar:'projects',mueen:'projects',wadeh:'projects',rawiyyah:'projects',dhad:'projects',khalaf:'projects',next:'projects',more:'projects',volunteer:'learning',hackathons:'learning',podcast:'learning'}, g=G[id]||id; document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===g)); }
   document.getElementById('prog').style.width=(100*STOPS.indexOf(id)/(STOPS.length-1))+'%';
   const vis=STOPS.filter(x=>x!=='overview'&&x!=='projects'), k=vis.indexOf(id);
   document.getElementById('w-count').textContent=k>=0?String(k+1).padStart(2,'0')+' / '+String(vis.length).padStart(2,'0'):'';
