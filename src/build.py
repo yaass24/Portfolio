@@ -224,7 +224,7 @@ pod=frame('podcast','~/podcast',2400,3520,1000,460,f'''
       </div>''','f-podcast')
 yt=frame('youtube','~/youtube',2400,4060,1000,340,f'''
       <div class="pod yt">
-        <img class="pod-cover yt-cover" loading="lazy" decoding="async" src="assets/cis-experiences-cover.jpg" alt="تجارب نظم · CIS Experiences">
+        <img class="pod-cover" loading="lazy" decoding="async" src="assets/cis-experiences-square.jpg" alt="تجارب نظم · CIS Experiences">
         <div class="pod-tx">
           <div class="lbl">{T('قناة يوتيوب','YouTube channel')}</div>
           <h3>{T('تجارب نظم','CIS Experiences')}</h3>
