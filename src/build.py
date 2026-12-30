@@ -229,7 +229,8 @@ yt=frame('youtube','~/youtube',2400,4060,1000,340,f'''
           <div class="lbl">{T('قناة يوتيوب','YouTube channel')}</div>
           <h3>{T('تجارب نظم','CIS Experiences')}</h3>
           <p class="pod-l">{T('سلسلة مرسومة أشارك فيها تجارب ووجهات نظر من طالبة نظم معلومات حاسوبية.','An illustrated series sharing experiences and perspectives from Computer Information Systems.')}</p>
-          <div class="row pod-row"><a class="btn acc sm" href="https://lnkd.in/egF8B3wR" target="_blank" rel="noopener">{T('شاهد على يوتيوب','Watch on YouTube')} ↗&#xFE0E;</a></div>
+          <p class="pod-q"><bdi dir="rtl">#تجارب_نظم</bdi></p>
+          <div class="row pod-row"><a class="btn acc sm" href="https://lnkd.in/egF8B3wR" target="_blank" rel="noopener">{T('شاهد على يوتيوب','Watch on YouTube')} ↗&#xFE0E;</a><span class="pod-new">{T('إطلاق جديد','Just launched')}</span></div>
         </div>
       </div>''','f-youtube')
 hacks=frame('hackathons','~/hackathons.log',1250,3520,1000,460,f'''
