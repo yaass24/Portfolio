@@ -229,7 +229,6 @@ yt=frame('youtube','~/youtube',2400,4060,1000,340,f'''
           <div class="lbl">{T('قناة يوتيوب','YouTube channel')}</div>
           <h3>{T('تجارب نظم','CIS Experiences')}</h3>
           <p class="pod-l">{T('سلسلة مرسومة أشارك فيها تجارب ووجهات نظر من طالبة نظم معلومات حاسوبية.','An illustrated series sharing experiences and perspectives from Computer Information Systems.')}</p>
-          <ol class="yt-eps"><li>{T('ما وراء البرومبت','Beyond the Prompt')}</li><li>{T('حقيقة نظم المعلومات الحاسوبية (جزءين)','The Truth About CIS (2 parts)')}</li><li>{T('تعلّم أولًا، وخطّط بشكل أفضل','Learn First, Plan Better')}</li></ol>
           <div class="row pod-row"><a class="btn acc sm" href="https://lnkd.in/egF8B3wR" target="_blank" rel="noopener">{T('شاهد على يوتيوب','Watch on YouTube')} ↗&#xFE0E;</a></div>
         </div>
       </div>''','f-youtube')
