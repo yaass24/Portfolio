@@ -143,6 +143,11 @@ joud=proj('joud',290,'assets/joud-logo-dark.png','جُود','JOUD',
  T('في مهرجان تمور الأحساء المصنّعة أكثر من 180 منتجًا، والزائر يعرف غرضه لكن ما يعرف أي منتج يناسبه ولا عند أي عارض. يكتب طلبه بكلامه ولهجته، مثل «أبي هدية حساوية، بس ما أبي معمول»، فيفهم جُود الغرض والاستثناء ويقترح حتى 3 منتجات، مع سبب الاقتراح واسم العارض ورقم الركن. صُمّم ضمن هاكاثون نُمكّن للذكاء الاصطناعي 2026.','The Al-Ahsa Processed Dates Festival has 180+ products, and visitors know what they want but not which product fits or where to find it. They describe it in their own words and dialect, like “a gift from Al-Ahsa, but no maamoul”, and Joud understands the purpose and the exception, then suggests up to 3 products with the reason, the exhibitor and the booth number. Built at the Nmkkn AI Hackathon 2026.'),
  T('تطبيق ويب (PWA)','Web app (PWA)'),'React · Claude · PWA',('live','نموذج أولي','Prototype'),
  ['https://yaass24.github.io/Joud/',None,'https://github.com/yaass24/Joud'],y=3320)
+sikka=proj('sikka77',2590,'assets/sikka77-cover.jpg','سِكّة 77','SIKKA77',
+ T('منصة ألعاب سعودية مستقلة: افتح الباب والعب من متصفحك','An independent Saudi games platform: open a door and play in your browser'),
+ T('منصة لاستوديو ألعاب مستقل: يختار اللاعب بابًا وتفتح اللعبة مباشرة في المتصفح على الجوال أو الكمبيوتر بدون تحميل. فيها هَجَر، مغامرة في قلب الأحساء، وضاد، لعبة لتعلّم العربية. كل لعبة تشتغل في إطار مستقل، ومعها استوديو لإضافة الألعاب وإدارتها بدون نشر جديد.','A platform for an independent game studio: players pick a door and the game opens right in the browser, on phone or computer, with no download. It hosts Hajar, an adventure in the heart of Al-Ahsa, and DHAD, a game for learning Arabic. Each game runs in its own frame, and a studio page adds and manages games without a new deploy.'),
+ T('منصة ألعاب','Games platform'),'Preact · Vite · Cloudflare',('live','متاح','Live'),
+ ['https://sikka77.com/',None,None],y=3320)
 nextp=proj('next',2590,'','مشاريع قادمة','',
  T('مشروعان جديدان قيد العمل','2 new projects in progress'),
  '',
@@ -235,7 +240,7 @@ notes=f'''
 lines=''
 secs=''.join(f'<div class="sec-h" id="sec-{k}" style="order:{o}"><span class="sn" aria-hidden="true">{n}</span><h2>{T(a,b)}</h2><i></i></div>' for k,o,n,a,b in [('about',3,'01','عنّي','About'),('projects',5,'02','المشاريع','Projects'),('experience',11,'03','الشهادات والخبرات','Experience'),('contact',14,'04','تواصل','Contact')])
 
-STOPS=[('overview',T('البورد','board'),'~/'),('hero',T('البداية','start'),'~/whoami'),('quote',T('الرؤية الملهمة','inspiration'),'~/quote.txt'),('about',T('عنّي','about'),'~/about.md'),('vision',T('رؤية 2030','vision 2030'),'~/vision-2030.md'),('projects',T('المشاريع','projects'),'~/projects'),('hajar','هَجَر','~/projects/hajar'),('mueen','مُعين','~/projects/mueen'),('wadeh','واضح','~/projects/wadeh'),('rawiyyah','رَويَّة','~/projects/rawiyyah'),('dhad','ضاد','~/projects/dhad'),('khalaf','خَلَف','~/projects/khalaf'),('joud','جُود','~/projects/joud'),('next',T('القادم','next'),'~/projects/next'),('more',T('تجارب أخرى','more'),'~/projects/more'),('learning',T('الشهادات','certificates'),'~/learning.md'),('volunteer',T('التطوع','volunteering'),'~/volunteering.log'),('hackathons',T('الهاكاثونات','hackathons'),'~/hackathons.log'),('podcast',T('البودكاست','podcast'),'~/podcast'),('contact',T('تواصل','contact'),'~/contact')]
+STOPS=[('overview',T('البورد','board'),'~/'),('hero',T('البداية','start'),'~/whoami'),('quote',T('الرؤية الملهمة','inspiration'),'~/quote.txt'),('about',T('عنّي','about'),'~/about.md'),('vision',T('رؤية 2030','vision 2030'),'~/vision-2030.md'),('projects',T('المشاريع','projects'),'~/projects'),('sikka77','سكة 77','~/projects/sikka77'),('hajar','هَجَر','~/projects/hajar'),('mueen','مُعين','~/projects/mueen'),('wadeh','واضح','~/projects/wadeh'),('rawiyyah','رَويَّة','~/projects/rawiyyah'),('dhad','ضاد','~/projects/dhad'),('khalaf','خَلَف','~/projects/khalaf'),('joud','جُود','~/projects/joud'),('next',T('القادم','next'),'~/projects/next'),('more',T('تجارب أخرى','more'),'~/projects/more'),('learning',T('الشهادات','certificates'),'~/learning.md'),('volunteer',T('التطوع','volunteering'),'~/volunteering.log'),('hackathons',T('الهاكاثونات','hackathons'),'~/hackathons.log'),('podcast',T('البودكاست','podcast'),'~/podcast'),('contact',T('تواصل','contact'),'~/contact')]
 stops_js='['+','.join(f"'{a}'" for a,_,_ in STOPS)+']'
 paths_js='{'+','.join(f"'{a}':'{c}'" for a,_,c in STOPS)+'}'
 
@@ -517,7 +522,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .dock,html.flow .hint,html.flow .idx,html.flow .note-lbl,html.flow .links,html.flow .fr-zoom{display:none!important}
  html.flow .top{background:var(--bg);backdrop-filter:none}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3}html.flow .f-vision{order:4}
- html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #joud,html.flow #next{order:9}
+ html.flow #sikka77{order:5;grid-column:1/-1}html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad,html.flow #khalaf,html.flow #joud,html.flow #next{order:9}
  html.flow .f-more{order:10}html.flow .f-learning{order:11}html.flow .f-volunteer{order:12}html.flow .f-hackathons{order:13}html.flow .f-podcast{order:13}html.flow .f-contact{order:14}
  html.flow .sec-h{display:flex;align-items:center;gap:10px;margin:22px 2px 0;scroll-margin-top:72px}
  html.flow .sec-h .sn{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);border:1px solid rgba(212,255,63,.35);background:rgba(212,255,63,.06);border-radius:7px;padding:3px 8px}
@@ -535,7 +540,7 @@ html:not(.lang-en) .vy{font-family:"IBM Plex Sans Arabic",sans-serif}
  html.flow .note-lbl,html.flow .links,html.flow .fr-zoom,html.flow .hint{display:none!important}
  html.flow .fr{position:relative;left:auto!important;top:auto!important;width:auto!important;min-height:0!important;grid-column:1/-1;scroll-margin-top:84px;cursor:auto}
  html.flow .f-hero{order:1}html.flow .f-quote{order:2}html.flow .f-about{order:3;grid-column:span 3}html.flow .f-vision{order:4;grid-column:span 3}
- html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #joud{order:9}html.flow #next{order:9}
+ html.flow #sikka77{order:5}html.flow #hajar{order:5}html.flow #mueen{order:6}html.flow #wadeh{order:7}html.flow #rawiyyah{order:8}html.flow #dhad{order:9}html.flow #khalaf{order:9}html.flow #joud{order:9}html.flow #next{order:9}
  html.flow #hajar,html.flow #mueen,html.flow #wadeh,html.flow #rawiyyah,html.flow #dhad,html.flow #khalaf,html.flow #joud,html.flow #next{grid-column:span 3;align-self:stretch}
  html.flow .f-more{order:10}html.flow .f-learning{order:11;grid-column:span 3}html.flow .f-volunteer{order:12;grid-column:span 3}html.flow .f-hackathons{order:13}html.flow .f-podcast{order:13;grid-column:1/-1}html.flow .f-contact{order:14}
  html.flow .f-learning,html.flow .f-volunteer,html.flow .f-about,html.flow .f-vision{align-self:stretch}
@@ -717,7 +722,12 @@ mark{background:none;color:inherit;text-decoration:underline wavy #ee5a52;text-d
 @media (max-width:760px){.f-about .motto{font-size:16px;padding:14px 16px}.f-about .chips>span{font-size:12px;padding:3px 9px}}
 /* projects */
 html .f-proj .pj-media{background:var(--tint,var(--yel));border-bottom:3px solid var(--ink)}
-#hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#joud{--tint:var(--orange)}#next{--tint:var(--panel)}
+#hajar{--tint:var(--green)}#mueen{--tint:var(--blue)}#wadeh{--tint:var(--teal)}#rawiyyah{--tint:var(--orange)}#dhad{--tint:var(--pink)}#khalaf{--tint:var(--yel)}#sikka77{--tint:#1f4a4f}
+#sikka77 .pj-media{padding:0!important;overflow:hidden}#sikka77 .logo-card{width:100%!important;height:100%!important;max-width:none;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#sikka77 .pj-media{background:#24575c!important;display:flex;align-items:center;justify-content:center}#sikka77 .logo-card{display:flex;align-items:center}
+#sikka77 .pj-media img{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;transform:none!important;display:block}
+html.flow #sikka77 .pj{display:grid;grid-template-columns:1.15fr 1fr}html.flow #sikka77 .pj-media{min-height:0;border-bottom:0!important;border-inline-end:3px solid var(--ink)}
+@media (max-width:1020px){html.flow #sikka77 .pj{grid-template-columns:1fr}html.flow #sikka77 .pj-media{min-height:0;aspect-ratio:1200/627;border-inline-end:0!important;border-bottom:3px solid var(--ink)!important}}#joud{--tint:var(--orange)}#next{--tint:var(--panel)}
 html.light .logo-card img[alt=HAJAR]{border-radius:16px;object-fit:cover}
 .status{background:var(--panel);color:var(--text);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--shc)}
 .status i{background:#3fbf7f;box-shadow:none;border:1.5px solid var(--ink)}.status.dev i{background:#ffb547;box-shadow:none}
@@ -906,7 +916,7 @@ html=f'''<!DOCTYPE html>
   <div class="tr"><button class="chipbtn back-btn" id="back-home" aria-label="Back to welcome / العودة للترحيب"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{T('الترحيب','Welcome')}</span></button><a class="chipbtn board-only" href="./">{T('عرض عادي','normal view')}</a><button class="chipbtn" id="theme" aria-label="Light / dark mode"><span class="theme-ic" id="theme-ic"><svg class=ti-sun viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class=ti-moon viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button><button class="chipbtn" id="lang" aria-label="Switch language / تغيير اللغة">{T('EN','عربي')}</button></div>
 </header>
 
-<div id="vp"><div id="board">{lines}{notes}{secs}{quote}{hero}{hajar}{mueen}{wadeh}{raw}{dhad}{khalaf}{joud}{nextp}{minis}{about}{vision}{learning}{volunteer}{hacks}{pod}{contact}
+<div id="vp"><div id="board">{lines}{notes}{secs}{quote}{hero}{sikka}{hajar}{mueen}{wadeh}{raw}{dhad}{khalaf}{joud}{nextp}{minis}{about}{vision}{learning}{volunteer}{hacks}{pod}{contact}
 </div></div>
 
 <div class="hint" id="hint"><span class="hd">{T('اسحب للتنقل · عجلة الماوس للتكبير · اضغط على أي نافذة','drag to pan · scroll to zoom · click any window')}</span><span class="hm">{T('اسحب يمينًا ويسارًا للتنقل','swipe to navigate →')}</span></div>
